@@ -1,5 +1,8 @@
+import { localePath } from "@/lib/locale";
 import { fill, type BenchCopy } from "./copy";
 import LangSwitch from "./LangSwitch";
+import { CASES } from "./useCases";
+import { CONNECTORS, INT_COPY, WF_COPY, WORKFLOWS } from "./workflowData";
 import "./bench.css";
 
 export { geist, geistMono } from "./fonts";
@@ -11,10 +14,61 @@ interface Props {
 }
 
 const br = (s: string) => <><span className="br">&lt;</span>{s}<span className="br">&gt;</span></>;
+const Caret = () => <svg className="nav__caret" width="8" height="8" viewBox="0 0 8 8" aria-hidden="true"><path d="M1 2.5 4 5.5 7 2.5" fill="none" stroke="currentColor" strokeWidth="1.3"/></svg>;
+
+/** Opens under the Industries tab on hover or keyboard focus: each industry with its use cases. */
+function IndustriesMenu({ c }: { c: BenchCopy }) {
+  const lang = c.lang;
+  const w = WF_COPY[lang].hub;
+  return (
+    <div className="nav__drop">
+      <div className="nav__drop-grid">
+        {WORKFLOWS.map((f) => {
+          const cases = CASES[f.slug] ?? [];
+          const base = localePath(lang, `/industries/${f.slug}`);
+          return (
+            <div key={f.slug} className="nav__drop-col">
+              <a className="nav__drop-head" href={base}>
+                {cases[0] && <img src={`/showcase/${cases[0].page}/thumb.jpg`} alt="" width="56" height="72" loading="lazy" />}
+                <b>{f[lang].name}</b>
+              </a>
+              <ul>{cases.map((uc, i) => <li key={uc.page}><a href={`${base}#uc-${i + 1}`}>{uc[lang].name}</a></li>)}</ul>
+            </div>
+          );
+        })}
+      </div>
+      <a className="nav__drop-foot" href={localePath(lang, "/industries")}><span>{w.label}</span><span aria-hidden="true">→</span></a>
+    </div>
+  );
+}
+
+/** Opens under the Integrations tab: every connector by group, with its logo. */
+function IntegrationsMenu({ c }: { c: BenchCopy }) {
+  const lang = c.lang;
+  const t = INT_COPY[lang];
+  const href = localePath(lang, "/integrations");
+  return (
+    <div className="nav__drop">
+      <div className="nav__drop-grid">
+        {CONNECTORS.map((g) => (
+          <div key={g.group.en} className="nav__drop-col">
+            <span className="nav__drop-label">{g.group[lang]}</span>
+            <ul>
+              {g.items.map(([name, logo]) => (
+                <li key={name}><a href={href} dir="ltr"><img src={`/integrations/${logo}.svg`} alt="" width="18" height="18" loading="lazy" />{name}</a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <a className="nav__drop-foot" href={href}><span>{t.label} · {t.soon}</span><span aria-hidden="true">→</span></a>
+    </div>
+  );
+}
 
 /** The design's sticky tab bar. Its current tab is set by the homepage's script as you scroll. `other` is this page in
  * the other language; the other homepage when not given. */
-export function BenchNav({ c, at, cats, other }: Props & { cats: number; other?: string }) {
+export function BenchNav({ c, at, cats, other, current }: Props & { cats: number; other?: string; current?: "industries" | "integrations" }) {
   const n = c.nav;
   const s = `${at}#`;
   return (
@@ -23,10 +77,18 @@ export function BenchNav({ c, at, cats, other }: Props & { cats: number; other?:
         <nav className="nav__tabs" aria-label={n.primary}>
           <a href={`${s}top`} data-nav="top" aria-current={at === "" ? "true" : undefined}>{br(n.home)}</a>
           <a href={`${s}leaderboard`} data-nav="leaderboard">{br(n.leaderboard)}</a>
+          <div className="nav__menu">
+            <a href={localePath(c.lang, "/industries")} aria-current={current === "industries" ? "true" : undefined}>{br(n.industries)}<Caret /></a>
+            <IndustriesMenu c={c} />
+          </div>
           <a href={`${s}dataset`} data-nav="dataset" className="hide-sm">{br(n.dataset)}</a>
           <a href={`${s}metrics`} data-nav="metrics" className="hide-sm">{br(n.metrics)}</a>
-          <a href={`${s}categories`} data-nav="categories">{br(n.categories)}<span className="nav__count" aria-label={fill(n.catsAria, { n: cats })}>{cats}</span></a>
+          <a href={`${s}categories`} data-nav="categories" className="hide-sm">{br(n.categories)}<span className="nav__count" aria-label={fill(n.catsAria, { n: cats })}>{cats}</span></a>
           <a href={`${s}methodology`} data-nav="methodology" className="hide-sm">{br(n.methodology)}</a>
+          <div className="nav__menu nav__menu--end hide-sm">
+            <a href={localePath(c.lang, "/integrations")} aria-current={current === "integrations" ? "true" : undefined}>{br(n.integrations)}<Caret /></a>
+            <IntegrationsMenu c={c} />
+          </div>
           <a href="https://docs.providus.ai/introduction" className="hide-sm" target="_blank" rel="noopener">{n.docs}</a>
           <LangSwitch href={other ?? n.other.href} lang={n.other.lang} label={n.other.label} />
         </nav>
@@ -57,6 +119,8 @@ export function BenchFooter({ c, at }: Props) {
             <li><a href={`${s}categories`}>{c.nav.categories}</a></li>
             <li><a href={`${s}methodology`}>{c.nav.methodology}</a></li>
             <li><a href={`${s}dataset`}>{c.nav.dataset}</a></li>
+            <li><a href={localePath(c.lang, "/industries")}>{c.nav.industries}</a></li>
+            <li><a href={localePath(c.lang, "/integrations")}>{c.nav.integrations}</a></li>
           </ul>
         </div>
         <div>

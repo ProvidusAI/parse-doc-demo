@@ -30,11 +30,12 @@ export default function BenchMotion({ data, words }: { data: BenchData; words: B
     });
     const onClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      const card = (e.target as Element | null)?.closest<HTMLAnchorElement>("a.gcard[data-id]");
+      // any link to a page (gallery card, use-case thumbnail or its button) opens it; prev / next skip repeats
+      const card = (e.target as Element | null)?.closest<HTMLAnchorElement>("a[data-id]");
       if (!card) return;
       e.preventDefault();
-      const cards = [...document.querySelectorAll<HTMLAnchorElement>("a.gcard[data-id]")];
-      setOpen({ pages: cards.map((c) => summary(c.dataset.id!)), index: cards.indexOf(card) });
+      const ids = [...new Set([...document.querySelectorAll<HTMLAnchorElement>("a[data-id]")].map((c) => c.dataset.id!))];
+      setOpen({ pages: ids.map(summary), index: ids.indexOf(card.dataset.id!) });
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
