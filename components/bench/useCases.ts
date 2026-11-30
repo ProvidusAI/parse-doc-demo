@@ -1,0 +1,313 @@
+// Use cases per industry (/industries/<slug>), each shown with the clearest real page we have for it. Each `about`
+// was checked against that page's parsed text; the page's numbers (blocks, tables, time, fields) are read from its
+// DocAI result when the page is built, never typed in here.
+import type { UiLang } from "@/lib/i18n";
+
+interface CaseWords {
+  name: string;
+  /** what the chosen page is */
+  about: string;
+  /** document types the use case covers */
+  docs: string[];
+  /** what DocAI pulls out for this use case */
+  extracts: string;
+  impact: string[];
+}
+
+export interface UseCase {
+  /** site page id */
+  page: string;
+  en: CaseWords;
+  ar: CaseWords;
+}
+
+export const CASES: Record<string, UseCase[]> = {
+  financials: [
+    {
+      page: "financial/invoices",
+      en: {
+        name: "Accounts payable & invoice processing",
+        about: "A bilingual Saudi tax invoice: supplier and customer details in Arabic and English, a line-item table with quantity, VAT and freight, and the grand total.",
+        docs: ["Tax invoices", "Supplier invoices", "Credit notes"],
+        extracts: "Invoice number and dates, supplier and customer details, every line item with quantity, unit price and VAT, and the grand total.",
+        impact: ["Post invoices to the ledger without re-keying", "Catch VAT and total errors before payment", "Keep every value linked to where it sits on the page"],
+      },
+      ar: {
+        name: "الذمم الدائنة ومعالجة الفواتير",
+        about: "فاتورة ضريبية سعودية ثنائية اللغة: بيانات المورّد والعميل بالعربية والإنجليزية، وجدول بنود بالكمية والضريبة والشحن، والمجموع الكلي.",
+        docs: ["الفواتير الضريبية", "فواتير المورّدين", "الإشعارات الدائنة"],
+        extracts: "رقم الفاتورة وتواريخها، وبيانات المورّد والعميل، وكل بند بكميته وسعره وضريبته، والمجموع الكلي.",
+        impact: ["ترحيل الفواتير إلى الدفاتر دون إعادة إدخال", "اكتشاف أخطاء الضريبة والمجاميع قبل الدفع", "ربط كل قيمة بموقعها في الصفحة"],
+      },
+    },
+    {
+      page: "e4c/119_receipts_056_receipt_arabic-english_p1",
+      en: {
+        name: "Expense & receipt processing",
+        about: "An Arabic retail receipt: date and receipt number, an item table with quantities and prices, and a totals block with discount, net amount and item count.",
+        docs: ["Till receipts", "Card slips", "Expense claims"],
+        extracts: "Merchant, date and time, each item with quantity and price, discounts and the amount paid.",
+        impact: ["Approve expense claims from a photo", "Spot duplicate or altered receipts", "Handle faded and mixed-language receipts"],
+      },
+      ar: {
+        name: "معالجة المصروفات والإيصالات",
+        about: "إيصال متجر عربي: التاريخ ورقم الإيصال، وجدول أصناف بالكميات والأسعار، وخانة مجاميع بالخصم والصافي وعدد القطع.",
+        docs: ["إيصالات نقاط البيع", "إيصالات البطاقات", "مطالبات المصروفات"],
+        extracts: "التاجر والتاريخ والوقت، وكل صنف بكميته وسعره، والخصومات، والمبلغ المدفوع.",
+        impact: ["اعتماد مطالبات المصروفات من صورة", "اكتشاف الإيصالات المكررة أو المعدّلة", "التعامل مع الإيصالات الباهتة ومختلطة اللغة"],
+      },
+    },
+    {
+      page: "e4c/009_financial_reports_62_p6",
+      en: {
+        name: "Financial statement analysis",
+        about: "Notes to Al Rajhi Bank's interim financial statements, in Arabic: financing split by retail and corporate over three periods, and the movement in impairment allowances.",
+        docs: ["Annual and interim reports", "Financial statements", "Notes and disclosures"],
+        extracts: "Statement tables cell by cell, with their row and column headings, periods and the notes that explain them.",
+        impact: ["Spread financials in minutes instead of days", "Compare Arabic and English filings side by side", "Trace every figure back to its table cell"],
+      },
+      ar: {
+        name: "تحليل القوائم المالية",
+        about: "إيضاحات حول القوائم المالية المرحلية لمصرف الراجحي بالعربية: التمويل موزعًا بين الأفراد والشركات لثلاث فترات، وحركة مخصص الانخفاض في القيمة.",
+        docs: ["التقارير السنوية والمرحلية", "القوائم المالية", "الإيضاحات والإفصاحات"],
+        extracts: "جداول القوائم خلية بخلية، مع عناوين الصفوف والأعمدة والفترات والإيضاحات التي تشرحها.",
+        impact: ["تحليل القوائم المالية في دقائق بدل أيام", "مقارنة الإفصاحات العربية والإنجليزية جنبًا إلى جنب", "تتبّع كل رقم إلى خليته في الجدول"],
+      },
+    },
+  ],
+  insurance: [
+    {
+      page: "health/09-arabic",
+      en: {
+        name: "Underwriting & eligibility",
+        about: "A bilingual medical examination form: a section the applicant fills in (ID, medicines, allergies, chronic conditions) and a physical-examination checklist for the doctor.",
+        docs: ["Policy applications", "Medical examination forms", "Identity documents"],
+        extracts: "Applicant identity, declared medicines, allergies and conditions, examination results and the doctor's sign-off.",
+        impact: ["Quote and bind policies faster", "Apply the same risk checks to every applicant", "Keep the evidence behind each underwriting decision"],
+      },
+      ar: {
+        name: "الاكتتاب والأهلية",
+        about: "نموذج فحص طبي ثنائي اللغة: قسم يعبّئه المتقدم (الهوية، الأدوية، الحساسية، الأمراض المزمنة) وقائمة فحص جسدي يعبّئها الطبيب.",
+        docs: ["طلبات الوثائق", "نماذج الفحص الطبي", "وثائق الهوية"],
+        extracts: "هوية المتقدم، والأدوية والحساسية والأمراض المصرّح بها، ونتائج الفحص، واعتماد الطبيب.",
+        impact: ["إصدار عروض الأسعار والوثائق أسرع", "تطبيق فحوص المخاطر نفسها على كل متقدم", "الاحتفاظ بالأدلة وراء كل قرار اكتتاب"],
+      },
+    },
+    {
+      page: "added/health/041-abu-dhabi-national-takaful-reimbursement-claim-form_p1",
+      en: {
+        name: "Claims processing",
+        about: "An Abu Dhabi National Takaful reimbursement claim form: member details, bank details for settlement and the member's declaration.",
+        docs: ["Claim forms", "Medical bills", "Receipts"],
+        extracts: "Company and principal names, card number, bank name, IBAN and account details, and the signed declaration.",
+        impact: ["Settle straightforward claims the same day", "Cross-check claims against bills to surface fraud", "Give adjusters a defensible audit trail"],
+      },
+      ar: {
+        name: "معالجة المطالبات",
+        about: "نموذج مطالبة استرداد من شركة أبوظبي الوطنية للتكافل: بيانات العضو، والبيانات المصرفية للتسوية، وإقرار العضو.",
+        docs: ["نماذج المطالبات", "الفواتير الطبية", "الإيصالات"],
+        extracts: "اسم الشركة والمشترك الرئيسي، ورقم البطاقة، واسم البنك ورقم الآيبان وبيانات الحساب، والإقرار الموقّع.",
+        impact: ["تسوية المطالبات البسيطة في اليوم نفسه", "مطابقة المطالبات بالفواتير لكشف الاحتيال", "منح المسوّين سجل تدقيق يمكن الدفاع عنه"],
+      },
+    },
+    {
+      page: "health/06-arabic",
+      en: {
+        name: "Medical evidence review",
+        about: "An Arabic medical report form from a Saudi health directorate: patient fields (name, ID, nationality, age, occupation, medical record number) and the doctor's report.",
+        docs: ["Medical reports", "Discharge summaries", "Clinic reports"],
+        extracts: "Patient name, ID, nationality, age and medical record number, with the diagnosis and treatment the doctor records.",
+        impact: ["Confirm each claim is medically supported", "Read Arabic medical reports without translation", "Flag missing diagnosis or treatment details early"],
+      },
+      ar: {
+        name: "مراجعة الأدلة الطبية",
+        about: "نموذج تقرير طبي عربي من مديرية صحية سعودية: حقول المريض (الاسم، الهوية، الجنسية، العمر، المهنة، رقم السجل الطبي) وتقرير الطبيب.",
+        docs: ["التقارير الطبية", "ملخصات الخروج", "تقارير العيادات"],
+        extracts: "اسم المريض وهويته وجنسيته وعمره ورقم سجله الطبي، مع التشخيص والعلاج الذي يدوّنه الطبيب.",
+        impact: ["التأكد من أن كل مطالبة مدعومة طبيًا", "قراءة التقارير الطبية العربية دون ترجمة", "كشف نقص التشخيص أو العلاج مبكرًا"],
+      },
+    },
+  ],
+  healthcare: [
+    {
+      page: "health/10-arabic",
+      en: {
+        name: "Patient intake & triage",
+        about: "A Ministry of Health emergency department visit form printed from the hospital system: barcode, patient, and visit date and time, in Arabic and English.",
+        docs: ["Emergency visit forms", "Referral forms", "Registration forms"],
+        extracts: "Patient identity, visit date and time, licence and record numbers, and the department that received the patient.",
+        impact: ["Register patients without re-typing forms", "Get visit details into the clinical system sooner", "Ease the front desk at peak times"],
+      },
+      ar: {
+        name: "استقبال المرضى والفرز",
+        about: "نموذج مراجعة إسعافية من وزارة الصحة مطبوع من نظام المستشفى: باركود، والمريض، وتاريخ الزيارة ووقتها، بالعربية والإنجليزية.",
+        docs: ["نماذج زيارات الطوارئ", "نماذج الإحالة", "نماذج التسجيل"],
+        extracts: "هوية المريض، وتاريخ الزيارة ووقتها، وأرقام الترخيص والسجل، والقسم الذي استقبل المريض.",
+        impact: ["تسجيل المرضى دون إعادة كتابة النماذج", "إيصال بيانات الزيارة إلى النظام السريري أسرع", "تخفيف ضغط مكتب الاستقبال في أوقات الذروة"],
+      },
+    },
+    {
+      page: "added/health/060-dubai-health-authority-nabidh-nabidh-consent-form-to-registe_p5",
+      en: {
+        name: "Consent & health-record registration",
+        about: "A Dubai NABIDH consent form to register a patient's health record, in Arabic and English: patient details, a legal representative for under-18s, signature and date.",
+        docs: ["Consent forms", "Health-record registration", "Release-of-information forms"],
+        extracts: "Patient and representative details, contact numbers, the relationship to the patient, signature and date.",
+        impact: ["Prove consent was given before data is shared", "Find unsigned or incomplete forms automatically", "Keep consent records searchable"],
+      },
+      ar: {
+        name: "الموافقات وتسجيل السجلات الصحية",
+        about: "نموذج موافقة نابض في دبي لتسجيل السجل الصحي للمريض، بالعربية والإنجليزية: بيانات المريض، والوكيل القانوني لمن هم دون 18 عامًا، والتوقيع والتاريخ.",
+        docs: ["نماذج الموافقة", "تسجيل السجل الصحي", "نماذج الإفصاح عن المعلومات"],
+        extracts: "بيانات المريض والوكيل، وأرقام التواصل، وصلة القرابة بالمريض، والتوقيع والتاريخ.",
+        impact: ["إثبات الحصول على الموافقة قبل مشاركة البيانات", "اكتشاف النماذج غير الموقّعة أو الناقصة تلقائيًا", "إبقاء سجلات الموافقة قابلة للبحث"],
+      },
+    },
+    {
+      page: "added/health/058-immunize-org-immunization-schedule-arabic_p1",
+      en: {
+        name: "Clinical schedules & guidelines",
+        about: "An Arabic childhood immunization schedule: a vaccine-by-age table with notes and footnotes.",
+        docs: ["Immunization schedules", "Clinical guidelines", "Hospital policies"],
+        extracts: "Each vaccine with its doses and ages from the table, plus the notes that qualify them.",
+        impact: ["Turn published guidance into structured rules", "Answer staff questions from the source table", "Check patient records against the schedule"],
+      },
+      ar: {
+        name: "الجداول والإرشادات السريرية",
+        about: "جدول تطعيمات الأطفال بالعربية: جدول اللقاحات حسب العمر مع ملاحظات وحواشٍ.",
+        docs: ["جداول التطعيم", "الإرشادات السريرية", "سياسات المستشفيات"],
+        extracts: "كل لقاح بجرعاته وأعماره من الجدول، مع الملاحظات التي تقيّدها.",
+        impact: ["تحويل الإرشادات المنشورة إلى قواعد منظمة", "الإجابة عن أسئلة الطاقم من الجدول الأصلي", "مطابقة سجلات المرضى بالجدول"],
+      },
+    },
+  ],
+  "supply-chain": [
+    {
+      page: "manufacturing/02-eng",
+      en: {
+        name: "Procurement & invoice matching",
+        about: "A manufacturing purchase order: buyer, vendor and ship-to blocks, PO number and date, and a line-item table.",
+        docs: ["Purchase orders", "Proforma and commercial invoices", "Goods receipts"],
+        extracts: "PO number and date, buyer, vendor and ship-to, and each line with item, quantity, unit price and total.",
+        impact: ["Match orders, invoices and receipts automatically", "Pay only for what arrived, at the agreed price", "Free buyers from chasing paperwork"],
+      },
+      ar: {
+        name: "المشتريات ومطابقة الفواتير",
+        about: "أمر شراء تصنيعي: بيانات المشتري والمورّد وعنوان الشحن، ورقم أمر الشراء وتاريخه، وجدول البنود.",
+        docs: ["أوامر الشراء", "الفواتير المبدئية والتجارية", "إشعارات الاستلام"],
+        extracts: "رقم أمر الشراء وتاريخه، والمشتري والمورّد وعنوان الشحن، وكل بند بصنفه وكميته وسعره ومجموعه.",
+        impact: ["مطابقة الأوامر والفواتير والاستلام تلقائيًا", "الدفع مقابل ما وصل فقط وبالسعر المتفق عليه", "إعفاء فرق الشراء من ملاحقة الأوراق"],
+      },
+    },
+    {
+      page: "postal/05-arabic",
+      en: {
+        name: "Customs entry & clearance",
+        about: "A CN23 customs declaration in Arabic and French: sender and addressee, sender's reference, contents and the instructions for declaring them.",
+        docs: ["Customs declarations", "Commercial invoices", "Certificates of origin"],
+        extracts: "Sender and addressee, references, each item's description, quantity, weight and value, and the declared total.",
+        impact: ["File customs entries before goods arrive", "Reduce misdeclaration penalties", "Keep declarations consistent with invoices"],
+      },
+      ar: {
+        name: "التخليص الجمركي",
+        about: "إقرار جمركي CN23 بالعربية والفرنسية: المرسل والمرسل إليه، ومرجع المرسل، والمحتويات وتعليمات التصريح بها.",
+        docs: ["الإقرارات الجمركية", "الفواتير التجارية", "شهادات المنشأ"],
+        extracts: "المرسل والمرسل إليه، والمراجع، ووصف كل مادة وكميتها ووزنها وقيمتها، والقيمة الإجمالية المصرّح بها.",
+        impact: ["تقديم البيانات الجمركية قبل وصول البضاعة", "تقليل غرامات التصريح الخاطئ", "إبقاء الإقرارات متسقة مع الفواتير"],
+      },
+    },
+    {
+      page: "marine/11-arabic",
+      en: {
+        name: "Freight & shipping documents",
+        about: "A bilingual container booking form from a shipping agency: voyage and booking number, shipper and consignee, and cargo details across five tables.",
+        docs: ["Container bookings", "Cargo manifests", "Bills of lading"],
+        extracts: "Voyage and booking number, shipper and consignee with their addresses, customs broker, and container and cargo details.",
+        impact: ["Book and track shipments without re-keying", "Check bookings against manifests and invoices", "Audit freight charges line by line"],
+      },
+      ar: {
+        name: "مستندات الشحن والنقل",
+        about: "نموذج حجز حاويات ثنائي اللغة من وكالة شحن: رقم الرحلة والحجز، والشاحن والمرسل إليه، وتفاصيل البضاعة في خمسة جداول.",
+        docs: ["حجوزات الحاويات", "بيانات الحمولة", "بوالص الشحن"],
+        extracts: "رقم الرحلة والحجز، والشاحن والمرسل إليه بعناوينهما، والمخلّص الجمركي، وتفاصيل الحاويات والبضاعة.",
+        impact: ["حجز الشحنات وتتبعها دون إعادة إدخال", "مطابقة الحجوزات ببيانات الحمولة والفواتير", "تدقيق رسوم الشحن بندًا ببند"],
+      },
+    },
+  ],
+};
+
+/** Extra words the search matches for each use case (by its page): synonyms, and Arabic singulars of the plurals
+ * used above, since Arabic broken plurals (فواتير / فاتورة) don't contain their singular. */
+export const CASE_KEYS: Record<string, Record<UiLang, string>> = {
+  "financial/invoices": { en: "AP payables vendor bill VAT invoice", ar: "فاتورة ضريبة مورد حسابات دائنة" },
+  "e4c/119_receipts_056_receipt_arabic-english_p1": { en: "expense receipt slip till", ar: "إيصال مصروف شراء متجر" },
+  "e4c/009_financial_reports_62_p6": { en: "annual report balance sheet bank statements", ar: "قائمة مالية تقرير سنوي ميزانية بنك مصرف" },
+  "health/09-arabic": { en: "medical exam policy application underwriting", ar: "اكتتاب فحص طبي تأمين وثيقة طلب" },
+  "added/health/041-abu-dhabi-national-takaful-reimbursement-claim-form_p1": { en: "claim reimbursement takaful insurance", ar: "مطالبة استرداد تكافل تأمين" },
+  "health/06-arabic": { en: "medical report diagnosis doctor hospital", ar: "تقرير طبي تشخيص طبيب مستشفى" },
+  "health/10-arabic": { en: "emergency patient registration referral triage", ar: "طوارئ إسعاف مريض تسجيل إحالة" },
+  "added/health/060-dubai-health-authority-nabidh-nabidh-consent-form-to-registe_p5": { en: "consent signature NABIDH health record", ar: "موافقة توقيع سجل صحي نابض" },
+  "added/health/058-immunize-org-immunization-schedule-arabic_p1": { en: "vaccination vaccine immunization guideline", ar: "تطعيم لقاح جدول إرشادات" },
+  "manufacturing/02-eng": { en: "PO purchase order three-way match procurement", ar: "أمر شراء مشتريات مورد مطابقة" },
+  "postal/05-arabic": { en: "customs CN23 declaration clearance HS code", ar: "جمارك جمركي إقرار تخليص" },
+  "marine/11-arabic": { en: "shipping container booking bill of lading manifest freight", ar: "شحن حاوية حجز بوليصة ميناء" },
+};
+
+export const CASE_COPY = {
+  en: {
+    label: "Use cases",
+    h: ["One real page", "for every use case."],
+    sub: "For each use case we picked the clearest real page in the corpus. Open it to see everything DocAI read from it.",
+    docs: "Documents",
+    extracts: "What DocAI extracts",
+    impact: "Impact",
+    found: "What DocAI read on this page",
+    blocks: "blocks",
+    tables: "tables",
+    seconds: "s",
+    fields: "Fields extracted",
+    open: "Open the page",
+  },
+  ar: {
+    label: "حالات الاستخدام",
+    h: ["صفحة حقيقية واحدة", "لكل حالة استخدام."],
+    sub: "اخترنا لكل حالة استخدام أوضح صفحة حقيقية في المجموعة. افتحها لترى كل ما قرأه DocAI منها.",
+    docs: "المستندات",
+    extracts: "ما يستخرجه DocAI",
+    impact: "الأثر",
+    found: "ما قرأه DocAI في هذه الصفحة",
+    blocks: "مقطعًا",
+    tables: "جداول",
+    seconds: "ث",
+    fields: "الحقول المستخرجة",
+    open: "افتح الصفحة",
+  },
+} satisfies Record<UiLang, unknown>;
+
+export const SEARCH_COPY = {
+  en: {
+    label: "Search industries, use cases and documents",
+    placeholder: "Try “invoice”, “claim” or “customs”",
+    none: "No matches. Try “receipt”, “consent” or “purchase order”.",
+    industry: "Industry",
+    useCase: "Use case",
+    document: "Document",
+  },
+  ar: {
+    label: "ابحث في القطاعات وحالات الاستخدام والمستندات",
+    placeholder: "جرّب «فاتورة» أو «مطالبة» أو «جمارك»",
+    none: "لا نتائج. جرّب «إيصال» أو «موافقة» أو «أمر شراء».",
+    industry: "قطاع",
+    useCase: "حالة استخدام",
+    document: "مستند",
+  },
+} satisfies Record<UiLang, unknown>;
+
+/** The page's real numbers, from its DocAI result. */
+export interface CaseStats {
+  blocks: number;
+  tables: number;
+  seconds: number | null;
+  model: string | null;
+  fields: string[];
+}
