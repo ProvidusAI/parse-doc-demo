@@ -48,10 +48,3 @@ export function cellAccuracyNote(s: Segment): UiKey | null {
   if (!g || (g.rows === "detected" && g.cols === "detected")) return null;
   return g.rows === "detected" ? "note.colsEstimated" : "note.cellsEstimated";
 }
-
-/** DocAI's tableStatusNote: a region E4c could not read, or read only in part. */
-export function tableStatusNote(s: Segment): { key: UiKey; reason: string | null } | null {
-  const key = s.contentStatus === "failed" ? (s.type === "table" ? "note.tableFailed" : "note.regionFailed")
-    : s.contentStatus === "partial" ? "note.tablePartial" : null;
-  return key && { key, reason: s.contentStatusReason?.trim() || null };
-}

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { recordRows, recordSheets, sheetRows, tableSheet, toCsv } from "@/lib/export";
 import { t, type UiLang } from "@/lib/i18n";
-import { cellAccuracyNote, pickKey, pickUnits, type PickUnit, segmentHex, tableStatusNote } from "@/lib/segments";
+import { cellAccuracyNote, pickKey, pickUnits, type PickUnit, segmentHex } from "@/lib/segments";
 import { hasArabic } from "@/lib/showcase";
 import type { GroundedCell, Segment, ShowcaseResult } from "@/lib/types";
 import ExportButtons from "./ExportButtons";
@@ -198,7 +198,6 @@ export function ChunksStage({ result, lang, onHighlight, highlight = null, onCel
       <ul className={styles.rows}>
         {result.segments.map((s, i) => {
           const sheet = tableSheet(s, i + 1);
-          const status = tableStatusNote(s);
           return (
           <li
             key={s.id}
@@ -224,9 +223,6 @@ export function ChunksStage({ result, lang, onHighlight, highlight = null, onCel
               )}
               {s.box && <span className={styles.pg}>P.{s.box.page}</span>}
             </div>
-            {status && (
-              <p className={styles.statusNote}>{t(lang, status.key)}{status.reason ? ` (${status.reason}).` : "."}</p>
-            )}
             {s.cells ? (
               <CellGrid segment={s} cells={s.cells} activeId={pickedCell} onPick={pickCell} lang={lang} />
             ) : s.table && s.type === "table" ? (

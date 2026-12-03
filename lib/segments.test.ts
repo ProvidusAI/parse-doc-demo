@@ -1,4 +1,4 @@
-import { cellAccuracyNote, pickKey, pickUnits, segmentHex, segmentTag, tableStatusNote } from "./segments";
+import { cellAccuracyNote, pickKey, pickUnits, segmentHex, segmentTag } from "./segments";
 
 test("type colours match DocAI, unknown types fall back to other", () => {
   expect(segmentHex("table")).toBe("#f97316");
@@ -25,7 +25,7 @@ describe("cell picking is DocAI's (table-cell-match cellAsSegment): always the o
   });
 });
 
-describe("table notes are DocAI's (cellAccuracyNote, tableStatusNote)", () => {
+describe("table notes are DocAI's (cellAccuracyNote)", () => {
   const seg = (extra: object) => ({ id: "t", type: "table", label: "table", text: "", textless: false, box: null, ...extra });
 
   test("accuracy: none when both axes measured; columns-only or whole-cell note otherwise", () => {
@@ -34,13 +34,5 @@ describe("table notes are DocAI's (cellAccuracyNote, tableStatusNote)", () => {
     expect(cellAccuracyNote(seg({ cellGrid: { rows: "detected", cols: "estimated" } }))).toBe("note.colsEstimated");
     expect(cellAccuracyNote(seg({ cellGrid: { rows: "estimated", cols: "detected" } }))).toBe("note.cellsEstimated");
     expect(cellAccuracyNote(seg({ cellGrid: { rows: "estimated", cols: "estimated" } }))).toBe("note.cellsEstimated");
-  });
-
-  test("status: partial and failed get a note with the reason; recovered and none do not", () => {
-    expect(tableStatusNote(seg({ contentStatus: "partial", contentStatusReason: "2 of 5 rows" }))).toEqual({ key: "note.tablePartial", reason: "2 of 5 rows" });
-    expect(tableStatusNote(seg({ contentStatus: "failed" }))).toEqual({ key: "note.tableFailed", reason: null });
-    expect(tableStatusNote(seg({ type: "text", contentStatus: "failed" }))).toEqual({ key: "note.regionFailed", reason: null });
-    expect(tableStatusNote(seg({ contentStatus: "recovered" }))).toBeNull();
-    expect(tableStatusNote(seg({}))).toBeNull();
   });
 });

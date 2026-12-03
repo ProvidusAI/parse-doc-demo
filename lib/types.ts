@@ -27,7 +27,7 @@ export interface Segment {
   cells?: GroundedCell[] | null;
   /** how far to trust the cell boxes, per axis (DocAI's cellGrid) */
   cellGrid?: { rows: CellAxis; cols: CellAxis } | null;
-  /** E4c's read status for the region (DocAI contentStatus); only "partial" and "failed" show a note */
+  /** E4c's read status for the region (DocAI contentStatus); not shown on the site */
   contentStatus?: "failed" | "partial" | "recovered";
   contentStatusReason?: string;
 }
