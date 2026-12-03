@@ -21,6 +21,12 @@ const en = {
   category: "Category",
   stepOf: "Step {n} of {total}",
   notReturned: "Not returned by DocAI",
+  // DocAI's own wording (table-cell-match.ts)
+  "note.colsEstimated": "Column positions are estimated for this table — a highlighted cell may be off horizontally.",
+  "note.cellsEstimated": "Cell positions are estimated for this table — highlights are approximate.",
+  "note.tablePartial": "Part of this table could not be read",
+  "note.tableFailed": "This table could not be read",
+  "note.regionFailed": "This region could not be read",
   "upload.ocrModel": "OCR model",
   "upload.elapsed": "Parse time",
   chunks: "{n} chunks",
@@ -103,6 +109,11 @@ const ar: Record<UiKey, string> = {
   category: "الفئة",
   stepOf: "الخطوة {n} من {total}",
   notReturned: "لم يُرجعه DocAI",
+  "note.colsEstimated": "مواضع الأعمدة في هذا الجدول تقديرية، فقد تنحرف الخلية المظلّلة أفقيًا.",
+  "note.cellsEstimated": "مواضع الخلايا في هذا الجدول تقديرية، فالتظليل تقريبي.",
+  "note.tablePartial": "تعذّرت قراءة جزء من هذا الجدول",
+  "note.tableFailed": "تعذّرت قراءة هذا الجدول",
+  "note.regionFailed": "تعذّرت قراءة هذه المنطقة",
   "upload.ocrModel": "نموذج التعرّف الضوئي",
   "upload.elapsed": "مدة التحليل",
   chunks: "{n} مقاطع",
@@ -169,7 +180,7 @@ export function t(lang: UiLang, key: UiKey, vars: Record<string, string | number
   return STRINGS[lang][key].replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? `{${k}}`));
 }
 
-const CATEGORY_AR: Record<string, string> = {
+export const CATEGORY_AR: Record<string, string> = {
   administrative: "الإدارة",
   business: "الأعمال",
   chemical: "الكيمياء",

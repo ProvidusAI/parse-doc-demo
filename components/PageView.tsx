@@ -26,12 +26,12 @@ interface Props {
   /** key of the picked cell, drawn amber */
   pickedCell?: string | null;
   onPickCell?(cell: PageCell): void;
+  /** cells of every other table: outlined and tagged only (DocAI's overlay, on by default) */
+  idleCells?: { key: string; box: Box }[];
 }
 
 export interface PageCell extends PageBox {
   text: string;
-  /** a single cell, or a whole row/column band when DocAI only estimated the other axis */
-  kind?: "cell" | "row" | "column";
 }
 
 const ZOOM = 2.5;
@@ -64,7 +64,7 @@ export function reveal(box: HTMLElement | null | undefined, el: Element | null |
 }
 
 /** The page image with DocAI's grounding boxes drawn over it (0–1000 coords → %). */
-export default function PageView({ result, boxes, highlight, scanning, onHover, cells = [], pickedCell = null, onPickCell }: Props) {
+export default function PageView({ result, boxes, highlight, scanning, onHover, cells = [], pickedCell = null, onPickCell, idleCells = [] }: Props) {
   const { image, width, height } = result.page;
   const [magnify, setMagnify] = useState(false);
   const [lens, setLens] = useState<React.CSSProperties | null>(null);
@@ -249,7 +249,15 @@ export default function PageView({ result, boxes, highlight, scanning, onHover, 
             {b.tag && <span className={styles.tag}>{b.tag}</span>}
           </div>
         ))}
-      {/* DocAI's cell-level grounding (pdf-citation-panel): violet outline, darker on hover, amber when picked */}
+      {/* DocAI's cell-level grounding (pdf-citation-panel): every table's cells outlined violet with a "cell" tag;
+          the selected table's cells are buttons, darker on hover, amber when picked */}
+      {idleCells
+        .filter((c) => c.box.page === 1)
+        .map((c) => (
+          <div key={c.key} data-idle-cell={c.key} className={`${styles.cell} ${styles.idle}`} style={boxToPercent(c.box)}>
+            <span className={styles.cellTag}>cell</span>
+          </div>
+        ))}
       {cells
         .filter((c) => c.box.page === 1)
         .map((c) => (
@@ -257,7 +265,7 @@ export default function PageView({ result, boxes, highlight, scanning, onHover, 
             key={c.key}
             type="button"
             data-cell={c.key}
-            aria-label={`Table ${c.kind ?? "cell"} ${c.text || c.key}`}
+            aria-label={`Table cell ${c.text || c.key}`}
             aria-pressed={c.key === pickedCell}
             title={c.text}
             className={styles.cell}
@@ -267,7 +275,9 @@ export default function PageView({ result, boxes, highlight, scanning, onHover, 
               if (panned.current) return;
               onPickCell?.(c);
             }}
-          />
+          >
+            <span className={styles.cellTag}>cell</span>
+          </button>
         ))}
       <div className={styles.scan} aria-hidden="true" />
       {magnify && lens && <div data-lens className={styles.lens} style={{ ...lens, width: LENS, height: LENS }} aria-hidden="true" />}

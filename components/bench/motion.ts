@@ -21,14 +21,10 @@ export function initBench(D: BenchData, L: BenchCopy["script"]) {
 
   // site: the design's page list, minus any page hidden from the site (lib/bench.ts DESIGN_DOCS)
   const DOCS = D.docs;
+  // site: the page's real category and type names (page ids no longer spell them out)
   const docLabel = (name) => {
-    if (L.lang !== "en") {
-      const id = docId(name, KEYS), row = D.pages.find((p) => p[0] === id);
-      return row ? `${D.categories[row[2]][1]} · ${row[1]}` : "";
-    }
-    const [cat, ...rest] = name.replace("travel_transport", "travel").split("_");
-    const sub = rest.join(" ").replace(/\b\d+-?/g, "").replace(/-?(eng|arabic)\b/gi, (m) => (/ar/i.test(m) ? "AR" : "EN")).trim();
-    return `${cat} · ${sub || "page"}`;
+    const id = docId(name, KEYS), row = D.pages.find((p) => p[0] === id);
+    return row ? `${D.categories[row[2]][1]} · ${row[1]}` : "";
   };
 
   /* ------------------------------------------------------------------
@@ -318,22 +314,22 @@ export function initBench(D: BenchData, L: BenchCopy["script"]) {
   const CATS = [
     { name: "Financial reports", keys: ["financial"], chips: ["Tables", "Figures"], dims: [0, 1, 2, 5],
       desc: "Dense tables, financial figures, footnotes and reporting structures, plus invoices and receipts with line items, totals and vendor details.",
-      docs: ["financial_financial_reports", "financial_receipts", "financial_invoices"], challenges: ["Dense tables", "Footnotes", "Line items", "Totals"] },
+      docs: ["financial_financial-reports-01", "financial_receipts-04", "financial_invoices-01"], challenges: ["Dense tables", "Footnotes", "Line items", "Totals"] },
     { name: "Government", keys: ["government"], chips: ["Forms", "Hierarchy"], dims: [0, 2, 4, 5],
       desc: "Official notices, regulations, tender documents and application forms with formal hierarchy and structured fields.",
-      docs: ["government_regulations", "government_applications_and_forms", "government_official_notices"], challenges: ["Section hierarchy", "Form fields", "Mixed script"] },
+      docs: ["government_regulations-01", "government_forms-and-applications-01", "government_official-notices-01"], challenges: ["Section hierarchy", "Form fields", "Mixed script"] },
     { name: "Technical documents", keys: ["manufacturing", "chemical"], chips: ["Diagrams", "Annotations"], dims: [0, 2, 3, 4],
       desc: "Diagrams, annotations, complex layouts and technical information.",
-      docs: ["chemical_02-eng", "manufacturing_11-arabic", "manufacturing_01-eng"], challenges: ["Diagrams", "Annotations", "Complex layouts"] },
+      docs: ["chemical_lab-forms-and-reports-01", "manufacturing_production-and-purchase-forms-03", "manufacturing_technical-data-sheets-02"], challenges: ["Diagrams", "Annotations", "Complex layouts"] },
     { name: "Research & reports", keys: ["research", "statistical"], chips: ["Long-form", "Figures"], dims: [0, 1, 2, 3],
       desc: "Long-form content, figures, references and structured sections.",
-      docs: ["statistical_statistical_reports", "educational_05-eng", "research_research_papers"], challenges: ["Figures", "References", "Sections"] },
+      docs: ["statistical_statistical-reports-01", "educational_forms-and-applications-01", "research_research-papers-01"], challenges: ["Figures", "References", "Sections"] },
     { name: "Legal documents", keys: ["legal"], chips: ["Clauses", "Hierarchy"], dims: [0, 2, 4],
       desc: "Clauses, hierarchy, formatting and contextual content.",
-      docs: ["government_tender_documents", "government_regulations", "legal_laws"], challenges: ["Clauses", "Numbering", "Formatting"] },
+      docs: ["government_tender-documents-01", "government_regulations-01", "legal_laws-01"], challenges: ["Clauses", "Numbering", "Formatting"] },
     { name: "Complex layouts", keys: ["media"], chips: ["Multi-column", "Reading order"], dims: [0, 2, 3, 4],
       desc: "Multi-column pages, mixed content and reading-order challenges.",
-      docs: ["media_advertisements", "media_magazines", "media_newspapers"], challenges: ["Multi-column", "Mixed content", "Reading order"] },
+      docs: ["media_media-kits-and-ads-01", "media_newspapers-and-magazines-02", "media_newspapers-and-magazines-01"], challenges: ["Multi-column", "Mixed content", "Reading order"] },
   ];
 
   // site: names, chips, descriptions and challenges in the page's language (copy.ts, same order)
@@ -548,8 +544,8 @@ export function initBench(D: BenchData, L: BenchCopy["script"]) {
     const FMT = L.fmts;
     const HAS = [1, 2, 4, 8, 16].map((b, i) => [b, L.has[i]]);
     const STEP = 24;   // four rows of six
-    const pages = D.pages.map((r, i) => ({ id: r[0], sub: r[1], cat: r[2], lang: r[3], fmt: r[4], has: r[5], n: i + 1 }));
-    const state = { cat: -1, lang: -1, fmt: -1, has: 0, shown: STEP };
+    const pages = D.pages.map((r, i) => ({ id: r[0], sub: r[1], cat: r[2], lang: r[3], fmt: r[4], has: r[5], grp: r[6], n: i + 1 }));
+    const state = { cat: -1, grp: -1, lang: -1, fmt: -1, has: 0, shown: STEP };
 
     const grid = $("[data-ggrid]", root), countEl = $("[data-gcount]", root), cats = $("[data-gcats]", root);
     const empty = $("[data-gempty]", root), more = $("[data-gmore]", root), resets = $$("[data-greset]", root);
@@ -567,7 +563,7 @@ export function initBench(D: BenchData, L: BenchCopy["script"]) {
     sel.has.innerHTML = opts(L.anything, HAS.map(([b, l]) => [b, l, pages.filter((p) => p.has & b).length]));
 
     const match = (p, ignoreCat) =>
-      (ignoreCat || state.cat < 0 || p.cat === state.cat) &&
+      (ignoreCat || ((state.cat < 0 || p.cat === state.cat) && (state.grp < 0 || p.grp === state.grp))) &&
       (state.lang < 0 || p.lang === state.lang) &&
       (state.fmt < 0 || p.fmt === state.fmt) &&
       (!state.has || (p.has & state.has));
@@ -575,10 +571,97 @@ export function initBench(D: BenchData, L: BenchCopy["script"]) {
     function renderCats() {
       const pool = pages.filter((p) => match(p, true));
       const n = D.categories.map((_, i) => pool.filter((p) => p.cat === i).length);
-      const chip = (v, label, c) =>
-        `<button class="chip" type="button" data-gcat="${v}" aria-pressed="${state.cat === v}" ${c === 0 && state.cat !== v ? "disabled" : ""}>${esc(label)} <b>${fmtN(c)}</b></button>`;
+      const chip = (v, label, c) => {
+        // site: a category with sub-categories opens a menu of them; the chip then names the one picked
+        const subs = v >= 0 && canMenu ? D.categories[v][2] : [];
+        if (state.cat === v && state.grp >= 0) { label = `${label} › ${subs[state.grp]}`; c = pool.filter((p) => p.cat === v && p.grp === state.grp).length; }
+        const menuAttrs = subs.length > 1 ? ` aria-haspopup="menu" aria-expanded="${menuCat === v}"` : "";
+        const caret = subs.length > 1 ? `<svg class="chip__caret" width="8" height="8" viewBox="0 0 8 8" aria-hidden="true"><path d="M1 2.5 4 5.5 7 2.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>` : "";
+        return `<button class="chip" type="button" data-gcat="${v}" aria-pressed="${state.cat === v}"${menuAttrs} ${c === 0 && state.cat !== v ? "disabled" : ""}>${esc(label)} <b>${fmtN(c)}</b>${caret}</button>`;
+      };
       cats.innerHTML = chip(-1, L.allCats, pool.length) + D.categories.map(([, label], i) => chip(i, label, n[i])).join("");
     }
+
+    // site: sub-category menu, in the top layer so the scrolling chip row can't clip it
+    const menu = document.createElement("div");
+    menu.className = "gal__menu";
+    menu.setAttribute("popover", "manual");   // closed by the script: outside press, Esc, pointer leaving
+    menu.setAttribute("role", "menu");
+    root.append(menu);
+    const canMenu = typeof menu.showPopover === "function";
+    let menuCat = -1;
+    const chipOf = (i) => $(`[data-gcat="${i}"]`, cats);
+    function placeMenu() {
+      const r = chipOf(menuCat).getBoundingClientRect(), w = menu.offsetWidth, vw = document.documentElement.clientWidth;
+      const x = getComputedStyle(root).direction === "rtl" ? r.right - w : r.left;
+      menu.style.left = `${Math.max(8, Math.min(x, vw - w - 8))}px`;
+      menu.style.top = `${r.bottom + 6}px`;
+    }
+    function openMenu(i, focus = true) {
+      clearTimeout(hoverOff);
+      const focusIn = () => ($('[aria-checked="true"]:not(:disabled)', menu) || $("button:not(:disabled)", menu)).focus({ preventScroll: true });
+      if (menuCat === i) { if (focus) focusIn(); return; }
+      if (menuCat >= 0) closeMenu();
+      const [, label, subs] = D.categories[i];
+      const pool = pages.filter((p) => match(p, true) && p.cat === i);
+      const item = (g, name, c) => {
+        const on = state.cat === i && state.grp === g;
+        return `<button type="button" role="menuitemradio" aria-checked="${on}" data-ggrp="${g}" ${c === 0 && !on ? "disabled" : ""}><span>${esc(name)}</span><b>${fmtN(c)}</b></button>`;
+      };
+      menu.setAttribute("aria-label", fill(L.subsOf, { cat: label }));
+      menu.innerHTML = item(-1, fill(L.allSubs, { cat: label }), pool.length) +
+        subs.map((name, g) => item(g, name, pool.filter((p) => p.grp === g).length)).join("");
+      menuCat = i;
+      chipOf(i).setAttribute("aria-expanded", "true");
+      menu.showPopover();
+      placeMenu();
+      if (focus) focusIn();
+    }
+    function closeMenu() {
+      if (menuCat < 0) return;
+      clearTimeout(hoverOff);
+      chipOf(menuCat)?.setAttribute("aria-expanded", "false");
+      menuCat = -1;
+      menu.hidePopover();
+    }
+    menu.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-ggrp]");
+      if (!b || b.disabled) return;
+      const i = menuCat;
+      closeMenu();
+      state.cat = i;
+      state.grp = +b.dataset.ggrp;
+      refresh();
+      chipOf(i)?.focus();
+    });
+    menu.addEventListener("keydown", (e) => {
+      const items = $$("button:not(:disabled)", menu), k = items.indexOf(document.activeElement);
+      const to = { ArrowDown: k + 1, ArrowUp: k - 1, Home: 0, End: items.length - 1 }[e.key];
+      if (to !== undefined) { e.preventDefault(); items[(to + items.length) % items.length].focus(); }
+      else if (e.key === "Escape" || e.key === "Tab") { e.preventDefault(); const i = menuCat; closeMenu(); chipOf(i)?.focus(); }
+    });
+    // the menu is fixed, so it follows its chip when the page or the chip row scrolls (clicking a half-hidden chip scrolls the row)
+    document.addEventListener("scroll", (e) => { if (menuCat >= 0 && !menu.contains(e.target)) placeMenu(); }, { capture: true, passive: true });
+    window.addEventListener("resize", () => { if (menuCat >= 0) closeMenu(); });
+    // with a mouse the menu opens on hover and closes a moment after the pointer leaves both chip and menu
+    let hoverOff = 0;
+    const mouse = (e) => e.pointerType === "mouse";
+    cats.addEventListener("pointerover", (e) => {
+      const b = mouse(e) && e.target.closest("[aria-haspopup]");
+      if (b && !b.disabled) { clearTimeout(hoverOff); if (menuCat !== +b.dataset.gcat) openMenu(+b.dataset.gcat, false); }
+    });
+    menu.addEventListener("pointerover", () => clearTimeout(hoverOff));
+    const leave = (e) => {
+      if (!mouse(e) || menuCat < 0 || menu.contains(document.activeElement)) return;
+      clearTimeout(hoverOff);
+      hoverOff = setTimeout(() => { if (!menu.matches(":hover") && !chipOf(menuCat)?.matches(":hover")) closeMenu(); }, 200);
+    };
+    cats.addEventListener("pointerout", leave);
+    document.addEventListener("pointerdown", (e) => {
+      if (menuCat >= 0 && !menu.contains(e.target) && !chipOf(menuCat)?.contains(e.target)) closeMenu();
+    });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menuCat >= 0) closeMenu(); });
+    menu.addEventListener("pointerout", leave);
 
     // Compact card for a 6-per-row grid; the full description lives in the title and accessible name.
     const LANG_S = L.langsShort, FMT_S = L.fmtsShort;
@@ -618,13 +701,19 @@ export function initBench(D: BenchData, L: BenchCopy["script"]) {
     cats.addEventListener("click", (e) => {
       const b = e.target.closest("[data-gcat]");
       if (!b || b.disabled) return;
+      if (b.hasAttribute("aria-haspopup")) {
+        const i = +b.dataset.gcat;
+        openMenu(i);   // already open from hovering: moves focus into it
+        return;
+      }
       state.cat = +b.dataset.gcat;
+      state.grp = -1;
       refresh();
       $(`[data-gcat="${state.cat}"]`, cats)?.focus();
     });
     Object.entries(sel).forEach(([k, s]) => s.addEventListener("change", () => { state[k] = +s.value; if (k === "has" && state.has < 0) state.has = 0; refresh(); }));
     resets.forEach((b) => b.addEventListener("click", () => {
-      Object.assign(state, { cat: -1, lang: -1, fmt: -1, has: 0 });
+      Object.assign(state, { cat: -1, grp: -1, lang: -1, fmt: -1, has: 0 });
       Object.values(sel).forEach((s) => (s.value = "-1"));
       refresh();
       $('[data-gcat="-1"]', cats).focus();

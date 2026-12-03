@@ -1,4 +1,5 @@
 import type { Box, GroundedCell, Segment } from "./types";
+import type { UiKey } from "./i18n";
 
 /** DocAI's element-type colours (docai-web lib/segment-colors.ts), so pages read the same as in the app. */
 const SEGMENT_HEX: Record<string, string> = {
@@ -27,42 +28,30 @@ export const segmentHex = (type: string) => SEGMENT_HEX[known(type)];
 /** Corner tag on a page box: chunk number and wire type, e.g. "9.figure". */
 export const segmentTag = (n: number, type: string) => `${n}.${known(type)}`;
 
-/** What a click picks on a table: a cell, or a whole row / column band when the other axis is a guess. */
+/** What a click picks on a table: always the one cell, with its own box (DocAI's cellAsSegment). */
 export interface PickUnit {
   key: string;
   box: Box;
   text: string;
-  kind: "cell" | "row" | "column";
 }
 
-type Grid = Segment["cellGrid"];
-// DocAI's parsing docs: when only one axis is a guess, pick the band along the measured axis (row or
-// column). When both are guesses there is no better band, so the (approximate) cell itself is picked.
-const pickKind = (g: Grid): PickUnit["kind"] => {
-  const rows = g?.rows === "estimated";
-  const cols = g?.cols === "estimated";
-  return cols && !rows ? "row" : rows && !cols ? "column" : "cell";
-};
+/** The pick key of a cell: `<seg>#r<row>c<col>`, as DocAI ids a picked cell. */
+export const pickKey = (segmentId: string, c: GroundedCell) => `${segmentId}#r${c.row}c${c.col}`;
 
-/** The pick key a cell belongs to: `<seg>#r1c0`, `<seg>#r1` or `<seg>#c0`. */
-export function pickKey(segmentId: string, c: GroundedCell, grid: Grid): string {
-  const kind = pickKind(grid);
-  return `${segmentId}#${kind === "cell" ? `r${c.row}c${c.col}` : kind === "row" ? `r${c.row}` : `c${c.col}`}`;
+/** The table's pickable cells, in grid order. */
+export const pickUnits = (segmentId: string, cells: GroundedCell[]): PickUnit[] =>
+  cells.map((c) => ({ key: pickKey(segmentId, c), box: c.box, text: c.text }));
+
+/** DocAI's cellAccuracyNote: how far to trust the cell boxes; null when both axes were measured. */
+export function cellAccuracyNote(s: Segment): UiKey | null {
+  const g = s.cellGrid;
+  if (!g || (g.rows === "detected" && g.cols === "detected")) return null;
+  return g.rows === "detected" ? "note.colsEstimated" : "note.cellsEstimated";
 }
 
-/** The table's pickable units, in reading order; a band's box spans all its cells. */
-export function pickUnits(segmentId: string, cells: GroundedCell[], grid: Grid): PickUnit[] {
-  const kind = pickKind(grid);
-  const units = new Map<string, PickUnit & { texts: string[] }>();
-  for (const c of cells) {
-    const key = pickKey(segmentId, c, grid);
-    const u = units.get(key);
-    if (!u) {
-      units.set(key, { key, box: { ...c.box }, text: "", kind, texts: [c.text] });
-      continue;
-    }
-    u.box = { page: u.box.page, x0: Math.min(u.box.x0, c.box.x0), y0: Math.min(u.box.y0, c.box.y0), x1: Math.max(u.box.x1, c.box.x1), y1: Math.max(u.box.y1, c.box.y1) };
-    u.texts.push(c.text);
-  }
-  return [...units.values()].map(({ texts, ...u }) => ({ ...u, text: texts.filter(Boolean).join(" · ") }));
+/** DocAI's tableStatusNote: a region E4c could not read, or read only in part. */
+export function tableStatusNote(s: Segment): { key: UiKey; reason: string | null } | null {
+  const key = s.contentStatus === "failed" ? (s.type === "table" ? "note.tableFailed" : "note.regionFailed")
+    : s.contentStatus === "partial" ? "note.tablePartial" : null;
+  return key && { key, reason: s.contentStatusReason?.trim() || null };
 }

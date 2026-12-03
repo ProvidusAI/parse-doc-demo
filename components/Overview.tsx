@@ -5,8 +5,8 @@ import type { Manifest, ShowcaseResult } from "@/lib/types";
 import HeroSpecimen from "./HeroSpecimen";
 import styles from "./Overview.module.css";
 
-/** The page the hero shows: a Saudi tender annex (TAQEEM) where DocAI's boxes and text are both right, cell for cell. */
-export const HERO_PAGE = "e4c/223_tender_documents_bid_attachment_p9";
+/** The page the hero shows: a TAQEEM (Saudi valuers' authority) tender price table where DocAI's boxes and text are both right, cell for cell. */
+export const HERO_PAGE = "government/tender-documents-01";
 
 /** Western digits on both sites, grouped: 1,001 */
 const n = (v: number) => v.toLocaleString("en-US");

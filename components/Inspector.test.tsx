@@ -305,10 +305,14 @@ test("a cell picked in the panel scrolls the page to it", () => {
   expect(viewport.scrollTo).toHaveBeenCalledWith({ top: 362, left: 0, behavior: "smooth" });
 });
 
-test("a row band on the page is labelled as a row", () => {
-  const cells = [{ key: "seg-2#r1", box: { page: 1, x0: 100, y0: 200, x1: 500, y1: 250 }, text: "Product 1 · 10", kind: "row" as const }];
-  render(<PageView result={result} boxes={[]} highlight={null} scanning={false} cells={cells} pickedCell="seg-2#r1" />);
-  expect(screen.getByRole("button", { name: "Table row Product 1 · 10" })).toHaveAttribute("aria-pressed", "true");
+test("cells of the other tables are outlined but not pickable, like DocAI's overlay", () => {
+  const idleCells = [{ key: "seg-9#r0c0", box: { page: 1, x0: 100, y0: 600, x1: 300, y1: 650 } }];
+  const { container } = render(<PageView result={result} boxes={[]} highlight={null} scanning={false} idleCells={idleCells} />);
+  const idle = container.querySelector('[data-idle-cell="seg-9#r0c0"]')!;
+  expect(idle).toHaveStyle({ left: "10%", top: "60%", width: "20%", height: "5%" });
+  expect(idle.tagName).toBe("DIV");
+  expect(idle).toHaveTextContent("cell");
+  expect(screen.queryByRole("button", { name: /Table cell/ })).toBeNull();
 });
 
 test("picking a cell on the page selects it in the chunk grid", async () => {

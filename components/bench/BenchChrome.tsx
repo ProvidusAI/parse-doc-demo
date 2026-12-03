@@ -1,5 +1,5 @@
 import { localePath } from "@/lib/locale";
-import { fill, type BenchCopy } from "./copy";
+import type { BenchCopy } from "./copy";
 import LangSwitch from "./LangSwitch";
 import { CASES } from "./useCases";
 import { CONNECTORS, INT_COPY, WF_COPY, WORKFLOWS } from "./workflowData";
@@ -66,32 +66,36 @@ function IntegrationsMenu({ c }: { c: BenchCopy }) {
   );
 }
 
-/** The design's sticky tab bar. Its current tab is set by the homepage's script as you scroll. `other` is this page in
- * the other language; the other homepage when not given. */
-export function BenchNav({ c, at, cats, other, current }: Props & { cats: number; other?: string; current?: "industries" | "integrations" }) {
+/** The design's sticky tab bar: the ProvidusBench logo (home), the tabs, then the language toggle and Try DocAI.
+ * Its current tab is set by the homepage's script as you scroll. `other` is this page in the other language; the other
+ * homepage when not given. */
+export function BenchNav({ c, at, other, current }: Props & { other?: string; current?: "industries" | "integrations" }) {
   const n = c.nav;
   const s = `${at}#`;
+  const [en, ar] = n.langs;
+  const otherLink = <LangSwitch href={other ?? n.other.href} lang={n.other.lang} label={c.lang === "en" ? ar : en} />;
   return (
     <header className="nav">
       <div className="container nav__inner">
+        <a className="nav__logo" href={`${s}top`} aria-label={c.band.homeAria} dir="ltr">
+          <img src="/brand/logo-color.png" alt="" width="725" height="849" /><span>ProvidusBench</span>
+        </a>
         <nav className="nav__tabs" aria-label={n.primary}>
-          <a href={`${s}top`} data-nav="top" aria-current={at === "" ? "true" : undefined}>{br(n.home)}</a>
           <a href={`${s}leaderboard`} data-nav="leaderboard">{br(n.leaderboard)}</a>
           <div className="nav__menu">
             <a href={localePath(c.lang, "/industries")} aria-current={current === "industries" ? "true" : undefined}>{br(n.industries)}<Caret /></a>
             <IndustriesMenu c={c} />
           </div>
           <a href={`${s}dataset`} data-nav="dataset" className="hide-sm">{br(n.dataset)}</a>
-          <a href={`${s}metrics`} data-nav="metrics" className="hide-sm">{br(n.metrics)}</a>
-          <a href={`${s}categories`} data-nav="categories" className="hide-sm">{br(n.categories)}<span className="nav__count" aria-label={fill(n.catsAria, { n: cats })}>{cats}</span></a>
-          <a href={`${s}methodology`} data-nav="methodology" className="hide-sm">{br(n.methodology)}</a>
           <div className="nav__menu nav__menu--end hide-sm">
             <a href={localePath(c.lang, "/integrations")} aria-current={current === "integrations" ? "true" : undefined}>{br(n.integrations)}<Caret /></a>
             <IntegrationsMenu c={c} />
           </div>
           <a href="https://docs.providus.ai/introduction" className="hide-sm" target="_blank" rel="noopener">{n.docs}</a>
-          <LangSwitch href={other ?? n.other.href} lang={n.other.lang} label={n.other.label} />
         </nav>
+        <div className="nav__lang" role="group" aria-label={n.langAria}>
+          {c.lang === "en" ? <><span aria-current="true" lang="en">{en}</span>{otherLink}</> : <>{otherLink}<span aria-current="true" lang="ar">{ar}</span></>}
+        </div>
         <a className="nav__cta" href="https://platform.providus.ai/" target="_blank" rel="noopener">
           <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" strokeWidth="1.4"/></svg>
           <span>{n.try}</span>

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { recordRows, recordSheets, sheetRows, tableSheet, toCsv } from "@/lib/export";
 import { t, type UiLang } from "@/lib/i18n";
-import { pickKey, pickUnits, type PickUnit, segmentHex } from "@/lib/segments";
+import { cellAccuracyNote, pickKey, pickUnits, type PickUnit, segmentHex, tableStatusNote } from "@/lib/segments";
 import { hasArabic } from "@/lib/showcase";
 import type { GroundedCell, Segment, ShowcaseResult } from "@/lib/types";
 import ExportButtons from "./ExportButtons";
@@ -67,33 +67,56 @@ function TableGrid({ table }: { table: NonNullable<Segment["table"]> }) {
   );
 }
 
+/** DocAI's gridRows (docai-web table-cell-grid): rows in column order, null for a slot no cell covers (kept as
+ * an empty cell so the columns after it stay in place), slots under another cell's span left out. */
+function gridRows(cells: GroundedCell[]): (GroundedCell | null)[][] {
+  const at = new Map<string, GroundedCell>();
+  const covered = new Set<string>();
+  let rowCount = 0;
+  let colCount = 0;
+  for (const c of cells) {
+    const rs = Math.max(1, c.rowSpan || 1);
+    const cs = Math.max(1, c.colSpan || 1);
+    at.set(`${c.row}:${c.col}`, c);
+    rowCount = Math.max(rowCount, c.row + rs);
+    colCount = Math.max(colCount, c.col + cs);
+    for (let r = c.row; r < c.row + rs; r++)
+      for (let k = c.col; k < c.col + cs; k++) if (r !== c.row || k !== c.col) covered.add(`${r}:${k}`);
+  }
+  return Array.from({ length: rowCount }, (_, r) =>
+    Array.from({ length: colCount }, (_, k) => k).flatMap((k) => {
+      const c = at.get(`${r}:${k}`);
+      return c ? [c] : covered.has(`${r}:${k}`) ? [] : [null];
+    }),
+  );
+}
+
 /**
- * DocAI's CellGrid (docai-web doc-parse-panel): every cell of the grounding grid is a button;
- * picking one grounds it on the page — the cell, or its row/column band when only the other axis
- * was estimated (pickKey).
+ * DocAI's CellGrid (docai-web table-cell-grid): every cell of the grounding grid is a button;
+ * picking one grounds that cell on the page, whatever the grid confidence (the note below says how far to trust it).
  */
-function CellGrid({ segment, cells, activeId, onPick }: {
+function CellGrid({ segment, cells, activeId, onPick, lang }: {
   segment: Segment;
   cells: GroundedCell[];
   activeId: string | null;
   onPick(unit: PickUnit): void;
+  lang: UiLang;
 }) {
-  const units = new Map(pickUnits(segment.id, cells, segment.cellGrid).map((u) => [u.key, u]));
-  const rows: GroundedCell[][] = [];
-  for (const c of cells) {
-    rows[c.row] ??= [];
-    rows[c.row][c.col] = c;
-  }
+  const units = new Map(pickUnits(segment.id, cells).map((u) => [u.key, u]));
+  const accuracy = cellAccuracyNote(segment);
+  const rows = gridRows(cells);
   const span = (n: number) => Math.min(Math.max(n || 1, 1), 1000);
   return (
+    <>
       <div className={styles.tableWrap}>
-        <table className={styles.grid}>
+        {/* col counts left to right on the page in every script (DocAI's cell contract), so no RTL here */}
+        <table className={styles.grid} dir="ltr">
           <tbody>
-            {Array.from(rows, (row, r) => (
+            {rows.map((row, r) => (
               <tr key={r}>
-                {(row ?? []).map((c) => {
-                  if (!c) return null;
-                  const id = pickKey(segment.id, c, segment.cellGrid);
+                {row.map((c, slot) => {
+                  if (!c) return <td key={`hole-${slot}`} />;
+                  const id = pickKey(segment.id, c);
                   const unit = units.get(id)!;
                   const Cell = c.header ? "th" : "td";
                   return (
@@ -118,13 +141,15 @@ function CellGrid({ segment, cells, activeId, onPick }: {
           </tbody>
         </table>
       </div>
+      {accuracy && <p className={styles.cellNote}>{t(lang, accuracy)}</p>}
+    </>
   );
 }
 
 export function ChunksStage({ result, lang, onHighlight, highlight = null, onCell, pickedCell = null }: StageProps) {
   const cards = useRef<Record<string, HTMLLIElement | null>>({});
 
-  // clicking the picked cell (or band) again clears it
+  // clicking the picked cell again clears it
   const pickCell = (u: PickUnit) => onCell?.(pickedCell === u.key ? null : { key: u.key, box: u.box });
 
   // a box hovered on the page brings its chunk into view; scroll only the panel body, never the page
@@ -173,6 +198,7 @@ export function ChunksStage({ result, lang, onHighlight, highlight = null, onCel
       <ul className={styles.rows}>
         {result.segments.map((s, i) => {
           const sheet = tableSheet(s, i + 1);
+          const status = tableStatusNote(s);
           return (
           <li
             key={s.id}
@@ -198,9 +224,12 @@ export function ChunksStage({ result, lang, onHighlight, highlight = null, onCel
               )}
               {s.box && <span className={styles.pg}>P.{s.box.page}</span>}
             </div>
+            {status && (
+              <p className={styles.statusNote}>{t(lang, status.key)}{status.reason ? ` (${status.reason}).` : "."}</p>
+            )}
             {s.cells ? (
-              <CellGrid segment={s} cells={s.cells} activeId={pickedCell} onPick={pickCell} />
-            ) : s.table ? (
+              <CellGrid segment={s} cells={s.cells} activeId={pickedCell} onPick={pickCell} lang={lang} />
+            ) : s.table && s.type === "table" ? (
               <TableGrid table={s.table} />
             ) : s.textless ? (
               <DocText text={`[${s.label}]`} className={styles.muted} />

@@ -20,7 +20,7 @@ export default function BenchPage({ lang, manifest, other, current, children }: 
   return (
     <div className={`pb ${geist.variable} ${geistMono.variable}`} lang={lang} dir={c.dir}>
       <a className="skip-link" href="#main">{c.nav.skip}</a>
-      <BenchNav c={c} at={HOME[lang]} cats={data.categories.length} other={other} current={current} />
+      <BenchNav c={c} at={HOME[lang]} other={other} current={current} />
       <main id="main">{children}</main>
       <BenchFooter c={c} at={HOME[lang]} />
       <BenchMotion data={data} words={c.script} />

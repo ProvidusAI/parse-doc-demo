@@ -24,7 +24,7 @@ test("category names in Arabic, English for any category without one", () => {
 });
 
 test("page type names in Arabic, English for any type without one", () => {
-  expect(pageLabel("ar", "Receipts")).toBe("إيصالات");
+  expect(pageLabel("ar", "Receipts")).toBe("الإيصالات");
   expect(pageLabel("ar", "A type added later")).toBe("A type added later");
   expect(pageLabel("en", "Receipts")).toBe("Receipts");
 });
