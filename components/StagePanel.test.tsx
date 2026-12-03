@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { useState } from "react";
 import type { UiLang } from "@/lib/i18n";
 import type { ShowcaseResult } from "@/lib/types";
@@ -113,20 +113,31 @@ test("table cells are clickable and ground the cell on the page, like DocAI", ()
   expect(screen.queryByText(/estimated/)).not.toBeInTheDocument(); // precise grid: no note
 });
 
+test("the cell grid is laid out as on the page, like DocAI's: left to right, an empty slot keeps its place", () => {
+  // row 1 has no cell at col 1 (DocAI found none there) and row 0's header spans two rows at col 2
+  const tall = { ...cell(0, 2, "Note", true), rowSpan: 2 };
+  const r = { ...result, segments: result.segments.map((s) =>
+    s.id === "seg-2" ? { ...s, cells: [cell(0, 0, "Item", true), cell(0, 1, "Qty", true), tall, cell(1, 0, "Product 1")], cellGrid: { rows: "detected" as const, cols: "detected" as const } } : s) };
+  render(<StagePanel result={r} lang="ar" onLang={vi.fn()} onView={vi.fn()} onHighlight={vi.fn()} />);
+  const table = screen.getByRole("table");
+  expect(table).toHaveAttribute("dir", "ltr"); // col counts left to right on the page, in every script
+  const rows = within(table).getAllByRole("row");
+  expect(within(rows[1]).getAllByRole("cell").map((c) => c.textContent)).toEqual(["Product 1", ""]); // hole kept, span slot left out
+});
+
 test("a cell picked on the page shows as picked in the grid", () => {
   render(<StagePanel result={withCells({ rows: "detected", cols: "detected" })} lang="en" onLang={vi.fn()} onView={vi.fn()} onHighlight={vi.fn()} pickedCell="seg-2#r1c1" />);
   expect(screen.getByRole("button", { name: "10" })).toHaveAttribute("aria-pressed", "true");
   expect(screen.getByRole("button", { name: "Product 1" })).toHaveAttribute("aria-pressed", "false");
 });
 
-test("columns estimated: picking a cell picks its whole row, like DocAI's cellGrid rule", () => {
+test("columns estimated: picking a cell still picks that one cell, like DocAI", () => {
   const onCell = vi.fn();
-  render(<StagePanel result={withCells({ rows: "detected", cols: "estimated" })} lang="en" onLang={vi.fn()} onView={vi.fn()} onHighlight={vi.fn()} onCell={onCell} pickedCell="seg-2#r1" />);
+  render(<StagePanel result={withCells({ rows: "detected", cols: "estimated" })} lang="en" onLang={vi.fn()} onView={vi.fn()} onHighlight={vi.fn()} onCell={onCell} pickedCell="seg-2#r1c0" />);
   expect(screen.getByRole("button", { name: "Product 1" })).toHaveAttribute("aria-pressed", "true");
-  expect(screen.getByRole("button", { name: "10" })).toHaveAttribute("aria-pressed", "true");
-  expect(screen.getByRole("button", { name: "Qty" })).toHaveAttribute("aria-pressed", "false");
+  expect(screen.getByRole("button", { name: "10" })).toHaveAttribute("aria-pressed", "false");
   fireEvent.click(screen.getByRole("button", { name: "Qty" }));
-  expect(onCell).toHaveBeenLastCalledWith({ key: "seg-2#r0", box: { page: 1, x0: 0, y0: 0, x1: 200, y1: 20 } });
+  expect(onCell).toHaveBeenLastCalledWith({ key: "seg-2#r0c1", box: { page: 1, x0: 100, y0: 0, x1: 200, y1: 20 } });
 });
 
 test("both axes estimated: each cell is still pickable on its own", () => {
@@ -157,9 +168,18 @@ test("a cell picked on the page scrolls into view in the table and the panel", (
   expect(panel.scrollTo).not.toHaveBeenCalled();
 });
 
-test("no cell-accuracy note is shown, even for estimated grids", () => {
-  render(<StagePanel result={withCells({ rows: "estimated", cols: "estimated" })} lang="en" onLang={vi.fn()} onView={vi.fn()} onHighlight={vi.fn()} />);
+test("estimated grids carry DocAI's accuracy note; measured ones none", () => {
+  render(<StagePanel result={withCells({ rows: "detected", cols: "estimated" })} lang="en" onLang={vi.fn()} onView={vi.fn()} onHighlight={vi.fn()} />);
+  expect(screen.getByText("Column positions are estimated for this table — a highlighted cell may be off horizontally.")).toBeInTheDocument();
+  cleanup();
+  render(<StagePanel result={withCells({ rows: "detected", cols: "detected" })} lang="en" onLang={vi.fn()} onView={vi.fn()} onHighlight={vi.fn()} />);
   expect(screen.queryByText(/estimated/i)).not.toBeInTheDocument();
+});
+
+test("a partly read table carries DocAI's status note with its reason", () => {
+  const partial = { ...result, segments: result.segments.map((s) => (s.id === "seg-2" ? { ...s, contentStatus: "partial" as const, contentStatusReason: "2 rows unread" } : s)) };
+  render(<StagePanel result={partial} lang="en" onLang={vi.fn()} onView={vi.fn()} onHighlight={vi.fn()} />);
+  expect(screen.getByText("Part of this table could not be read (2 rows unread).")).toBeInTheDocument();
 });
 
 test("page with no segments still shows the run cards", () => {

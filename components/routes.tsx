@@ -48,7 +48,7 @@ export async function DatasetPagePage({ lang, id }: { lang: UiLang; id: string[]
   const { m, c, index } = await findPage(id);
   const detail = <PageDetail lang={lang} category={{ key: c.key, label: c.label }} pages={c.pages} index={index} />;
   return (
-    <BenchFrame lang={lang} cats={m.categories.length} other={pageHref(lang === "en" ? "ar" : "en", c.pages[index].id)}>
+    <BenchFrame lang={lang} other={pageHref(lang === "en" ? "ar" : "en", c.pages[index].id)}>
       {detail}
     </BenchFrame>
   );

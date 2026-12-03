@@ -532,3 +532,19 @@
 .bar .seg {
   margin-bottom: 0;
 }
+/* DocAI's table notes (table-cell-grid): an amber note for a region E4c could not fully read, a quiet line under
+   the grid when the cell boxes are estimated */
+.statusNote {
+  margin: 0;
+  border: 1px solid #fde68a;
+  background: #fffbeb;
+  color: #92400e;
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 500;
+}
+.cellNote {
+  margin: 0;
+  color: var(--t3);
+  font-size: 10px;
+}

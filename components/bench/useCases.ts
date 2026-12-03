@@ -24,7 +24,7 @@ export interface UseCase {
 export const CASES: Record<string, UseCase[]> = {
   financials: [
     {
-      page: "financial/invoices",
+      page: "financial/invoices-01",
       en: {
         name: "Accounts payable & invoice processing",
         about: "A bilingual Saudi tax invoice: supplier and customer details in Arabic and English, a line-item table with quantity, VAT and freight, and the grand total.",
@@ -41,7 +41,7 @@ export const CASES: Record<string, UseCase[]> = {
       },
     },
     {
-      page: "e4c/119_receipts_056_receipt_arabic-english_p1",
+      page: "financial/receipts-07",
       en: {
         name: "Expense & receipt processing",
         about: "An Arabic retail receipt: date and receipt number, an item table with quantities and prices, and a totals block with discount, net amount and item count.",
@@ -58,17 +58,17 @@ export const CASES: Record<string, UseCase[]> = {
       },
     },
     {
-      page: "e4c/009_financial_reports_62_p6",
+      page: "financial/financial-reports-03",
       en: {
         name: "Financial statement analysis",
-        about: "Notes to Al Rajhi Bank's interim financial statements, in Arabic: financing split by retail and corporate over three periods, and the movement in impairment allowances.",
+        about: "Al Rajhi Bank's interim consolidated income statement, in Arabic: financing and investment income, returns, fees and net income for the three and nine months to 30 September, 2024 against 2023.",
         docs: ["Annual and interim reports", "Financial statements", "Notes and disclosures"],
         extracts: "Statement tables cell by cell, with their row and column headings, periods and the notes that explain them.",
         impact: ["Spread financials in minutes instead of days", "Compare Arabic and English filings side by side", "Trace every figure back to its table cell"],
       },
       ar: {
         name: "تحليل القوائم المالية",
-        about: "إيضاحات حول القوائم المالية المرحلية لمصرف الراجحي بالعربية: التمويل موزعًا بين الأفراد والشركات لثلاث فترات، وحركة مخصص الانخفاض في القيمة.",
+        about: "قائمة الدخل المرحلية الموحدة لمصرف الراجحي بالعربية: دخل التمويل والاستثمار والعوائد والرسوم وصافي الدخل لفترتي الثلاثة والتسعة أشهر المنتهية في 30 سبتمبر، 2024 مقارنة بعام 2023.",
         docs: ["التقارير السنوية والمرحلية", "القوائم المالية", "الإيضاحات والإفصاحات"],
         extracts: "جداول القوائم خلية بخلية، مع عناوين الصفوف والأعمدة والفترات والإيضاحات التي تشرحها.",
         impact: ["تحليل القوائم المالية في دقائق بدل أيام", "مقارنة الإفصاحات العربية والإنجليزية جنبًا إلى جنب", "تتبّع كل رقم إلى خليته في الجدول"],
@@ -77,7 +77,7 @@ export const CASES: Record<string, UseCase[]> = {
   ],
   insurance: [
     {
-      page: "health/09-arabic",
+      page: "health/medical-forms-04",
       en: {
         name: "Underwriting & eligibility",
         about: "A bilingual medical examination form: a section the applicant fills in (ID, medicines, allergies, chronic conditions) and a physical-examination checklist for the doctor.",
@@ -94,7 +94,7 @@ export const CASES: Record<string, UseCase[]> = {
       },
     },
     {
-      page: "added/health/041-abu-dhabi-national-takaful-reimbursement-claim-form_p1",
+      page: "health/insurance-01",
       en: {
         name: "Claims processing",
         about: "An Abu Dhabi National Takaful reimbursement claim form: member details, bank details for settlement and the member's declaration.",
@@ -111,7 +111,7 @@ export const CASES: Record<string, UseCase[]> = {
       },
     },
     {
-      page: "health/06-arabic",
+      page: "health/medical-forms-02",
       en: {
         name: "Medical evidence review",
         about: "An Arabic medical report form from a Saudi health directorate: patient fields (name, ID, nationality, age, occupation, medical record number) and the doctor's report.",
@@ -130,7 +130,7 @@ export const CASES: Record<string, UseCase[]> = {
   ],
   healthcare: [
     {
-      page: "health/10-arabic",
+      page: "health/medical-forms-05",
       en: {
         name: "Patient intake & triage",
         about: "A Ministry of Health emergency department visit form printed from the hospital system: barcode, patient, and visit date and time, in Arabic and English.",
@@ -147,7 +147,7 @@ export const CASES: Record<string, UseCase[]> = {
       },
     },
     {
-      page: "added/health/060-dubai-health-authority-nabidh-nabidh-consent-form-to-registe_p5",
+      page: "health/medical-forms-08",
       en: {
         name: "Consent & health-record registration",
         about: "A Dubai NABIDH consent form to register a patient's health record, in Arabic and English: patient details, a legal representative for under-18s, signature and date.",
@@ -164,7 +164,7 @@ export const CASES: Record<string, UseCase[]> = {
       },
     },
     {
-      page: "added/health/058-immunize-org-immunization-schedule-arabic_p1",
+      page: "health/vaccination-02",
       en: {
         name: "Clinical schedules & guidelines",
         about: "An Arabic childhood immunization schedule: a vaccine-by-age table with notes and footnotes.",
@@ -183,7 +183,7 @@ export const CASES: Record<string, UseCase[]> = {
   ],
   "supply-chain": [
     {
-      page: "manufacturing/02-eng",
+      page: "manufacturing/production-and-purchase-forms-01",
       en: {
         name: "Procurement & invoice matching",
         about: "A manufacturing purchase order: buyer, vendor and ship-to blocks, PO number and date, and a line-item table.",
@@ -200,7 +200,7 @@ export const CASES: Record<string, UseCase[]> = {
       },
     },
     {
-      page: "postal/05-arabic",
+      page: "postal/postal-and-customs-forms-05",
       en: {
         name: "Customs entry & clearance",
         about: "A CN23 customs declaration in Arabic and French: sender and addressee, sender's reference, contents and the instructions for declaring them.",
@@ -217,7 +217,7 @@ export const CASES: Record<string, UseCase[]> = {
       },
     },
     {
-      page: "marine/11-arabic",
+      page: "marine/cargo-documents-03",
       en: {
         name: "Freight & shipping documents",
         about: "A bilingual container booking form from a shipping agency: voyage and booking number, shipper and consignee, and cargo details across five tables.",
@@ -239,18 +239,18 @@ export const CASES: Record<string, UseCase[]> = {
 /** Extra words the search matches for each use case (by its page): synonyms, and Arabic singulars of the plurals
  * used above, since Arabic broken plurals (فواتير / فاتورة) don't contain their singular. */
 export const CASE_KEYS: Record<string, Record<UiLang, string>> = {
-  "financial/invoices": { en: "AP payables vendor bill VAT invoice", ar: "فاتورة ضريبة مورد حسابات دائنة" },
-  "e4c/119_receipts_056_receipt_arabic-english_p1": { en: "expense receipt slip till", ar: "إيصال مصروف شراء متجر" },
-  "e4c/009_financial_reports_62_p6": { en: "annual report balance sheet bank statements", ar: "قائمة مالية تقرير سنوي ميزانية بنك مصرف" },
-  "health/09-arabic": { en: "medical exam policy application underwriting", ar: "اكتتاب فحص طبي تأمين وثيقة طلب" },
-  "added/health/041-abu-dhabi-national-takaful-reimbursement-claim-form_p1": { en: "claim reimbursement takaful insurance", ar: "مطالبة استرداد تكافل تأمين" },
-  "health/06-arabic": { en: "medical report diagnosis doctor hospital", ar: "تقرير طبي تشخيص طبيب مستشفى" },
-  "health/10-arabic": { en: "emergency patient registration referral triage", ar: "طوارئ إسعاف مريض تسجيل إحالة" },
-  "added/health/060-dubai-health-authority-nabidh-nabidh-consent-form-to-registe_p5": { en: "consent signature NABIDH health record", ar: "موافقة توقيع سجل صحي نابض" },
-  "added/health/058-immunize-org-immunization-schedule-arabic_p1": { en: "vaccination vaccine immunization guideline", ar: "تطعيم لقاح جدول إرشادات" },
-  "manufacturing/02-eng": { en: "PO purchase order three-way match procurement", ar: "أمر شراء مشتريات مورد مطابقة" },
-  "postal/05-arabic": { en: "customs CN23 declaration clearance HS code", ar: "جمارك جمركي إقرار تخليص" },
-  "marine/11-arabic": { en: "shipping container booking bill of lading manifest freight", ar: "شحن حاوية حجز بوليصة ميناء" },
+  "financial/invoices-01": { en: "AP payables vendor bill VAT invoice", ar: "فاتورة ضريبة مورد حسابات دائنة" },
+  "financial/receipts-07": { en: "expense receipt slip till", ar: "إيصال مصروف شراء متجر" },
+  "financial/financial-reports-03": { en: "annual report balance sheet bank statements", ar: "قائمة مالية تقرير سنوي ميزانية بنك مصرف" },
+  "health/medical-forms-04": { en: "medical exam policy application underwriting", ar: "اكتتاب فحص طبي تأمين وثيقة طلب" },
+  "health/insurance-01": { en: "claim reimbursement takaful insurance", ar: "مطالبة استرداد تكافل تأمين" },
+  "health/medical-forms-02": { en: "medical report diagnosis doctor hospital", ar: "تقرير طبي تشخيص طبيب مستشفى" },
+  "health/medical-forms-05": { en: "emergency patient registration referral triage", ar: "طوارئ إسعاف مريض تسجيل إحالة" },
+  "health/medical-forms-08": { en: "consent signature NABIDH health record", ar: "موافقة توقيع سجل صحي نابض" },
+  "health/vaccination-02": { en: "vaccination vaccine immunization guideline", ar: "تطعيم لقاح جدول إرشادات" },
+  "manufacturing/production-and-purchase-forms-01": { en: "PO purchase order three-way match procurement", ar: "أمر شراء مشتريات مورد مطابقة" },
+  "postal/postal-and-customs-forms-05": { en: "customs CN23 declaration clearance HS code", ar: "جمارك جمركي إقرار تخليص" },
+  "marine/cargo-documents-03": { en: "shipping container booking bill of lading manifest freight", ar: "شحن حاوية حجز بوليصة ميناء" },
 };
 
 export const CASE_COPY = {

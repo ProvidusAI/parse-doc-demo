@@ -61,7 +61,7 @@ describe("overview", () => {
     expect(screen.getByRole("button", { name: "Product 1" })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByText("Point at any cell on the page · 4 cells, each with its own box")).toBeInTheDocument();
     expect(screen.getByText("Table · 2 rows × 2 columns")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Open this page/ })).toHaveAttribute("href", "/dataset/e4c/223_tender_documents_bid_attachment_p9");
+    expect(screen.getByRole("link", { name: /Open this page/ })).toHaveAttribute("href", "/dataset/government/tender-documents-01");
     expect(screen.queryByText(/ground truth/i)).not.toBeInTheDocument();
   });
 
@@ -78,7 +78,7 @@ describe("overview", () => {
   test("the Arabic hero labels the card in Arabic", () => {
     render(<Overview lang="ar" manifest={m} hero={withCells} />);
     expect(card()).toHaveTextContent("خلية جدول · الصف 2 · العمود 2");
-    expect(screen.getByRole("link", { name: /افتح هذه الصفحة/ })).toHaveAttribute("href", "/ar/dataset/e4c/223_tender_documents_bid_attachment_p9");
+    expect(screen.getByRole("link", { name: /افتح هذه الصفحة/ })).toHaveAttribute("href", "/ar/dataset/government/tender-documents-01");
   });
 
   test("no specimen without a table DocAI read cell by cell", () => {

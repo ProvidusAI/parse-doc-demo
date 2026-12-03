@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { t, type UiLang } from "@/lib/i18n";
-import { pickUnits } from "@/lib/segments";
+import { pickKey, pickUnits } from "@/lib/segments";
 import { nextIndex } from "@/lib/showcase";
 import type { PageSummary, ShowcaseResult } from "@/lib/types";
 import styles from "./Inspector.module.css";
@@ -108,8 +108,10 @@ export default function Inspector({ pages, index, onIndex, onClose, lang: siteLa
   // hovered one) shows its cells on the page, and a cell picked on either side is picked on both
   const activeTableId = cell ? cell.key.split("#")[0] : highlight;
   const activeTable = current?.segments.find((s) => s.id === activeTableId && s.cells?.length);
-  // cells, or row/column bands when only one axis is a guess (DocAI's cellGrid rule)
-  const pageCells: PageCell[] = activeTable ? pickUnits(activeTable.id, activeTable.cells!, activeTable.cellGrid) : [];
+  // every cell of the active table is a button (DocAI's cellAsSegment), the other tables' cells are outlines
+  const pageCells: PageCell[] = activeTable ? pickUnits(activeTable.id, activeTable.cells!) : [];
+  const idleCells = (current?.segments ?? []).filter((s) => s.id !== activeTable?.id)
+    .flatMap((s) => (s.cells ?? []).map((c) => ({ key: pickKey(s.id, c), box: c.box })));
   const pickCell = (c: PageBox | null) => setCell((cur) => (c && cur?.key !== c.key ? { key: c.key, box: c.box } : null));
   // the scan bar only exists once PageView mounts, so timers start from the load, not the open
   const loadedId = current ? summary.id : null;
@@ -226,6 +228,7 @@ export default function Inspector({ pages, index, onIndex, onClose, lang: siteLa
               <PageView result={current} boxes={boxes} highlight={highlight} scanning={scanning}
                 onHover={setHighlight}
                 cells={pageCells}
+                idleCells={idleCells}
                 pickedCell={cell?.key ?? null}
                 onPickCell={pickCell}
               />

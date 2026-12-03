@@ -28,7 +28,7 @@ export default function BenchHome({ manifest, lang = "en" }: { manifest: Manifes
     <div className={`pb ${geist.variable} ${geistMono.variable}`} lang={lang} dir={c.dir}>
       <a className="skip-link" href="#main">{c.nav.skip}</a>
 
-      <BenchNav c={c} at="" cats={cats} />
+      <BenchNav c={c} at="" />
 
       <main id="main">
         {/* ===== Hero band: dark grid, documents reveal on hover ===== */}
@@ -62,9 +62,9 @@ export default function BenchHome({ manifest, lang = "en" }: { manifest: Manifes
             <div className="hero__side">
               <div className="proof">
                 <span className="proof__docs" aria-hidden="true">
-                  <img src={thumb("financial_invoices")} alt="" />
-                  <img src={thumb("research_research_papers")} alt="" />
-                  <img src={thumb("government_official_notices")} alt="" />
+                  <img src={thumb("financial_invoices-01")} alt="" />
+                  <img src={thumb("research_research-papers-01")} alt="" />
+                  <img src={thumb("government_official-notices-01")} alt="" />
                 </span>
                 <span><b>{fmt(pages)}</b> {c.hero.pages}</span>
                 <span className="proof__sep" aria-hidden="true"></span>
@@ -379,7 +379,7 @@ export default function BenchHome({ manifest, lang = "en" }: { manifest: Manifes
                 </div>
                 <div className="win__body">
                   <div className="win__doc">
-                    <img src={thumb("financial_invoices")} alt={c.cases.alt} />
+                    <img src={thumb("financial_invoices-01")} alt={c.cases.alt} />
                     <span className="hl" aria-hidden="true"></span>
                     <div className="win__meta">{c.cases.meta.map(([k, v], i) => <span key={k}>{i > 0 && <br />}{k} <b>{v}</b></span>)}</div>
                   </div>
