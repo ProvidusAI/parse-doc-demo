@@ -25,6 +25,7 @@ export const PAGE_LABELS_AR: Record<string, string> = {
   "Fees and Fines": "الرسوم والمخالفات",
   "Fees, Fares and Timetables": "الرسوم والأجرة والجداول",
   "Financial Reports": "التقارير المالية",
+  "Financial Statements": "القوائم المالية",
   "Forms and Applications": "النماذج والطلبات",
   "Forms and Licences": "النماذج والتراخيص",
   "Guidelines and Regulations": "الإرشادات واللوائح",

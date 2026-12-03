@@ -9,6 +9,7 @@ export const SUBCATEGORIES: Record<string, Subcategory[]> = {
   financial: [
     ["Invoices", "الفواتير", ["Invoices"]],
     ["Receipts", "الإيصالات", ["Receipts"]],
+    ["Financial Statements", "القوائم المالية", ["Financial Statements"]],
     ["Financial Reports", "التقارير المالية", ["Financial Reports"]],
     ["Utility Statements", "فواتير الخدمات", ["Utility Statements"]],
   ],
