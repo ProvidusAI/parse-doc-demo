@@ -544,7 +544,10 @@ export function initBench(D: BenchData, L: BenchCopy["script"]) {
     const FMT = L.fmts;
     const HAS = [1, 2, 4, 8, 16].map((b, i) => [b, L.has[i]]);
     const STEP = 24;   // four rows of six
-    const pages = D.pages.map((r, i) => ({ id: r[0], sub: r[1], cat: r[2], lang: r[3], fmt: r[4], has: r[5], grp: r[6], n: i + 1 }));
+    // site: a new page order on every visit or reload (Fisher-Yates); //0001… numbers the cards in the order shown
+    const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const pages = shuffle(D.pages.map((r) => ({ id: r[0], sub: r[1], cat: r[2], lang: r[3], fmt: r[4], has: r[5], grp: r[6] })))
+      .map((p, i) => ({ ...p, n: i + 1 }));
     const state = { cat: -1, grp: -1, lang: -1, fmt: -1, has: 0, shown: STEP };
 
     const grid = $("[data-ggrid]", root), countEl = $("[data-gcount]", root), cats = $("[data-gcats]", root);
