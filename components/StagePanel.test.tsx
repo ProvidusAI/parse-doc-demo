@@ -176,10 +176,10 @@ test("estimated grids carry DocAI's accuracy note; measured ones none", () => {
   expect(screen.queryByText(/estimated/i)).not.toBeInTheDocument();
 });
 
-test("a partly read table carries DocAI's status note with its reason", () => {
+test("a partly read table shows no read-status note", () => {
   const partial = { ...result, segments: result.segments.map((s) => (s.id === "seg-2" ? { ...s, contentStatus: "partial" as const, contentStatusReason: "2 rows unread" } : s)) };
   render(<StagePanel result={partial} lang="en" onLang={vi.fn()} onView={vi.fn()} onHighlight={vi.fn()} />);
-  expect(screen.getByText("Part of this table could not be read (2 rows unread).")).toBeInTheDocument();
+  expect(screen.queryByText(/could not be read|2 rows unread/)).not.toBeInTheDocument();
 });
 
 test("page with no segments still shows the run cards", () => {
