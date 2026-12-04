@@ -19,6 +19,13 @@ export default function BenchMotion({ data, words }: { data: BenchData; words: B
 
   useEffect(() => initBench(data, words), [data, words]);
 
+  // Smooth scrolling starts once the page is up: when it is on from the start, the browser's jump to a #section in
+  // the address is animated too and gets cut short, leaving the page near the top.
+  useEffect(() => {
+    document.documentElement.classList.add("pb-smooth");
+    return () => document.documentElement.classList.remove("pb-smooth");
+  }, []);
+
   useEffect(() => {
     const sub = new Map(data.pages.map(([id, s]) => [id, s]));
     const summary = (id: string): PageSummary => ({

@@ -11,7 +11,7 @@ const num = (i: number, w = 3) => String(i + 1).padStart(w, "0");
 const thumb = (id: string) => `/showcase/${id}/thumb.jpg`;
 
 /** Section heading in the homepage's style: [N.01/03] > label, then a two-line h2. */
-function Head({ n, of, label, h, sub, extra }: { n: number; of: number; label: string; h: string[]; sub: string; extra?: React.ReactNode }) {
+export function Head({ n, of, label, h, sub, extra }: { n: number; of: number; label: string; h: string[]; sub: string; extra?: React.ReactNode }) {
   return (
     <>
       <div className="label" data-inview><span className="label__n">[N.<b>{num(n - 1, 2)}</b>/{num(of - 1, 2)}]</span><span className="label__rule"></span><span>&gt; {label}</span><span className="label__line"></span></div>
