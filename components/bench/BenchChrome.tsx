@@ -1,3 +1,4 @@
+import type { UiLang } from "@/lib/i18n";
 import { localePath } from "@/lib/locale";
 import type { BenchCopy } from "./copy";
 import LangSwitch from "./LangSwitch";
@@ -12,6 +13,9 @@ interface Props {
   c: BenchCopy;
   at: string;
 }
+
+/** Every "Leaderboard" link opens the board on the leaderboard page. */
+export const lbHref = (lang: UiLang) => `${localePath(lang, "/leaderboard")}#board`;
 
 const br = (s: string) => <><span className="br">&lt;</span>{s}<span className="br">&gt;</span></>;
 const Caret = () => <svg className="nav__caret" width="8" height="8" viewBox="0 0 8 8" aria-hidden="true"><path d="M1 2.5 4 5.5 7 2.5" fill="none" stroke="currentColor" strokeWidth="1.3"/></svg>;
@@ -81,9 +85,7 @@ export function BenchNav({ c, at, other, current }: Props & { other?: string; cu
           <img src="/brand/logo-color.png" alt="" width="725" height="849" /><span>ProvidusBench</span>
         </a>
         <nav className="nav__tabs" aria-label={n.primary}>
-          {current === "leaderboard"
-            ? <a href={localePath(c.lang, "/leaderboard")} aria-current="true">{br(n.leaderboard)}</a>
-            : <a href={`${s}leaderboard`} data-nav="leaderboard">{br(n.leaderboard)}</a>}
+          <a href={lbHref(c.lang)} {...(current === "leaderboard" ? { "aria-current": "true" as const } : { "data-nav": "leaderboard" })}>{br(n.leaderboard)}</a>
           <div className="nav__menu">
             <a href={localePath(c.lang, "/industries")} aria-current={current === "industries" ? "true" : undefined}>{br(n.industries)}<Caret /></a>
             <IndustriesMenu c={c} />
@@ -120,7 +122,7 @@ export function BenchFooter({ c, at }: Props) {
         <div>
           <h4>{f.benchmark}</h4>
           <ul>
-            <li><a href={`${s}leaderboard`}>{c.nav.leaderboard}</a></li>
+            <li><a href={lbHref(c.lang)}>{c.nav.leaderboard}</a></li>
             <li><a href={`${s}metrics`}>{c.nav.metrics}</a></li>
             <li><a href={`${s}categories`}>{c.nav.categories}</a></li>
             <li><a href={`${s}methodology`}>{c.nav.methodology}</a></li>

@@ -5,7 +5,7 @@ import { board } from "@/lib/leaderboard";
 import { localePath } from "@/lib/locale";
 import type { Manifest } from "@/lib/types";
 import BenchMotion from "./BenchMotion";
-import { BenchFooter, BenchNav, geist, geistMono } from "./BenchChrome";
+import { BenchFooter, BenchNav, geist, geistMono, lbHref } from "./BenchChrome";
 import Board from "./Board";
 import { COPY, fill } from "./copy";
 import { LB_COPY } from "./leaderboardCopy";
@@ -74,7 +74,7 @@ export default function BenchHome({ manifest, lang = "en" }: { manifest: Manifes
               </div>
               <p className="hero__lede">{c.hero.lede}</p>
               <div className="hero__ctas">
-                <a className="btn" href="#leaderboard"><span className="btn__sq" aria-hidden="true"></span>{c.hero.cta}</a>
+                <a className="btn" href={lbHref(lang)}><span className="btn__sq" aria-hidden="true"></span>{c.hero.cta}</a>
                 <a className="btn--ghost" href="#methodology">
                   <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6z" fill="none" stroke="currentColor" strokeWidth="1.4"/></svg>
                   {c.hero.ghost}</a>

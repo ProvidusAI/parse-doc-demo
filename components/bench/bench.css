@@ -65,8 +65,8 @@
   --gutter: clamp(16px, 4vw, 40px);
 }
 
-html:has(.pb) { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html:has(.pb) { scroll-behavior: auto; } }
+html.pb-smooth { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html.pb-smooth { scroll-behavior: auto; } }
 body:has(.pb) { background: #fff; overflow-x: hidden; }
 
 .pb {
