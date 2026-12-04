@@ -79,14 +79,14 @@ export const CASES: Record<string, UseCase[]> = {
     {
       page: "health/medical-forms-04",
       en: {
-        name: "Underwriting & eligibility",
+        name: "Policy Application Verification",
         about: "A bilingual medical examination form: a section the applicant fills in (ID, medicines, allergies, chronic conditions) and a physical-examination checklist for the doctor.",
         docs: ["Policy applications", "Medical examination forms", "Identity documents"],
         extracts: "Applicant identity, declared medicines, allergies and conditions, examination results and the doctor's sign-off.",
         impact: ["Quote and bind policies faster", "Apply the same risk checks to every applicant", "Keep the evidence behind each underwriting decision"],
       },
       ar: {
-        name: "الاكتتاب والأهلية",
+        name: "التحقق من طلبات الوثائق",
         about: "نموذج فحص طبي ثنائي اللغة: قسم يعبّئه المتقدم (الهوية، الأدوية، الحساسية، الأمراض المزمنة) وقائمة فحص جسدي يعبّئها الطبيب.",
         docs: ["طلبات الوثائق", "نماذج الفحص الطبي", "وثائق الهوية"],
         extracts: "هوية المتقدم، والأدوية والحساسية والأمراض المصرّح بها، ونتائج الفحص، واعتماد الطبيب.",
@@ -96,14 +96,14 @@ export const CASES: Record<string, UseCase[]> = {
     {
       page: "health/insurance-01",
       en: {
-        name: "Claims processing",
+        name: "Health Claim Review",
         about: "An Abu Dhabi National Takaful reimbursement claim form: member details, bank details for settlement and the member's declaration.",
         docs: ["Claim forms", "Medical bills", "Receipts"],
         extracts: "Company and principal names, card number, bank name, IBAN and account details, and the signed declaration.",
         impact: ["Settle straightforward claims the same day", "Cross-check claims against bills to surface fraud", "Give adjusters a defensible audit trail"],
       },
       ar: {
-        name: "معالجة المطالبات",
+        name: "مراجعة المطالبات الصحية",
         about: "نموذج مطالبة استرداد من شركة أبوظبي الوطنية للتكافل: بيانات العضو، والبيانات المصرفية للتسوية، وإقرار العضو.",
         docs: ["نماذج المطالبات", "الفواتير الطبية", "الإيصالات"],
         extracts: "اسم الشركة والمشترك الرئيسي، ورقم البطاقة، واسم البنك ورقم الآيبان وبيانات الحساب، والإقرار الموقّع.",
@@ -113,14 +113,14 @@ export const CASES: Record<string, UseCase[]> = {
     {
       page: "health/medical-forms-02",
       en: {
-        name: "Medical evidence review",
+        name: "Diagnosis & Coverage Checks",
         about: "An Arabic medical report form from a Saudi health directorate: patient fields (name, ID, nationality, age, occupation, medical record number) and the doctor's report.",
         docs: ["Medical reports", "Discharge summaries", "Clinic reports"],
         extracts: "Patient name, ID, nationality, age and medical record number, with the diagnosis and treatment the doctor records.",
         impact: ["Confirm each claim is medically supported", "Read Arabic medical reports without translation", "Flag missing diagnosis or treatment details early"],
       },
       ar: {
-        name: "مراجعة الأدلة الطبية",
+        name: "فحص التشخيص والتغطية",
         about: "نموذج تقرير طبي عربي من مديرية صحية سعودية: حقول المريض (الاسم، الهوية، الجنسية، العمر، المهنة، رقم السجل الطبي) وتقرير الطبيب.",
         docs: ["التقارير الطبية", "ملخصات الخروج", "تقارير العيادات"],
         extracts: "اسم المريض وهويته وجنسيته وعمره ورقم سجله الطبي، مع التشخيص والعلاج الذي يدوّنه الطبيب.",

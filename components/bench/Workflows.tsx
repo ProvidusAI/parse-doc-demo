@@ -106,9 +106,9 @@ export function WorkflowsHub({ lang, manifest }: { lang: UiLang; manifest: Manif
  * output document. `stats` are each use-case page's numbers from its DocAI result. */
 export function WorkflowPage({ lang, manifest, flow, stats }: { lang: UiLang; manifest: Manifest; flow: Workflow; stats: Record<string, CaseStats> }) {
   const x = flow[lang];
-  const p = WF_COPY[lang].page;
+  const p = { ...WF_COPY[lang].page, ...x.page };
   const hub = WF_COPY[lang].hub;
-  const k = CASE_COPY[lang];
+  const k = { ...CASE_COPY[lang], label: x.page?.casesLabel ?? CASE_COPY[lang].label, h: x.page?.casesH ?? CASE_COPY[lang].h, sub: x.page?.casesSub ?? CASE_COPY[lang].sub };
   const cases = CASES[flow.slug] ?? [];
   const pages = new Map<string, { page: PageSummary; cat: string }>();
   for (const c of manifest.categories) for (const pg of c.pages) pages.set(pg.id, { page: pg, cat: categoryLabel(lang, c.key, c.label) });
@@ -149,7 +149,7 @@ export function WorkflowPage({ lang, manifest, flow, stats }: { lang: UiLang; ma
       <Search lang={lang} />
 
       <section className="section container" id="use-cases">
-        <Head n={1} of={4} label={k.label} h={x.casesH ?? k.h} sub={x.casesSub ?? k.sub} />
+        <Head n={1} of={4} label={k.label} h={k.h} sub={k.sub} />
         <div className="wf-cases">
           {cases.map((uc, i) => {
             const c = uc[lang];
@@ -193,7 +193,7 @@ export function WorkflowPage({ lang, manifest, flow, stats }: { lang: UiLang; ma
       </section>
 
       <section className="section container" id="input">
-        <Head n={2} of={4} label={p.s1} h={x.inputH ?? p.s1h} sub={p.s1sub} />
+        <Head n={2} of={4} label={p.s1} h={p.s1h} sub={p.s1sub} />
         <ul className="gal__grid wf-docs">
           {docs.map(({ page, cat }, i) => {
             const name = pageLabel(lang, page.subCategoryLabel);

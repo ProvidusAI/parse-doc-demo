@@ -14,11 +14,11 @@ interface Words {
   uses: string[];
   /** this industry's line under the third workflow step, if not the hub's */
   final?: string;
-  /** heading and line above the use cases, if not the shared ones */
-  casesH?: string[];
-  casesSub?: string;
-  /** heading of the input pages section, if not the shared one */
-  inputH?: string[];
+  /** this industry's own section label/headings/lines, where they differ from the shared ones */
+  page?: {
+    casesLabel?: string; casesH?: string[]; casesSub?: string;
+    s1h?: string[]; s1sub?: string; s2h?: string[]; s2sub?: string; s3h?: string[]; s3sub?: string;
+  };
   /** what the demo does, for its tags */
   tags: string[];
   title: string;
@@ -61,9 +61,16 @@ export const WORKFLOWS: Workflow[] = [
       card: "ProvidusAI reconciles invoices, receipts and statements against your books before payment.",
       uses: ["Petty cash & card spend", "Supplier invoice reconciliation", "VAT invoice checks"],
       final: "Finance receives one payables report.",
-      casesH: ["How ProvidusAI Fares in Parsing", "Different Finance Documents"],
-      casesSub: "Here are some of the most common finance document use cases where ProvidusAI excels.",
-      inputH: ["Parse any invoice,", "receipt, and statement"],
+      page: {
+        casesH: ["How ProvidusAI Fares in Parsing", "Different Finance Documents"],
+        casesSub: "Here are some of the most common finance document use cases where ProvidusAI excels.",
+        s1h: ["Parse any invoice,", "receipt, and statement"],
+        s1sub: "Each page opens to ProvidusAI's parsed chunks, its page splits and the fields it extracted, with every value tied to its place on the page.",
+        s2h: ["ProvidusAI Checks Every Figure", "Against Your Documents"],
+        s2sub: "ProvidusAI runs the rules below on the extracted fields and compares the documents with each other. Code calculates every total and VAT amount, and any mismatch goes to your finance team for review.",
+        s3h: ["Approve Payment From", "Reconciled Reports"],
+        s3sub: "ProvidusAI delivers the result in two forms: as a readable summary for your finance team and as structured JSON for your ERP.",
+      },
       tags: ["Invoices", "Receipts", "Utility bills"],
       title: "ProvidusAI Reconciles Every Invoice and Receipt Before You Pay",
       lede: "ProvidusAI reads Arabic and English invoices, receipts, and utility statements, extracts every value, VAT amount, and total, and checks each document against the rest.",
@@ -92,9 +99,16 @@ export const WORKFLOWS: Workflow[] = [
       card: "يطابق ProvidusAI الفواتير والإيصالات والكشوف مع دفاترك قبل الدفع.",
       uses: ["المصروفات النثرية وإنفاق البطاقات", "مطابقة فواتير المورّدين", "فحص فواتير ضريبة القيمة المضافة"],
       final: "يتسلّم فريق المالية تقرير مدفوعات واحدًا.",
-      casesH: ["كيف يؤدي ProvidusAI في تحليل", "مختلف المستندات المالية"],
-      casesSub: "إليك بعضًا من أكثر حالات استخدام المستندات المالية شيوعًا التي يتفوق فيها ProvidusAI.",
-      inputH: ["حلّل أي فاتورة", "أو إيصال أو كشف"],
+      page: {
+        casesH: ["كيف يؤدي ProvidusAI في تحليل", "مختلف المستندات المالية"],
+        casesSub: "إليك بعضًا من أكثر حالات استخدام المستندات المالية شيوعًا التي يتفوق فيها ProvidusAI.",
+        s1h: ["حلّل أي فاتورة", "أو إيصال أو كشف"],
+        s1sub: "تفتح كل صفحة على المقاطع التي حلّلها ProvidusAI، وتقسيمات الصفحة، والحقول التي استخرجها، مع ربط كل قيمة بموضعها في الصفحة.",
+        s2h: ["يتحقق ProvidusAI من كل رقم", "مقابل مستنداتك"],
+        s2sub: "يطبّق ProvidusAI القواعد التالية على الحقول المستخرجة ويقارن المستندات ببعضها. تُحسب كل المجاميع ومبالغ الضريبة برمجيًا، وأي اختلاف يُحال إلى فريق المالية لمراجعته.",
+        s3h: ["اعتمد الدفع من", "تقارير مطابَقة"],
+        s3sub: "يسلّم ProvidusAI النتيجة بصيغتين: ملخص مقروء لفريق المالية، وبيانات JSON منظّمة لنظام تخطيط الموارد.",
+      },
       tags: ["فواتير", "إيصالات", "فواتير خدمات"],
       title: "يطابق ProvidusAI كل فاتورة وإيصال قبل أن تدفع",
       lede: "يقرأ ProvidusAI الفواتير والإيصالات وكشوف الخدمات بالعربية والإنجليزية، ويستخرج كل قيمة ومبلغ ضريبة ومجموع، ويطابق كل مستند مع بقية المستندات.",
@@ -134,9 +148,15 @@ export const WORKFLOWS: Workflow[] = [
       name: "Insurance",
       card: "ProvidusAI checks every claim against the policy and agreed rates before your claims officer decides.",
       uses: ["Health claim review", "Death claim verification", "Employer premium reconciliation"],
+      final: "Your claims team receives one claim review.",
+      page: {
+        casesLabel: "Insurance AI Use Cases",
+        casesH: ["How ProvidusAI Manages", "Insurance Document Workflows"],
+        casesSub: "Explore how ProvidusAI fares across different types of insurance document workflows.",
+      },
       tags: ["Claim forms", "Medical reports", "Clinic reports"],
-      title: "From reimbursement claims to a reviewed claim, ready to decide.",
-      lede: "DocAI reads claim forms from Gulf insurers alongside the medical and clinic reports behind them, extracts member, treatment and amount details, and shows the claims team what matches and what is missing.",
+      title: "Verify Every Claim Before Your Claims Officer Makes a Decision",
+      lede: "ProvidusAI reads claim forms from insurers with the medical and clinic reports behind them. It extracts member, treatment, and amount details, then shows your claims team what agrees and what is missing.",
       rules: [
         "Member and policy number are present and well formed",
         "Patient name on the claim matches the medical report",
@@ -161,9 +181,15 @@ export const WORKFLOWS: Workflow[] = [
       name: "التأمين",
       card: "يطابق ProvidusAI كل مطالبة مع الوثيقة والأسعار المتفق عليها قبل أن يقرر موظف المطالبات.",
       uses: ["مراجعة المطالبات الصحية", "التحقق من مطالبات الوفاة", "مطابقة أقساط أصحاب العمل"],
+      final: "يتسلّم فريق المطالبات مراجعة واحدة للمطالبة.",
+      page: {
+        casesLabel: "حالات استخدام الذكاء الاصطناعي في التأمين",
+        casesH: ["كيف يدير ProvidusAI", "سير عمل مستندات التأمين"],
+        casesSub: "استكشف أداء ProvidusAI عبر أنواع مختلفة من سير عمل مستندات التأمين.",
+      },
       tags: ["نماذج المطالبات", "التقارير الطبية", "تقارير العيادات"],
-      title: "من مطالبات الاسترداد إلى مطالبة مُراجَعة جاهزة للقرار.",
-      lede: "يقرأ DocAI نماذج المطالبات من شركات التأمين الخليجية مع التقارير الطبية وتقارير العيادات المرفقة بها، ويستخرج بيانات العضو والعلاج والمبالغ، ويوضح لفريق المطالبات ما يتطابق وما ينقص.",
+      title: "تحقّق من كل مطالبة قبل أن يتخذ موظف المطالبات قراره",
+      lede: "يقرأ ProvidusAI نماذج المطالبات من شركات التأمين مع التقارير الطبية وتقارير العيادات المرفقة بها، ويستخرج بيانات العضو والعلاج والمبالغ، ثم يوضح لفريق المطالبات ما يتطابق وما ينقص.",
       rules: [
         "رقم العضوية ورقم الوثيقة موجودان وبالصيغة الصحيحة",
         "اسم المريض في المطالبة يطابق التقرير الطبي",
