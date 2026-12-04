@@ -1,7 +1,6 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import type { Manifest, PageSummary } from "@/lib/types";
 import Dataset from "./Dataset";
-import Leaderboard from "./Leaderboard";
 import Methodology from "./Methodology";
 import Nav from "./Nav";
 import Overview from "./Overview";
@@ -164,40 +163,6 @@ describe("page detail", () => {
     render(<PageDetail lang="ar" category={{ key: "financial", label: "Financial" }} pages={m.categories[0].pages} index={0} />);
     fireEvent.keyDown(window, { key: "ArrowRight" });
     expect(nav.push).toHaveBeenCalledWith("/ar/dataset/financial/invoices");
-  });
-});
-
-describe("leaderboard", () => {
-  const sys = () => within(screen.getByRole("table")).getAllByRole("rowheader").map((h) => h.querySelector("span")!.textContent);
-
-  test("marks our own row, with no sample-data note", () => {
-    render(<Leaderboard lang="en" />);
-    expect(screen.queryByRole("note")).not.toBeInTheDocument();
-    expect(screen.getByText(/its row is marked as ours/)).toBeInTheDocument();
-    expect(within(screen.getByRole("rowheader", { name: /DocAI/ })).getByText("Ours")).toBeInTheDocument();
-  });
-
-  test("Arabic pages first: DocAI and model A share first place; English pages rank differently", () => {
-    render(<Leaderboard lang="en" />);
-    expect(sys().slice(0, 2)).toEqual(["DocAI", "Sample vision-language model A"]);
-    const rank = (name: RegExp) => screen.getByRole("rowheader", { name }).previousElementSibling!.textContent;
-    expect(rank(/DocAI/)).toBe("=1");
-    fireEvent.click(screen.getByRole("button", { name: "English pages" }));
-    expect(sys()[0]).toBe("Sample vision-language model A");
-    expect(rank(/DocAI/)).toBe("=2");
-  });
-
-  test("a column header sorts by that task", () => {
-    render(<Leaderboard lang="en" />);
-    fireEvent.click(screen.getByRole("button", { name: /^Tables/ }));
-    expect(sys()[0]).toBe("Sample vision-language model A"); // best tables score on Arabic pages
-    expect(screen.getByRole("columnheader", { name: /Tables/ })).toHaveAttribute("aria-sort", "descending");
-  });
-
-  test("the Arabic site names the systems in Arabic", () => {
-    render(<Leaderboard lang="ar" />);
-    expect(screen.queryByText(/بيانات تجريبية/)).not.toBeInTheDocument();
-    expect(sys()).toContain("نموذج رؤية ولغة تجريبي A");
   });
 });
 

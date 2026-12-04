@@ -6,6 +6,8 @@ import { localePath } from "@/lib/locale";
 import { loadManifest, loadResult } from "@/lib/manifest";
 import type { ShowcaseResult } from "@/lib/types";
 import BenchPage from "./BenchPage";
+import { LB_COPY } from "./leaderboardCopy";
+import LeaderboardPage from "./LeaderboardPage";
 import { CASES, type CaseStats } from "./useCases";
 import { Integrations, WorkflowPage, WorkflowsHub } from "./Workflows";
 import { INT_COPY, WF_COPY, WORKFLOWS, workflow } from "./workflowData";
@@ -62,6 +64,16 @@ export async function IntegrationsRoute({ lang }: { lang: UiLang }) {
   return (
     <BenchPage lang={lang} manifest={await loadManifest()} other={other(lang, "/integrations")} current="integrations">
       <Integrations lang={lang} />
+    </BenchPage>
+  );
+}
+
+export const leaderboardMetadata = (lang: UiLang) => meta(LB_COPY[lang].page.label, LB_COPY[lang].page.lede);
+
+export async function LeaderboardRoute({ lang }: { lang: UiLang }) {
+  return (
+    <BenchPage lang={lang} manifest={await loadManifest()} other={other(lang, "/leaderboard")} current="leaderboard">
+      <LeaderboardPage lang={lang} />
     </BenchPage>
   );
 }
