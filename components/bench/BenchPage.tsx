@@ -12,7 +12,7 @@ export default function BenchPage({ lang, manifest, other, current, children }: 
   lang: UiLang;
   manifest: Manifest;
   other: string;
-  current?: "leaderboard" | "industries" | "integrations";
+  current?: React.ComponentProps<typeof BenchNav>["current"];
   children: React.ReactNode;
 }) {
   const c = COPY[lang];
