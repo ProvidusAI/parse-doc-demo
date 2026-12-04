@@ -4,7 +4,7 @@ test("the board is the report's: 7 rows on all 947 pages, best first, with inter
   const { cols, rows } = board("all");
   expect(cols).toEqual(["Pages", "Overall [95% CI]", "CER", "WER", "chrF", "TEDS", "Table words F1", "Numbers F1"]);
   expect(rows.map((r) => r.row)).toEqual([
-    "E4c + DocAI (production output)", "E4c (own answers)", "PaddleOCR-VL-1.6", "Qwen3-VL-8B Instruct",
+    "DocAI + DI-arabic (full pipeline)", "DI-arabic (model alone)", "PaddleOCR-VL-1.6", "Qwen3-VL-8B Instruct",
     "OCRVerse 4B", "GLM-OCR", "MinerU 2.5 (2509, 1.2B)",
   ]);
   expect(rows[0].cells["Overall [95% CI]"]).toBe("71.7 [69.8, 73.6]");
@@ -28,8 +28,8 @@ test("CER sorts smallest first; scores parse with and without an interval", () =
 test("every breakdown has its table, and the best mark follows the column's direction", () => {
   for (const b of BREAKDOWNS) expect(table(b).rows.length).toBeGreaterThan(0);
   expect(table("By category: Overall").rows).toHaveLength(18);
-  const persian = table("Persian forms");
-  expect(bestByColumn(persian).get(2)).toBe(0.03); // per 1,000 letters: lower is better
-  expect(bestByColumn(table("Detail")).get(2)).toBeUndefined(); // Tables is a count, not a score
-  expect(REPORT.Caveats.bullets).toHaveLength(13);
+  const pdf = table("PDF page vs photo or scan");
+  expect(bestByColumn(pdf).get(3)).toBe(11.6); // CER: lower is better
+  expect(bestByColumn(pdf).get(1)).toBeUndefined(); // Pages is a count, not a score
+  expect(JSON.stringify(REPORT)).not.toMatch(/E4c/i);
 });

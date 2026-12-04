@@ -1,8 +1,8 @@
 import type { UiLang } from "@/lib/i18n";
-import { board, PAGES, SCORER, VERSION } from "@/lib/leaderboard";
+import { board, PAGES, VERSION } from "@/lib/leaderboard";
 import Board from "./Board";
 import Breakdowns from "./Breakdowns";
-import { LB_COPY } from "./leaderboardCopy";
+import { headLabel, LB_COPY } from "./leaderboardCopy";
 import Rich from "./Rich";
 import { Head } from "./Workflows";
 
@@ -17,14 +17,11 @@ function Item({ text }: { text: string }) {
   return <li>{label && <b className="lbm__k">{label}</b>}<span><Rich text={rest} /></span></li>;
 }
 
-/** /leaderboard: the board, every breakdown, then how the scores were made and what they don't say. */
+/** /leaderboard: the board, the breakdowns, what the columns mean and how the test works, then the caveats. */
 export default function LeaderboardPage({ lang }: { lang: UiLang }) {
   const c = LB_COPY[lang];
   const p = c.page;
-  const systems = board("all").rows.length;
-  const perRow = c.provenance.filter((s) => s.startsWith("**"));
-  const shared = c.provenance.filter((s) => !s.startsWith("**"));
-  const facts: [string, string][] = [[String(PAGES), p.facts[0]], [String(systems), p.facts[1]], [VERSION, p.facts[2]], [SCORER, p.facts[3]]];
+  const facts: [string, string][] = [[String(PAGES), p.facts[0]], [String(board("all").rows.length), p.facts[1]], [VERSION, p.facts[2]]];
 
   return (
     <>
@@ -46,7 +43,6 @@ export default function LeaderboardPage({ lang }: { lang: UiLang }) {
       <section className="section container" id="board">
         <Head n={1} of={4} label={p.board.label} h={p.board.h2} sub={p.board.sub} />
         <Board lang={lang} />
-        <div className="lbx__intro">{c.intro.map((t) => <p key={t}><Rich text={t} /></p>)}</div>
       </section>
 
       <section className="section container" id="breakdowns">
@@ -56,23 +52,16 @@ export default function LeaderboardPage({ lang }: { lang: UiLang }) {
 
       <section className="section container" id="method">
         <Head n={3} of={4} label={p.method.label} h={p.method.h2} sub={p.method.sub} />
-        <ul className="lbm">{c.method.map((t) => <Item key={t} text={t} />)}</ul>
         <div className="lbr">
           <div>
-            <h3 className="lbr__h">{p.method.runs}</h3>
-            {perRow.map((t) => {
-              const [name, rest] = lead(t);
-              return (
-                <details key={t} className="lbr__row">
-                  <summary dir="auto">{name}</summary>
-                  <p><Rich text={rest} /></p>
-                </details>
-              );
-            })}
+            <h3 className="lbr__h">{p.method.columns}</h3>
+            <ul className="lbm lbm--one">
+              {c.glossary.map(([col, what]) => <li key={col}><b className="lbm__k">{headLabel(lang, col)}</b><span>{what}</span></li>)}
+            </ul>
           </div>
           <div>
-            <h3 className="lbr__h">{p.method.shared}</h3>
-            <ul className="lbm lbm--one">{shared.map((t) => <Item key={t} text={t} />)}</ul>
+            <h3 className="lbr__h">{p.method.how}</h3>
+            <ul className="lbm lbm--one">{c.method.map((t) => <Item key={t} text={t} />)}</ul>
           </div>
         </div>
       </section>

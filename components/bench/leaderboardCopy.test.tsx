@@ -6,22 +6,15 @@ import { LB_COPY } from "./leaderboardCopy";
 const nums = (s: string) => new Set(s.match(/\d+(?:[.,]\d+)*/g) ?? []);
 const en = LB_COPY.en, ar = LB_COPY.ar;
 
-test("the Arabic report has every item, with the English item's figures", () => {
-  const pairs: [string, string][] = [
-    ...en.intro.map((t, i): [string, string] => [t, ar.intro[i]]),
-    [en.tieNote, ar.tieNote],
-    ...en.method.map((t, i): [string, string] => [t, ar.method[i]]),
-    ...en.provenance.map((t, i): [string, string] => [t, ar.provenance[i]]),
-    ...en.caveats.map((t, i): [string, string] => [t, ar.caveats[i]]),
-    ...Object.entries(en.text).map(([k, t]): [string, string] => [t!, ar.text[k as keyof typeof ar.text]!]),
-  ];
-  expect(ar.method).toHaveLength(en.method.length);
-  expect(ar.provenance).toHaveLength(en.provenance.length);
-  expect(ar.caveats).toHaveLength(en.caveats.length);
-  for (const [e, a] of pairs) {
-    expect(a, e).toBeTruthy();
-    for (const n of nums(e)) expect(nums(a), `${n} in: ${a}`).toContain(n);
-  }
+test("the Arabic copy has every item, with the English item's figures", () => {
+  const items = (c: typeof en) => [c.page.lede, c.tieNote, ...Object.values(c.text), ...c.glossary.map((g) => g[1]), ...c.method, ...c.caveats];
+  const e = items(en), a = items(ar);
+  expect(a).toHaveLength(e.length);
+  expect(ar.glossary.map((g) => g[0])).toEqual(en.glossary.map((g) => g[0]));
+  e.forEach((t, i) => {
+    expect(a[i], t).toBeTruthy();
+    for (const n of nums(t)) expect(nums(a[i]), `${n} in: ${a[i]}`).toContain(n);
+  });
 });
 
 test("every table heading has an Arabic name (or is a metric name kept as is)", () => {
@@ -36,16 +29,16 @@ describe("board", () => {
 
   test("ranks all pages by Overall, shows intervals and the tie", () => {
     render(<Board lang="en" />);
-    expect(names()[0]).toBe("E4c + DocAI");
+    expect(names()[0]).toBe("DocAI + DI-arabic");
     expect(screen.getByText("[69.8, 73.6]")).toBeInTheDocument();
-    expect(screen.getAllByText("≈ not clearly different")).toHaveLength(2);
+    expect(screen.getAllByText("≈ too close to call")).toHaveLength(2);
   });
 
   test("a language shows that language's table; a column sorts by it", () => {
     render(<Board lang="en" />);
     fireEvent.click(screen.getByRole("button", { name: /^English/ }));
     expect(names()[0]).toBe("OCRVerse 4B");
-    expect(screen.queryByText("≈ not clearly different")).not.toBeInTheDocument();
+    expect(screen.queryByText("≈ too close to call")).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /^CER/ }));
     expect(names()[0]).toBe("PaddleOCR-VL-1.6"); // 9.9, the lowest English CER
     expect(screen.getByRole("columnheader", { name: /CER/ })).toHaveAttribute("aria-sort", "ascending");

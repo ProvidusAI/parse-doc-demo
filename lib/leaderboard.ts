@@ -1,7 +1,7 @@
 /**
- * The ProvidusBench v1 leaderboard. `leaderboard-v1.json` is the scorer's report (leaderboard.md, version 2026-11-27)
- * turned into JSON: every table cell is the report's own string, so the page shows its figures exactly as written.
- * To publish a new version, regenerate the JSON from the new report; the page reads nothing else.
+ * The ProvidusBench v1 leaderboard. `leaderboard-v1.json` holds the tables the site shows from the scorer's report
+ * (leaderboard.md, version 2026-11-27): every cell is the report's own string, so figures appear exactly as written.
+ * Providus's model is listed under its public name, DI-arabic. The page's words are in components/bench/leaderboardCopy.ts.
  */
 import report from "./leaderboard-v1.json";
 
@@ -10,33 +10,20 @@ export interface Table {
   rows: string[][];
 }
 interface Section {
-  text: string[];
   tables: Record<string, Table>;
-  bullets: string[];
 }
 
 export const REPORT = report as unknown as Record<string, Section>;
 
 export const VERSION = "2026-11-27";
 export const PAGES = 947;
-/** the scorer's short hash, as the report prints it */
-export const SCORER = "e1496becd44b";
 
 export const LANGS = ["ar", "en", "ar-en"] as const;
 export type DocLang = (typeof LANGS)[number];
 export type View = "all" | DocLang;
 
-/** the breakdown tables, in the report's order (By language is the board's language filter instead) */
-export const BREAKDOWNS = [
-  "Detail",
-  "Strict vs lenient",
-  "Persian forms",
-  "By category: Overall",
-  "PDF page vs photo or scan",
-  "Pages with and without tables",
-  "Reading order (DocAI's)",
-  "Reliability",
-] as const;
+/** the breakdown tables shown (By language is the board's language filter instead) */
+export const BREAKDOWNS = ["By category: Overall", "PDF page vs photo or scan", "Pages with and without tables"] as const;
 export type Breakdown = (typeof BREAKDOWNS)[number];
 
 export const table = (section: string, key = "main"): Table => REPORT[section].tables[key];
@@ -48,10 +35,10 @@ export function parseScore(cell: string): { v: number; lo?: number; hi?: number 
   return { v: +m[1], ...(m[2] ? { lo: +m[2], hi: +m[3] } : {}) };
 }
 
-/** Columns where a smaller number is better (the report's own list: CER, WER, Persian forms, empty regions). */
-export const lowerIsBetter = (col: string) => /CER|WER|Per 1,000|Empty regions/.test(col);
+/** Columns where a smaller number is better: the error rates. */
+export const lowerIsBetter = (col: string) => /CER|WER/.test(col);
 
-/** A system's name split into what it is and the report's note in brackets: "E4c (own answers)" → E4c, own answers. */
+/** A system's name split into what it is and the report's note in brackets: "DI-arabic (model alone)" → DI-arabic, model alone. */
 export function splitName(row: string): { name: string; note?: string } {
   const m = row.match(/^(.*?)\s*\((.+)\)$/);
   return m ? { name: m[1], note: m[2] } : { name: row };
@@ -90,7 +77,7 @@ export function sorted(rows: BoardRow[], col: string): BoardRow[] {
 export function bestByColumn(t: Table): Map<number, number> {
   const best = new Map<number, number>();
   t.head.forEach((h, i) => {
-    if (/Pages|^Row$|^Category$|^Tables$|^Unmatched/.test(h)) return;
+    if (/Pages|^Row$|^Category$/.test(h)) return;
     const vals = t.rows.map((r) => parseScore(r[i]).v).filter((v) => !Number.isNaN(v));
     if (vals.length) best.set(i, lowerIsBetter(h) ? Math.min(...vals) : Math.max(...vals));
   });

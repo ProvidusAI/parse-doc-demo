@@ -1,14 +1,5 @@
 {
- "intro": {
-  "text": [
-   "947 ground-truth pages (every approved page but 2, see Caveats), version 2026-11-27. Scores are on a 0–100 scale, except corpus CER, which extra text can take above 100, and Persian forms, counted per 1,000 Arabic letters. Lower is better for CER, WER, Persian forms and empty regions; higher is better for the rest. Every table gives the pages behind its figures, out of the ground truth's.",
-   "Checks 1-6 passed on scorer e1496becd44b."
-  ],
-  "tables": {},
-  "bullets": []
- },
  "Board": {
-  "text": [],
   "tables": {
    "main": {
     "head": [
@@ -26,7 +17,7 @@
     "rows": [
      [
       "1",
-      "E4c + DocAI (production output)",
+      "DocAI + DI-arabic (full pipeline)",
       "947/947",
       "71.7 [69.8, 73.6]",
       "14.2",
@@ -38,7 +29,7 @@
      ],
      [
       "2",
-      "E4c (own answers)",
+      "DI-arabic (model alone)",
       "947/947",
       "69.2 [67.2, 71.0]",
       "16.8",
@@ -110,121 +101,9 @@
      ]
     ]
    }
-  },
-  "bullets": [
-   "PaddleOCR-VL-1.6 and Qwen3-VL-8B Instruct are not clearly different: Overall difference +1.9 [95% CI -0.2, +4.2], paired bootstrap on the 947 pages both have."
-  ]
- },
- "Detail": {
-  "text": [
-   "Corpus CER is all edits over all ground-truth characters, with no cap: looping or invented text can take it above 100. TEDS is the mean over ground-truth tables, TEDS per page the mean of each page's table mean. Unmatched blocks are model blocks with under 30% of their character trigrams in any one ground-truth block (under 3 characters: not found in any) that fill no ground-truth block containing `[?]`; they stay right after the nearest earlier matched block, where the model wrote them, and count as extra text."
-  ],
-  "tables": {
-   "main": {
-    "head": [
-     "Row",
-     "Pages",
-     "Tables",
-     "CER",
-     "Corpus CER",
-     "TEDS",
-     "TEDS per page",
-     "Numbers precision",
-     "Numbers recall",
-     "Unmatched blocks"
-    ],
-    "rows": [
-     [
-      "E4c + DocAI (production output)",
-      "947/947",
-      "1112",
-      "14.2",
-      "13.4",
-      "47.5",
-      "54.6",
-      "82.5",
-      "81.1",
-      "528"
-     ],
-     [
-      "E4c (own answers)",
-      "947/947",
-      "1112",
-      "16.8",
-      "17.2",
-      "43.0",
-      "48.2",
-      "82.9",
-      "79.8",
-      "330"
-     ],
-     [
-      "PaddleOCR-VL-1.6",
-      "947/947",
-      "1112",
-      "20.6",
-      "24.0",
-      "47.2",
-      "54.9",
-      "67.1",
-      "71.8",
-      "510"
-     ],
-     [
-      "Qwen3-VL-8B Instruct",
-      "947/947",
-      "1112",
-      "28.6",
-      "69.1",
-      "45.4",
-      "51.8",
-      "71.2",
-      "75.7",
-      "804"
-     ],
-     [
-      "OCRVerse 4B",
-      "947/947",
-      "1112",
-      "39.2",
-      "147.3",
-      "50.7",
-      "55.1",
-      "67.3",
-      "68.8",
-      "1200"
-     ],
-     [
-      "GLM-OCR",
-      "947/947",
-      "1112",
-      "57.1",
-      "292.2",
-      "41.4",
-      "47.6",
-      "45.5",
-      "67.9",
-      "3702"
-     ],
-     [
-      "MinerU 2.5 (2509, 1.2B)",
-      "947/947",
-      "1112",
-      "71.5",
-      "770.7",
-      "36.9",
-      "41.8",
-      "2.0",
-      "60.7",
-      "6905"
-     ]
-    ]
-   }
-  },
-  "bullets": []
+  }
  },
  "By language": {
-  "text": [],
   "tables": {
    "ar": {
     "head": [
@@ -237,7 +116,7 @@
     ],
     "rows": [
      [
-      "E4c + DocAI (production output)",
+      "DocAI + DI-arabic (full pipeline)",
       "473/473",
       "70.9",
       "14.3",
@@ -245,7 +124,7 @@
       "75.8"
      ],
      [
-      "E4c (own answers)",
+      "DI-arabic (model alone)",
       "473/473",
       "67.4",
       "17.9",
@@ -305,7 +184,7 @@
     ],
     "rows": [
      [
-      "E4c + DocAI (production output)",
+      "DocAI + DI-arabic (full pipeline)",
       "280/280",
       "77.8",
       "10.2",
@@ -313,7 +192,7 @@
       "90.4"
      ],
      [
-      "E4c (own answers)",
+      "DI-arabic (model alone)",
       "280/280",
       "77.4",
       "10.7",
@@ -373,7 +252,7 @@
     ],
     "rows": [
      [
-      "E4c + DocAI (production output)",
+      "DocAI + DI-arabic (full pipeline)",
       "194/194",
       "66.7",
       "19.8",
@@ -381,7 +260,7 @@
       "83.6"
      ],
      [
-      "E4c (own answers)",
+      "DI-arabic (model alone)",
       "194/194",
       "62.9",
       "23.0",
@@ -430,172 +309,16 @@
      ]
     ]
    }
-  },
-  "bullets": []
- },
- "Strict vs lenient": {
-  "text": [
-   "Lenient also removes Arabic diacritics, folds alef, yeh and teh marbuta forms, Arabic-Indic digits and punctuation, and lowercases Latin letters."
-  ],
-  "tables": {
-   "main": {
-    "head": [
-     "Row",
-     "Pages",
-     "CER",
-     "CER lenient",
-     "WER",
-     "WER lenient",
-     "Numbers F1",
-     "Numbers F1 lenient"
-    ],
-    "rows": [
-     [
-      "E4c + DocAI (production output)",
-      "947/947",
-      "14.2",
-      "13.8",
-      "21.0",
-      "20.1",
-      "81.8",
-      "83.5"
-     ],
-     [
-      "E4c (own answers)",
-      "947/947",
-      "16.8",
-      "16.4",
-      "22.8",
-      "22.0",
-      "81.3",
-      "83.1"
-     ],
-     [
-      "PaddleOCR-VL-1.6",
-      "947/947",
-      "20.6",
-      "19.8",
-      "31.2",
-      "29.4",
-      "69.4",
-      "70.0"
-     ],
-     [
-      "Qwen3-VL-8B Instruct",
-      "947/947",
-      "28.6",
-      "27.9",
-      "36.9",
-      "35.6",
-      "73.4",
-      "75.9"
-     ],
-     [
-      "OCRVerse 4B",
-      "947/947",
-      "39.2",
-      "38.3",
-      "49.0",
-      "47.9",
-      "68.0",
-      "70.3"
-     ],
-     [
-      "GLM-OCR",
-      "947/947",
-      "57.1",
-      "56.5",
-      "67.4",
-      "67.3",
-      "54.5",
-      "56.0"
-     ],
-     [
-      "MinerU 2.5 (2509, 1.2B)",
-      "947/947",
-      "71.5",
-      "71.3",
-      "71.7",
-      "71.7",
-      "3.9",
-      "4.0"
-     ]
-    ]
-   }
-  },
-  "bullets": []
- },
- "Persian forms": {
-  "text": [
-   "`ی ک ہ ۰–۹` in the scored text (text blocks and table cells after the clean-up, before folding) on `ar` and `ar-en` pages; lower is better. Scores fold them into the Arabic letters they look like, but a search for `علي` does not find `علی`."
-  ],
-  "tables": {
-   "main": {
-    "head": [
-     "Row",
-     "Pages (ar, ar-en)",
-     "Per 1,000 Arabic letters",
-     "Pages with any"
-    ],
-    "rows": [
-     [
-      "E4c + DocAI (production output)",
-      "667/667",
-      "0.03",
-      "17"
-     ],
-     [
-      "E4c (own answers)",
-      "667/667",
-      "0.03",
-      "19"
-     ],
-     [
-      "PaddleOCR-VL-1.6",
-      "667/667",
-      "14.54",
-      "227"
-     ],
-     [
-      "Qwen3-VL-8B Instruct",
-      "667/667",
-      "0.70",
-      "58"
-     ],
-     [
-      "OCRVerse 4B",
-      "667/667",
-      "0.09",
-      "72"
-     ],
-     [
-      "GLM-OCR",
-      "667/667",
-      "0.47",
-      "115"
-     ],
-     [
-      "MinerU 2.5 (2509, 1.2B)",
-      "667/667",
-      "1.40",
-      "10"
-     ]
-    ]
-   }
-  },
-  "bullets": []
+  }
  },
  "By category: Overall": {
-  "text": [
-   "Pages is the category's ground-truth pages. A row that covers fewer shows its count after the figure, for example 75.6 (25/31), and is scored on those pages only."
-  ],
   "tables": {
    "main": {
     "head": [
      "Category",
      "Pages",
-     "E4c + DocAI (production output)",
-     "E4c (own answers)",
+     "DocAI + DI-arabic (full pipeline)",
+     "DI-arabic (model alone)",
      "PaddleOCR-VL-1.6",
      "Qwen3-VL-8B Instruct",
      "OCRVerse 4B",
@@ -803,11 +526,9 @@
      ]
     ]
    }
-  },
-  "bullets": []
+  }
  },
  "PDF page vs photo or scan": {
-  "text": [],
   "tables": {
    "main": {
     "head": [
@@ -823,7 +544,7 @@
     ],
     "rows": [
      [
-      "E4c + DocAI (production output)",
+      "DocAI + DI-arabic (full pipeline)",
       "780/780",
       "75.2",
       "11.6",
@@ -834,7 +555,7 @@
       "35.6"
      ],
      [
-      "E4c (own answers)",
+      "DI-arabic (model alone)",
       "780/780",
       "72.5",
       "14.1",
@@ -901,11 +622,9 @@
      ]
     ]
    }
-  },
-  "bullets": []
+  }
  },
  "Pages with and without tables": {
-  "text": [],
   "tables": {
    "main": {
     "head": [
@@ -921,7 +640,7 @@
     ],
     "rows": [
      [
-      "E4c + DocAI (production output)",
+      "DocAI + DI-arabic (full pipeline)",
       "498/498",
       "70.1",
       "19.6",
@@ -932,7 +651,7 @@
       "80.0"
      ],
      [
-      "E4c (own answers)",
+      "DI-arabic (model alone)",
       "498/498",
       "67.8",
       "22.7",
@@ -999,171 +718,6 @@
      ]
     ]
    }
-  },
-  "bullets": []
- },
- "Reading order (DocAI's)": {
-  "text": [
-   "DocAI's layout and ordering set the block order for every row, and the five plain-path rows share one layout, so this is a DocAI score. It is not part of Overall."
-  ],
-  "tables": {
-   "main": {
-    "head": [
-     "Row",
-     "Pages with 2+ pairs",
-     "Reading order",
-     "Ground-truth blocks paired (all pages)"
-    ],
-    "rows": [
-     [
-      "E4c + DocAI (production output)",
-      "919/947",
-      "79.6",
-      "60.7"
-     ],
-     [
-      "E4c (own answers)",
-      "908/947",
-      "77.0",
-      "66.2"
-     ],
-     [
-      "PaddleOCR-VL-1.6",
-      "899/947",
-      "78.6",
-      "62.9"
-     ],
-     [
-      "Qwen3-VL-8B Instruct",
-      "905/947",
-      "79.1",
-      "60.5"
-     ],
-     [
-      "OCRVerse 4B",
-      "881/947",
-      "81.0",
-      "54.0"
-     ],
-     [
-      "GLM-OCR",
-      "739/947",
-      "80.8",
-      "38.2"
-     ],
-     [
-      "MinerU 2.5 (2509, 1.2B)",
-      "520/947",
-      "84.0",
-      "30.4"
-     ]
-    ]
-   }
-  },
-  "bullets": []
- },
- "Reliability": {
-  "text": [
-   "Share of non-picture regions that gave no text or table after the clean-up (markup alone, such as an empty code fence or table, is empty); lower is better. E4c + DocAI is read from `result.md`, which has no regions."
-  ],
-  "tables": {
-   "main": {
-    "head": [
-     "Row",
-     "Pages",
-     "Empty regions"
-    ],
-    "rows": [
-     [
-      "E4c + DocAI (production output)",
-      "947/947",
-      "–"
-     ],
-     [
-      "E4c (own answers)",
-      "947/947",
-      "0.6"
-     ],
-     [
-      "PaddleOCR-VL-1.6",
-      "947/947",
-      "0.1"
-     ],
-     [
-      "Qwen3-VL-8B Instruct",
-      "947/947",
-      "0.0"
-     ],
-     [
-      "OCRVerse 4B",
-      "947/947",
-      "1.3"
-     ],
-     [
-      "GLM-OCR",
-      "947/947",
-      "0.3"
-     ],
-     [
-      "MinerU 2.5 (2509, 1.2B)",
-      "947/947",
-      "2.4"
-     ]
-    ]
-   }
-  },
-  "bullets": []
- },
- "Provenance": {
-  "text": [],
-  "tables": {},
-  "bullets": [
-   "**E4c + DocAI (production output)**: same run as E4c, Q8_0; context 65536, 8 slots; prompts: DocAI production E4c prompts; DocAI e4c pipeline; run 2 Dec 2026 (529 pages) and 3 Dec 2026 (420 pages); result.md after every DocAI step.",
-   "**E4c (own answers)**: docai-arabic-ocr-e4c-Q8_0.gguf (Providus), Q8_0; context 65536, 8 slots; prompts: DocAI production E4c prompts; DocAI e4c pipeline; run 2 Dec 2026 (529 pages) and 3 Dec 2026 (420 pages).",
-   "**PaddleOCR-VL-1.6**: PaddleOCR-VL-1.6-F16.gguf (official PaddlePaddle GGUF) + its mmproj, F16; context 131072, 8 slots; prompts: OCR: / Table Recognition: / Formula Recognition:; DocAI plain pipeline; run 30 Nov-1 Dec 2026.",
-   "**Qwen3-VL-8B Instruct**: Qwen3VL-8B-Instruct-F16.gguf (official Qwen GGUF), F16; context 65536, 8 slots; prompts: Read all the text in the image. / Convert this table to HTML. / Convert this formula to LaTeX.; DocAI plain pipeline; run 30 Nov-1 Dec 2026.",
-   "**OCRVerse 4B**: OCRVerse.f16.gguf (mradermacher, sha256 verified), F16; context 65536, 8 slots; prompts: one prompt for every region: extract the main content, formulas as LaTeX, tables as HTML; DocAI plain pipeline; run 30 Nov-1 Dec 2026.",
-   "**GLM-OCR**: GLM-OCR-f16.gguf (ggml-org) + Q8 mmproj, the only one published, F16; context 131072, 8 slots; prompts: Text Recognition: / Table Recognition: / Formula Recognition:; DocAI plain pipeline; run 30 Nov-1 Dec 2026.",
-   "**MinerU 2.5 (2509, 1.2B)**: MinerU2.5-2509-1.2B f16 (mradermacher), local copy with OTSL table tokens 151661-151667 re-typed so LM Studio keeps them, F16; context 16384, 2 slots; prompts: Text Recognition: / Table Recognition: / Formula Recognition: (each after a newline); DocAI plain pipeline; run 30 Nov-1 Dec 2026; MinerU's own anti-loop settings were not sent; 19% of its answers hit the 4096-token cap.",
-   "Plain pipeline: DocAI plain glm-ocr path, code-L55 = f6f6689a (its extra table work changes E4c jobs only); layout PP-DocLayoutV3; each region read by the model with its own prompt; Docling blocked.",
-   "E4c pipeline: DocAI production E4c path, code-L56 = origin/core 540ec105 (PR #334): fail-closed, 300 dpi renders, crops up to 5 MP, E4c table passes, retry 2, 8 OCR workers; vision pass on Qwen3-VL-8B F16 (production uses qwen3-vl-235b).",
-   "Serving: Mac Studio (96 GB), LM Studio 0.4.26, llama.cpp engine 2.55.0.",
-   "Decoding: temperature 0, top_p 1e-5, top_k 1, max 4096 tokens per region; repetition_penalty is not applied by LM Studio, which uses its default 1.1.",
-   "Ground truth: ProvidusBench v1: 949 approved ground-truth pages (version 2026-11-27); drafts by gpt-6.2-astra, every page checked and corrected by a person.",
-   "Scorer: sha256 `e1496becd44bbe1567c3063e047c73287256050774ab3ce3f056452b6ba50b81` over `run.py` and `pbscore/*.py`."
-  ]
- },
- "Method": {
-  "text": [],
-  "tables": {},
-  "bullets": [
-   "Each region's answer goes through one shared clean-up (code fences, HTML page wrappers, tags, markdown marks, a light LaTeX pass). HTML, OTSL and markdown tables become table blocks; their cells get the same mark and LaTeX pass, and a table with no text in any cell is empty. The ground truth's text blocks and table cells get the same tag, entity, mark and LaTeX pass, so what it removes counts on neither side. E4c + DocAI is DocAI's `result.md`, without image links, visual-analysis quotes, chart tables and chart reads.",
-   "Page-number regions are empty in `_model.json`, so every row read by regions takes their text from the `grounding.json` element with the same box, DocAI's read of it; E4c takes its header and footer pictures (`header_image`, `footer_image`) the same way. Pictures stay out of the region counts, and `image` and `chart` regions are skipped.",
-   "Strict normalisation: NFKC; format characters and tatweel removed; Persian forms folded to the Arabic letters they look like; whitespace collapsed; runs of three or more dots (leaders) become a space and tick-box glyphs are removed, on both sides. Arabic-Indic and ASCII digits stay different.",
-   "Text: the model's blocks are put into ground-truth order by trigram containment (at least 0.3), so wrong order is not punished twice. A block under 0.3 for every ground-truth block goes to the first ground-truth block containing `[?]` that got no matched block, between the blocks its matched neighbours went to, if there is one; a `[?]` block can take several. Any other unmatched block stays right after the nearest earlier matched block, where the model wrote it, and still counts. On `ar` and `ar-en` pages the text scores also read every table mirrored on both sides (right to left), keeping the lower CER, so a correct right-to-left reading is not charged for its direction. A ground-truth word with `[?]` absorbs 0 to 2 model words.",
-   "CER and WER: Levenshtein over characters and words, capped at 1, mean over pages. chrF: sacrebleu, character order 6, word order 0, beta 2.",
-   "TEDS: exact tree edit distance (apted) on expanded grids, table to rows to cells; cell rename cost is Levenshtein over the longer length. Each model table is scored as parsed and mirrored, keeping the better. Tables are paired one to one per page, greedily by TEDS; an unpaired ground-truth table scores 0, and a paired table's TEDS is floored at 0. Table words F1: multiset F1 of the cell words. The `[?]` rule applies inside tables too: in a ground-truth cell's rename cost, and in each table's words for table words F1.",
-   "Numbers: digit runs with `. , ٫ ٬ : / -` inside, micro precision, recall and F1 over all pages. Lenient folds Arabic-Indic digits and separators.",
-   "Overall = mean of 100 × (1 − CER), 100 × TEDS and 100 × Numbers F1. 95% intervals: bootstrap over pages, 2,000 resamples, seed 20261203; neighbours are compared with a paired bootstrap on the same resamples."
-  ]
- },
- "Caveats": {
-  "text": [],
-  "tables": {},
-  "bullets": [
-   "The ground truth's table layout comes from gpt-6.2-astra's draft and was not checked by a person, so TEDS partly measures agreement with that draft. Table words F1 uses only checked words.",
-   "E4c runs as Q8_0, and its vision pass ran on Qwen3-VL-8B F16, not production's qwen3-vl-235b.",
-   "Reading order is DocAI's, not the model's, and is not used for ranking.",
-   "MinerU's own anti-loop settings were not sent; 19% of its answers hit the 4096-token cap.",
-   "Numbers F1 is micro-averaged over all pages, so one looping answer that writes thousands of numbers lowers a row's precision for the whole board.",
-   "755 of the 947 ground-truth drafts used the PDF text layer.",
-   "3 pages are not approved and not scored: the 2 hand-written user photos and `Legal/003-ar`. 2 approved pages are left out because their ground truth does not match the image: `Other/002-ar` and `Financial/070-ar`.",
-   "11 ground-truth tables on 5 pages are bar charts drawn as grids of values (`Financial/203-ar`, `Financial/213-en`, `Statistical/010-en`, `Research/035-ar`, `Media/010-en`); their words are scored as text, not as tables, because no row reads chart regions.",
-   "Every printed word counts, headers, footers, page numbers and logo text included.",
-   "A paired table's cells count in TEDS and again in CER and WER. Label-value lists that the ground truth stores as 2-column tables count in TEDS, so a row that writes them as text lines scores 0 TEDS on them.",
-   "E4c + DocAI is read from `result.md`, one block per printed line; the other rows are read one block per layout region. Smaller blocks are easier to put into ground-truth order, which helps E4c + DocAI's CER a little.",
-   "A block that spans several ground-truth blocks, or reads inside a short block that a longer block outscores on shared trigrams, can still be put in the wrong place and cost its page some CER.",
-   "E4c + DocAI is scored on the same regions as every other row, so the vision pass's output is left out (its picture and chart descriptions, chart tables and chart reads); counting its chart tables and chart reads as page text gives Overall 70.6 [68.9, 72.4] instead of 71.7."
-  ]
+  }
  }
 }
