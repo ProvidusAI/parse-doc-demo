@@ -130,6 +130,9 @@ export function BenchFooter({ c, at }: Props) {
         <div>
           <h4>{f.providus}</h4>
           <ul>
+            <li><a href={localePath(c.lang, "/pricing")}>{f.pricing}</a></li>
+            <li><a href={localePath(c.lang, "/case-studies")}>{f.caseStudies}</a></li>
+            <li><a href={localePath(c.lang, "/blogs")}>{f.blog}</a></li>
             <li><a href="https://docs.providus.ai/introduction" target="_blank" rel="noopener">{f.docs} ↗</a></li>
             <li><a href="https://platform.providus.ai/" target="_blank" rel="noopener">{f.try} ↗</a></li>
             <li><a href="https://providus.ai/#cta-contact" target="_blank" rel="noopener">{f.talk} ↗</a></li>
