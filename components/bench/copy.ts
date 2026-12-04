@@ -37,7 +37,7 @@ const en = {
     docs: "Docs",
     try: "Try DocAI",
     talk: "Talk to us",
-    note: "Leaderboard, trade-off and test-case figures on this site are illustrative until verified results are published.",
+    note: "Leaderboard figures are measured: ProvidusBench v1, 2026-11-27. Trade-off and test-case figures are illustrative.",
   },
   band: {
     aria: "Sample pages from the benchmark corpus",
@@ -65,19 +65,8 @@ const en = {
   lb: {
     label: "Compare performance",
     h2: ["Find the right parser", "for your workload."],
-    sub: "Compare document parsing systems side by side. Explore overall scores or drill down into individual metrics to understand how each parser handles different document challenges.",
-    illus: "◆ Illustrative data — replace with verified results",
-    filtersAria: "Filter parsers",
-    filters: [["all", "All parsers"], ["open", "Open-source / open-weight"], ["commercial", "Commercial"], ["ocr", "OCR-based"], ["vlm", "Vision-language models"]],
-    category: "Category",
-    allCats: "All categories",
-    sort: "Sort",
-    sorts: [["overall", "Overall score"], ["text", "Text extraction"], ["table", "Table extraction"], ["layout", "Layout / structure"], ["grounding", "Visual grounding"], ["time", "Speed"], ["cost", "Cost"]],
-    tableAria: "Leaderboard table, scrolls horizontally",
-    caption: "Parser leaderboard (illustrative data)",
-    cols: { rank: "Rank", parser: "Parser / model", overall: "Overall score", text: "Text", table: "Table", layout: "Layout", grounding: "Grounding", time: "Time / page", cost: "Cost / page" },
-    count: "8 parsers",
-    foot: "Scores 0–100 · higher is better · time and cost lower is better",
+    sub: "Seven systems scored on the same 947 hand-checked pages. Overall is the mean of text accuracy, table structure and numbers; the shaded band on each bar is its 95% interval.",
+    illus: "◆ ProvidusBench v1 · 2026-11-27",
   },
   ds: {
     label: "The dataset",
@@ -188,13 +177,7 @@ const en = {
     ...scriptWords("en"),
     lang: "en",
     datasetHref: "/dataset",
-    // leaderboard
-    parser: "Parser {x}",
-    kinds: { Commercial: "Commercial", Open: "Open" } as Record<string, string>,
     sec: "s",  // seconds, after a time
-    lbOne: "{n} parser · ranked by {sort}",
-    lbMany: "{n} parsers · ranked by {sort}",
-    lbNone: "No parsers match this filter.",
     // category explorer, same order as motion.ts CATS
     dims: ["Text extraction", "Table recognition", "Layout & structure", "Charts & visuals", "Visual grounding", "Forms & key-values"],
     cats: [
@@ -257,7 +240,7 @@ const ar: BenchCopy = {
     docs: "التوثيق",
     try: "جرّب DocAI",
     talk: "تواصل معنا",
-    note: "أرقام لوحة الصدارة والموازنة وحالة الاختبار في هذا الموقع توضيحية إلى أن تُنشر نتائج موثّقة.",
+    note: "أرقام لوحة الصدارة مقيسة: ProvidusBench v1، الإصدار 2026-11-27. أما أرقام الموازنة وحالة الاختبار فتوضيحية.",
   },
   band: {
     aria: "صفحات نموذجية من مجموعة المعيار",
@@ -285,19 +268,8 @@ const ar: BenchCopy = {
   lb: {
     label: "قارن الأداء",
     h2: ["اعثر على المحلّل المناسب", "لطبيعة عملك."],
-    sub: "قارن أنظمة تحليل المستندات جنبًا إلى جنب. اطّلع على الدرجات الإجمالية أو تعمّق في كل مقياس لتفهم كيف يتعامل كل محلّل مع تحديات المستندات المختلفة.",
-    illus: "◆ بيانات توضيحية — تُستبدل بنتائج موثّقة",
-    filtersAria: "تصفية المحلّلات",
-    filters: [["all", "كل المحلّلات"], ["open", "مفتوحة المصدر / الأوزان"], ["commercial", "تجارية"], ["ocr", "قائمة على OCR"], ["vlm", "نماذج الرؤية واللغة"]],
-    category: "الفئة",
-    allCats: "كل الفئات",
-    sort: "الترتيب",
-    sorts: [["overall", "الدرجة الإجمالية"], ["text", "استخراج النص"], ["table", "استخراج الجداول"], ["layout", "التخطيط / البنية"], ["grounding", "الربط المكاني"], ["time", "السرعة"], ["cost", "التكلفة"]],
-    tableAria: "جدول الصدارة، يُمرَّر أفقيًا",
-    caption: "لوحة صدارة المحلّلات (بيانات توضيحية)",
-    cols: { rank: "المرتبة", parser: "المحلّل / النموذج", overall: "الدرجة الإجمالية", text: "النص", table: "الجداول", layout: "التخطيط", grounding: "الربط", time: "الوقت / صفحة", cost: "التكلفة / صفحة" },
-    count: "8 محلّلات",
-    foot: "الدرجات من 0 إلى 100 · الأعلى أفضل · وفي الوقت والتكلفة الأقل أفضل",
+    sub: "سبعة أنظمة قُيِّمت على 947 صفحة نفسها، مراجَعة يدويًا. الإجمالي هو متوسط دقة النص وبنية الجداول والأرقام؛ والشريط المظلّل على كل عمود هو فاصل الثقة 95%.",
+    illus: "◆ ProvidusBench v1 · 2026-11-27",
   },
   ds: {
     label: "مجموعة البيانات",
@@ -408,12 +380,7 @@ const ar: BenchCopy = {
     ...scriptWords("ar"),
     lang: "ar",
     datasetHref: "/ar/dataset",
-    parser: "المحلّل {x}",
-    kinds: { Commercial: "تجاري", Open: "مفتوح" },
     sec: " ث",
-    lbOne: "محلّل واحد · الترتيب حسب {sort}",
-    lbMany: "{n} محلّلات · الترتيب حسب {sort}",
-    lbNone: "لا يوجد محلّل يطابق هذا الاختيار.",
     dims: ["استخراج النص", "التعرف على الجداول", "التخطيط والبنية", "المخططات والمرئيات", "الربط المكاني", "النماذج والحقول"],
     cats: [
       { name: "التقارير المالية", chips: ["جداول", "أشكال"], desc: "جداول كثيفة وأرقام مالية وحواشٍ وهياكل تقارير، إلى جانب فواتير وإيصالات ببنود ومجاميع وبيانات المورّد.", challenges: ["جداول كثيفة", "حواشٍ", "بنود", "مجاميع"] },

@@ -240,72 +240,7 @@ export function initBench(D: BenchData, L: BenchCopy["script"]) {
     $$("main section[id]").forEach((s) => nio.observe(s));
   }
 
-  /* ------------------------------------------------------------------
-     5. Leaderboard (illustrative data, clearly labelled in the UI)
-  ------------------------------------------------------------------ */
-  const PARSERS = [
-    { name: "Parser A", kind: ["commercial", "vlm"], tag: "VLM · Commercial", text: 94.1, table: 88.4, layout: 90.2, grounding: 86.0, time: 2.4, cost: 0.012 },
-    { name: "Parser B", kind: ["open", "vlm"], tag: "VLM · Open", text: 92.3, table: 84.9, layout: 87.5, grounding: 81.2, time: 1.8, cost: 0.004 },
-    { name: "Parser C", kind: ["commercial", "ocr"], tag: "OCR · Commercial", text: 91.0, table: 79.3, layout: 83.1, grounding: 89.4, time: 0.9, cost: 0.0015 },
-    { name: "Parser D", kind: ["open", "ocr"], tag: "OCR · Open", text: 88.6, table: 71.2, layout: 76.4, grounding: 84.7, time: 0.6, cost: 0.0006 },
-    { name: "Parser E", kind: ["commercial", "vlm"], tag: "VLM · Commercial", text: 93.0, table: 86.1, layout: 85.0, grounding: null, time: 3.1, cost: 0.018 },
-    { name: "Parser F", kind: ["open", "vlm"], tag: "VLM · Open", text: 89.9, table: 80.7, layout: 82.3, grounding: null, time: 2.2, cost: 0.003 },
-    { name: "Parser G", kind: ["open", "ocr"], tag: "OCR · Open", text: 84.2, table: 62.5, layout: 70.8, grounding: 78.0, time: 0.4, cost: 0.0004 },
-    { name: "Parser H", kind: ["commercial", "ocr"], tag: "OCR · Commercial", text: 90.1, table: 75.6, layout: 80.2, grounding: 87.1, time: 1.1, cost: 0.0025 },
-  ];
-  const METRICS = ["text", "table", "layout", "grounding"];
-  const ASC = new Set(["time", "cost"]);
-  function hash(s) { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return (h >>> 0) / 4294967295; }
-
-  function initLeaderboard() {
-    const root = $("[data-lb]");
-    if (!root) return;
-    const body = $("[data-lb-body]", root), count = $("[data-lb-count]", root);
-    const sortSel = $("[data-sort]", root), catSel = $("[data-cat]", root);
-    const state = { filter: "all", sort: "overall", cat: "all" };
-
-    function rows() {
-      return PARSERS.filter((p) => state.filter === "all" || p.kind.includes(state.filter)).map((p) => {
-        const r = { ...p };
-        if (state.cat !== "all") METRICS.forEach((m) => { if (r[m] != null) r[m] = Math.min(99, Math.max(40, +(r[m] + (hash(p.name + state.cat + m) - 0.55) * 14).toFixed(1))); });
-        const v = METRICS.map((m) => r[m]).filter((x) => x != null);
-        r.overall = +(v.reduce((a, b) => a + b, 0) / v.length).toFixed(1);
-        return r;
-      }).sort((a, b) => {
-        const k = state.sort, x = a[k], y = b[k];
-        if (x == null) return 1; if (y == null) return -1;
-        return ASC.has(k) ? x - y : y - x;
-      });
-    }
-    const cell = (v) => (v == null ? '<span style="color:var(--color-text-secondary)">—</span>' : v.toFixed(1));
-    function render() {
-      const data = rows();
-      count.textContent = fill(data.length === 1 ? L.lbOne : L.lbMany, { n: data.length, sort: sortSel.selectedOptions[0].textContent.toLowerCase() });
-      if (!data.length) { body.innerHTML = `<tr><td colspan="9" class="lb__empty">${L.lbNone}</td></tr>`; return; }
-      body.innerHTML = data.map((p, i) => `
-        <tr class="is-enter" style="--i:${i}">
-          <td><span class="rank ${i === 0 ? "rank--1" : ""}">${String(i + 1).padStart(2, "0")}</span></td>
-          <td><span class="pname">${fill(L.parser, { x: p.name.slice(-1) })}</span><span class="ptype">${p.tag.replace(/Commercial|Open/, (w) => L.kinds[w])}</span></td>
-          <td><div class="score"><div class="score__track"><span class="score__fill" style="--v:${(p.overall / 100).toFixed(3)}"></span></div><b>${p.overall.toFixed(1)}</b></div></td>
-          <td class="num">${cell(p.text)}</td><td class="num">${cell(p.table)}</td><td class="num">${cell(p.layout)}</td><td class="num">${cell(p.grounding)}</td>
-          <td class="num">${p.time.toFixed(1)}${L.sec === "s" ? " s" : L.sec}</td><td class="num">$${p.cost.toFixed(4)}</td>
-        </tr>`).join("");
-      $$("[data-sortcol]", root).forEach((b) => {
-        const on = b.dataset.sortcol === state.sort;
-        b.setAttribute("aria-pressed", on);
-        b.textContent = b.textContent.replace(/ [↓↑]$/, "") + (on ? (ASC.has(state.sort) ? " ↑" : " ↓") : "");
-      });
-    }
-    $$("[data-filter]", root).forEach((b) => b.addEventListener("click", () => {
-      state.filter = b.dataset.filter;
-      $$("[data-filter]", root).forEach((x) => x.setAttribute("aria-pressed", x === b));
-      render();
-    }));
-    $$("[data-sortcol]", root).forEach((b) => b.addEventListener("click", () => { state.sort = b.dataset.sortcol; sortSel.value = state.sort; render(); }));
-    sortSel.addEventListener("change", () => { state.sort = sortSel.value; render(); });
-    catSel.addEventListener("change", () => { state.cat = catSel.value; render(); });
-    render();
-  }
+  // site: 5. the leaderboard is real now (components/bench/Board.tsx), so the design's sample table script is gone
 
   /* ------------------------------------------------------------------
      6. Category explorer (dark section), auto-advancing tabs
@@ -742,7 +677,6 @@ export function initBench(D: BenchData, L: BenchCopy["script"]) {
   initTypewriters();
   initScramble();
   initReveal();
-  initLeaderboard();
   initCategories();
   initChart();
   initTestCase();

@@ -1,68 +1,101 @@
 /**
- * The leaderboard. SAMPLE DATA: every score below is a placeholder that shows how results will be presented, and every
- * system but DocAI is fictional. Replace SYSTEMS with measured results (same shape) when they exist; the page reads
- * nothing else.
+ * The ProvidusBench v1 leaderboard. `leaderboard-v1.json` is the scorer's report (leaderboard.md, version 2026-11-27)
+ * turned into JSON: every table cell is the report's own string, so the page shows its figures exactly as written.
+ * To publish a new version, regenerate the JSON from the new report; the page reads nothing else.
  */
+import report from "./leaderboard-v1.json";
 
-export const METRICS = ["text", "tables", "order", "grounding"] as const;
-export type Metric = (typeof METRICS)[number];
-export type DocLang = "ar" | "en";
-export type SortKey = "overall" | Metric;
-export type Kind = "ours" | "api" | "open" | "parser" | "classic";
-
-export interface System {
-  id: string;
-  name: string;
-  /** the name on the Arabic site (DocAI keeps its own) */
-  nameAr: string;
-  kind: Kind;
-  /** 0–100, higher is better, per document language */
-  scores: Record<DocLang, Record<Metric, number>>;
-  /** ± margin on the overall score, per document language */
-  ci: Record<DocLang, number>;
+export interface Table {
+  head: string[];
+  rows: string[][];
+}
+interface Section {
+  text: string[];
+  tables: Record<string, Table>;
+  bullets: string[];
 }
 
-/** pages per language the (sample) scores are taken over */
-export const PAGES_PER_LANG = 300;
+export const REPORT = report as unknown as Record<string, Section>;
 
-const s = (text: number, tables: number, order: number, grounding: number) => ({ text, tables, order, grounding });
+export const VERSION = "2026-11-27";
+export const PAGES = 947;
+/** the scorer's short hash, as the report prints it */
+export const SCORER = "e1496becd44b";
 
-export const SYSTEMS: System[] = [
-  { id: "docai", name: "DocAI", nameAr: "DocAI", kind: "ours", scores: { ar: s(88.4, 71.2, 83.5, 90.1), en: s(91.0, 74.5, 86.0, 89.0) }, ci: { ar: 1.2, en: 1.1 } },
-  { id: "a", name: "Sample vision-language model A", nameAr: "نموذج رؤية ولغة تجريبي A", kind: "api", scores: { ar: s(86.9, 79.8, 80.2, 84.6), en: s(95.2, 86.1, 90.4, 82.0) }, ci: { ar: 1.3, en: 1.0 } },
-  { id: "b", name: "Sample vision-language model B", nameAr: "نموذج رؤية ولغة تجريبي B", kind: "api", scores: { ar: s(81.5, 72.4, 77.9, 80.3), en: s(93.1, 82.7, 88.2, 80.1) }, ci: { ar: 1.4, en: 1.1 } },
-  { id: "c", name: "Sample open model C", nameAr: "نموذج مفتوح تجريبي C", kind: "open", scores: { ar: s(76.2, 64.8, 72.5, 75.0), en: s(90.4, 77.3, 84.1, 78.2) }, ci: { ar: 1.6, en: 1.2 } },
-  { id: "d", name: "Sample document parser D", nameAr: "محلّل مستندات تجريبي D", kind: "parser", scores: { ar: s(72.8, 68.9, 74.1, 86.2), en: s(88.7, 80.5, 85.3, 88.4) }, ci: { ar: 1.5, en: 1.1 } },
-  { id: "e", name: "Sample open OCR model E", nameAr: "نموذج تعرّف ضوئي مفتوح تجريبي E", kind: "open", scores: { ar: s(69.4, 52.1, 66.0, 79.5), en: s(86.2, 61.4, 78.8, 81.0) }, ci: { ar: 1.7, en: 1.3 } },
-  { id: "f", name: "Sample classic OCR engine F", nameAr: "محرك تعرّف ضوئي تقليدي تجريبي F", kind: "classic", scores: { ar: s(58.7, 31.5, 55.2, 70.4), en: s(82.1, 40.2, 70.5, 76.3) }, ci: { ar: 1.9, en: 1.4 } },
-];
+export const LANGS = ["ar", "en", "ar-en"] as const;
+export type DocLang = (typeof LANGS)[number];
+export type View = "all" | DocLang;
 
-/** The overall score: the plain mean of the four task scores (the formula the page states under the table). */
-export function overall(sys: System, lang: DocLang): number {
-  const v = METRICS.map((m) => sys.scores[lang][m]);
-  return Math.round((v.reduce((a, b) => a + b, 0) / v.length) * 10) / 10;
+/** the breakdown tables, in the report's order (By language is the board's language filter instead) */
+export const BREAKDOWNS = [
+  "Detail",
+  "Strict vs lenient",
+  "Persian forms",
+  "By category: Overall",
+  "PDF page vs photo or scan",
+  "Pages with and without tables",
+  "Reading order (DocAI's)",
+  "Reliability",
+] as const;
+export type Breakdown = (typeof BREAKDOWNS)[number];
+
+export const table = (section: string, key = "main"): Table => REPORT[section].tables[key];
+
+/** "71.7 [69.8, 73.6]" → value and interval; a plain "71.7" has no interval */
+export function parseScore(cell: string): { v: number; lo?: number; hi?: number } {
+  const m = cell.match(/^(-?[\d.]+)(?:\s*\[(-?[\d.]+),\s*(-?[\d.]+)\])?/);
+  if (!m) return { v: NaN };
+  return { v: +m[1], ...(m[2] ? { lo: +m[2], hi: +m[3] } : {}) };
 }
 
-export interface Row {
-  system: System;
-  overall: number;
-  ci: number;
-  /** 1 + the number of systems clearly ahead (their whole margin above this one's) */
-  rank: number;
-  /** another system shares this rank */
-  tied: boolean;
+/** Columns where a smaller number is better (the report's own list: CER, WER, Persian forms, empty regions). */
+export const lowerIsBetter = (col: string) => /CER|WER|Per 1,000|Empty regions/.test(col);
+
+/** A system's name split into what it is and the report's note in brackets: "E4c (own answers)" → E4c, own answers. */
+export function splitName(row: string): { name: string; note?: string } {
+  const m = row.match(/^(.*?)\s*\((.+)\)$/);
+  return m ? { name: m[1], note: m[2] } : { name: row };
 }
 
-/** Rows best first by `by`. Ranks come from the overall score, and systems whose margins overlap share a rank. */
-export function ranked(systems: System[], lang: DocLang, by: SortKey): Row[] {
-  const rows = systems.map((system) => ({ system, overall: overall(system, lang), ci: system.ci[lang], rank: 0, tied: false }));
-  for (const r of rows) r.rank = 1 + rows.filter((o) => o.overall - o.ci > r.overall + r.ci).length;
-  for (const r of rows) r.tied = rows.some((o) => o !== r && o.rank === r.rank);
-  const value = (r: Row) => (by === "overall" ? r.overall : r.system.scores[lang][by]);
-  return rows.sort((a, b) => value(b) - value(a) || a.rank - b.rank);
+export interface BoardRow {
+  /** the report's row name */
+  row: string;
+  /** cells by column name, the report's strings */
+  cells: Record<string, string>;
 }
 
-/** The highest value in a column, to mark it. */
-export function best(rows: Row[], lang: DocLang, by: SortKey): number {
-  return Math.max(...rows.map((r) => (by === "overall" ? r.overall : r.system.scores[lang][by])));
+/** The board for one view: all pages (the report's Board) or one document language (its By language table). */
+export function board(view: View): { cols: string[]; rows: BoardRow[] } {
+  const t = view === "all" ? table("Board") : table("By language", view);
+  const skip = new Set(["#", "Row"]);
+  const cols = t.head.filter((h) => !skip.has(h));
+  const rows = t.rows.map((r) => {
+    const cells: Record<string, string> = {};
+    t.head.forEach((h, i) => (cells[h] = r[i]));
+    return { row: cells.Row, cells };
+  });
+  return { cols, rows };
 }
+
+/** The overall column's name in a view (the Board calls it "Overall [95% CI]"). */
+export const overallCol = (view: View) => (view === "all" ? "Overall [95% CI]" : "Overall");
+
+/** Rows sorted best first by `col` (ties keep the report's order). */
+export function sorted(rows: BoardRow[], col: string): BoardRow[] {
+  const sign = lowerIsBetter(col) ? 1 : -1;
+  return [...rows].sort((a, b) => sign * (parseScore(a.cells[col]).v - parseScore(b.cells[col]).v));
+}
+
+/** The best value in each numeric column of a table (by column index); columns with no numbers are left out. */
+export function bestByColumn(t: Table): Map<number, number> {
+  const best = new Map<number, number>();
+  t.head.forEach((h, i) => {
+    if (/Pages|^Row$|^Category$|^Tables$|^Unmatched/.test(h)) return;
+    const vals = t.rows.map((r) => parseScore(r[i]).v).filter((v) => !Number.isNaN(v));
+    if (vals.length) best.set(i, lowerIsBetter(h) ? Math.min(...vals) : Math.max(...vals));
+  });
+  return best;
+}
+
+/** The best value in each row of a table whose columns are systems (By category). */
+export const bestInRow = (cells: string[]) => Math.max(...cells.map((c) => parseScore(c).v).filter((v) => !Number.isNaN(v)));

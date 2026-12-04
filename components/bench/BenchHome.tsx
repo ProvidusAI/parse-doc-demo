@@ -1,20 +1,22 @@
 import type { CSSProperties } from "react";
 import { benchData, docThumb } from "@/lib/bench";
-import { categoryLabel, type UiLang } from "@/lib/i18n";
+import type { UiLang } from "@/lib/i18n";
+import { board } from "@/lib/leaderboard";
+import { localePath } from "@/lib/locale";
 import type { Manifest } from "@/lib/types";
 import BenchMotion from "./BenchMotion";
 import { BenchFooter, BenchNav, geist, geistMono } from "./BenchChrome";
+import Board from "./Board";
 import { COPY, fill } from "./copy";
+import { LB_COPY } from "./leaderboardCopy";
 
 const fmt = (v: number) => v.toLocaleString("en-US");
-
-/** the leaderboard's category filter (illustrative scores) */
-const LB_CATS = ["financial", "government", "research", "legal", "media"];
 
 /** The new homepage (design: ProvidusBenchUpdatedFigma/ProvidusBench): the design's markup as is, with its page
  * images, counts and gallery taken from the site's own data. Its motion and the interactive parts (gallery,
  * leaderboard, category explorer, chart, test case) are started by BenchMotion once the page is in the browser.
- * The leaderboard, trade-off chart and test case are the design's illustrative figures, labelled as such on the page. */
+ * The leaderboard is ProvidusBench v1 (lib/leaderboard.ts); the trade-off chart and test case are the design's
+ * illustrative figures, labelled as such on the page. */
 export default function BenchHome({ manifest, lang = "en" }: { manifest: Manifest; lang?: UiLang }) {
   const c = COPY[lang];
   const data = benchData(manifest, lang);
@@ -22,7 +24,7 @@ export default function BenchHome({ manifest, lang = "en" }: { manifest: Manifes
   const thumb = (name: string) => docThumb(name, keys);
   const pages = data.pages.length;
   const cats = data.categories.length;
-  const catName = (k: string) => categoryLabel(lang, k, manifest.categories.find((x) => x.key === k)?.label ?? k);
+  const systems = board("all").rows.length;
 
   return (
     <div className={`pb ${geist.variable} ${geistMono.variable}`} lang={lang} dir={c.dir}>
@@ -87,9 +89,9 @@ export default function BenchHome({ manifest, lang = "en" }: { manifest: Manifes
             <div className="snapshot__cell rv"><div className="snapshot__num" data-count={cats}>{cats}</div><div className="snapshot__label">{c.snapshot.labels[0]}</div></div>
             <div className="snapshot__cell rv" style={{ "--d": "1" } as CSSProperties}><div className="snapshot__num" data-count={pages} data-format="comma">{fmt(pages)}</div><div className="snapshot__label">{c.snapshot.labels[1]}</div></div>
             <div className="snapshot__cell rv" style={{ "--d": "2" } as CSSProperties}><div className="snapshot__num">AR·EN</div><div className="snapshot__label">{c.snapshot.labels[2]}</div></div>
-            {/* 8 parsers matches the sample leaderboard (Parser A–H); 6 dimensions = the "What we measure" cards;
-                 5 pipeline stages comes from the current parsebench.providus.ai hero. Update 8 when real results land. */}
-            <div className="snapshot__cell rv" style={{ "--d": "3" } as CSSProperties}><div className="snapshot__num" data-count="8">8</div><div className="snapshot__label">{c.snapshot.labels[3]}</div></div>
+            {/* systems = the leaderboard's rows; 6 dimensions = the "What we measure" cards;
+                 5 pipeline stages comes from the current parsebench.providus.ai hero */}
+            <div className="snapshot__cell rv" style={{ "--d": "3" } as CSSProperties}><div className="snapshot__num" data-count={systems}>{systems}</div><div className="snapshot__label">{c.snapshot.labels[3]}</div></div>
             <div className="snapshot__cell rv" style={{ "--d": "4" } as CSSProperties}><div className="snapshot__num" data-count="6">6</div><div className="snapshot__label">{c.snapshot.labels[4]}</div></div>
             <div className="snapshot__cell rv" style={{ "--d": "5" } as CSSProperties}><div className="snapshot__num" data-count="5">5</div><div className="snapshot__label">{c.snapshot.labels[5]}</div></div>
           </div>
@@ -108,49 +110,13 @@ export default function BenchHome({ manifest, lang = "en" }: { manifest: Manifes
               <h2 className="h2" id="lb-h" data-scramble><span className="ln">{c.lb.h2[0]}</span><span className="ln">{c.lb.h2[1]}</span></h2>
               <p className="sub rv">{c.lb.sub}</p>
             </div>
-            <span className="illus rv">{c.lb.illus}</span>
+            <div className="lb-head-side rv">
+              <span className="illus">{c.lb.illus}</span>
+              <a className="btn btn--sm" href={localePath(lang, "/leaderboard")}><span className="btn__sq" aria-hidden="true"></span>{LB_COPY[lang].page.full}</a>
+            </div>
           </div>
 
-          <div className="lb rv" data-lb>
-            <div className="lb__bar">
-              <div className="chips" role="group" aria-label={c.lb.filtersAria}>
-                {c.lb.filters.map(([v, l], i) => <button key={v} className="chip" aria-pressed={i === 0} data-filter={v}>{l}</button>)}
-              </div>
-              <div className="lb__controls">
-                <label className="select">{c.lb.category}
-                  <select data-cat>
-                    <option value="all">{c.lb.allCats}</option>
-                    {LB_CATS.map((k) => <option key={k} value={k}>{catName(k)}</option>)}
-                  </select>
-                </label>
-                <label className="select">{c.lb.sort}
-                  <select data-sort>
-                    {c.lb.sorts.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-                  </select>
-                </label>
-              </div>
-            </div>
-            <div className="lb__scroll" tabIndex={0} aria-label={c.lb.tableAria}>
-              <table>
-                <caption className="sr-only">{c.lb.caption}</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">{c.lb.cols.rank}</th>
-                    <th scope="col">{c.lb.cols.parser}</th>
-                    <th scope="col"><button data-sortcol="overall" aria-pressed="true">{c.lb.cols.overall} ↓</button></th>
-                    <th scope="col" className="num"><button data-sortcol="text" aria-pressed="false">{c.lb.cols.text}</button></th>
-                    <th scope="col" className="num"><button data-sortcol="table" aria-pressed="false">{c.lb.cols.table}</button></th>
-                    <th scope="col" className="num"><button data-sortcol="layout" aria-pressed="false">{c.lb.cols.layout}</button></th>
-                    <th scope="col" className="num"><button data-sortcol="grounding" aria-pressed="false">{c.lb.cols.grounding}</button></th>
-                    <th scope="col" className="num"><button data-sortcol="time" aria-pressed="false">{c.lb.cols.time}</button></th>
-                    <th scope="col" className="num"><button data-sortcol="cost" aria-pressed="false">{c.lb.cols.cost}</button></th>
-                  </tr>
-                </thead>
-                <tbody data-lb-body></tbody>
-              </table>
-            </div>
-            <div className="lb__foot"><span data-lb-count>{c.lb.count}</span><span>{c.lb.foot}</span></div>
-          </div>
+          <div className="rv"><Board lang={lang} /></div>
         </section>
 
         {/* ===== N.02 Dataset gallery (data/dataset.js, from bench-staging.providus.ai/dataset) ===== */}
@@ -437,12 +403,12 @@ export default function BenchHome({ manifest, lang = "en" }: { manifest: Manifes
               <h3>{c.details.docs[0][1]}</h3><p>{c.details.docs[0][2]}</p>
               <div className="doc__foot"><span><i>//</i> 001</span><span className="doc__view">{c.details.view} <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" strokeWidth="1.4"/></svg></span></div>
             </a>
-            <a className="doc rv" style={{ "--d": "1" } as CSSProperties} href="#methodology">
+            <a className="doc rv" style={{ "--d": "1" } as CSSProperties} href={localePath(lang, "/leaderboard#method")}>
               <div className="doc__tags">{c.details.docs[1][0].map((x) => <span key={x}>{x}</span>)}</div>
               <h3>{c.details.docs[1][1]}</h3><p>{c.details.docs[1][2]}</p>
               <div className="doc__foot"><span><i>//</i> 002</span><span className="doc__view">{c.details.view} <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" strokeWidth="1.4"/></svg></span></div>
             </a>
-            <a className="doc rv" href="#methodology">
+            <a className="doc rv" href={localePath(lang, "/leaderboard#caveats")}>
               <div className="doc__tags">{c.details.docs[2][0].map((x) => <span key={x}>{x}</span>)}</div>
               <h3>{c.details.docs[2][1]}</h3><p>{c.details.docs[2][2]}</p>
               <div className="doc__foot"><span><i>//</i> 003</span><span className="doc__view">{c.details.view} <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" strokeWidth="1.4"/></svg></span></div>

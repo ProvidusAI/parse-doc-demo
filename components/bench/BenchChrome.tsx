@@ -69,7 +69,7 @@ function IntegrationsMenu({ c }: { c: BenchCopy }) {
 /** The design's sticky tab bar: the ProvidusBench logo (home), the tabs, then the language toggle and Try DocAI.
  * Its current tab is set by the homepage's script as you scroll. `other` is this page in the other language; the other
  * homepage when not given. */
-export function BenchNav({ c, at, other, current }: Props & { other?: string; current?: "industries" | "integrations" }) {
+export function BenchNav({ c, at, other, current }: Props & { other?: string; current?: "leaderboard" | "industries" | "integrations" }) {
   const n = c.nav;
   const s = `${at}#`;
   const [en, ar] = n.langs;
@@ -81,7 +81,9 @@ export function BenchNav({ c, at, other, current }: Props & { other?: string; cu
           <img src="/brand/logo-color.png" alt="" width="725" height="849" /><span>ProvidusBench</span>
         </a>
         <nav className="nav__tabs" aria-label={n.primary}>
-          <a href={`${s}leaderboard`} data-nav="leaderboard">{br(n.leaderboard)}</a>
+          {current === "leaderboard"
+            ? <a href={localePath(c.lang, "/leaderboard")} aria-current="true">{br(n.leaderboard)}</a>
+            : <a href={`${s}leaderboard`} data-nav="leaderboard">{br(n.leaderboard)}</a>}
           <div className="nav__menu">
             <a href={localePath(c.lang, "/industries")} aria-current={current === "industries" ? "true" : undefined}>{br(n.industries)}<Caret /></a>
             <IndustriesMenu c={c} />

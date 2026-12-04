@@ -1,34 +1,35 @@
-import { METRICS, overall, ranked, SYSTEMS, type System } from "./leaderboard";
+import { bestByColumn, board, BREAKDOWNS, LANGS, PAGES, parseScore, REPORT, sorted, splitName, table } from "./leaderboard";
 
-const sys = (id: string, s: number, ci = 1): System => ({
-  id, name: id, nameAr: id, kind: "api",
-  scores: { ar: { text: s, tables: s, order: s, grounding: s }, en: { text: s, tables: s, order: s, grounding: s } },
-  ci: { ar: ci, en: ci },
+test("the board is the report's: 7 rows on all 947 pages, best first, with intervals", () => {
+  const { cols, rows } = board("all");
+  expect(cols).toEqual(["Pages", "Overall [95% CI]", "CER", "WER", "chrF", "TEDS", "Table words F1", "Numbers F1"]);
+  expect(rows.map((r) => r.row)).toEqual([
+    "E4c + DocAI (production output)", "E4c (own answers)", "PaddleOCR-VL-1.6", "Qwen3-VL-8B Instruct",
+    "OCRVerse 4B", "GLM-OCR", "MinerU 2.5 (2509, 1.2B)",
+  ]);
+  expect(rows[0].cells["Overall [95% CI]"]).toBe("71.7 [69.8, 73.6]");
+  expect(rows[6].cells["Numbers F1"]).toBe("3.9");
+  expect(rows.every((r) => r.cells.Pages === `${PAGES}/${PAGES}`)).toBe(true);
+  expect(sorted(rows, "Overall [95% CI]").map((r) => r.row)).toEqual(rows.map((r) => r.row));
 });
 
-test("overall is the plain mean of the four task scores", () => {
-  const s: System = { ...sys("x", 0), scores: { ...sys("x", 0).scores, ar: { text: 90, tables: 70, order: 80, grounding: 60 } } };
-  expect(overall(s, "ar")).toBe(75);
+test("each language has its own table, and English ranks differently", () => {
+  expect(LANGS.map((l) => board(l).rows[0].cells.Pages)).toEqual(["473/473", "280/280", "194/194"]);
+  expect(sorted(board("en").rows, "Overall")[0].row).toBe("OCRVerse 4B"); // 78.8, ahead of PaddleOCR-VL-1.6's 78.7
 });
 
-test("systems are listed best first, and share a rank when their margins overlap", () => {
-  const rows = ranked([sys("c", 80), sys("a", 90), sys("b", 89.5), sys("d", 60)], "ar", "overall");
-  expect(rows.map((r) => r.system.id)).toEqual(["a", "b", "c", "d"]);
-  // a and b are within each other's ±1: both first; c is clearly behind both: third
-  expect(rows.map((r) => r.rank)).toEqual([1, 1, 3, 4]);
-  expect(rows.map((r) => r.tied)).toEqual([true, true, false, false]);
+test("CER sorts smallest first; scores parse with and without an interval", () => {
+  expect(sorted(board("all").rows, "CER")[0].cells.CER).toBe("14.2");
+  expect(parseScore("71.7 [69.8, 73.6]")).toEqual({ v: 71.7, lo: 69.8, hi: 73.6 });
+  expect(parseScore("–").v).toBeNaN();
+  expect(splitName("MinerU 2.5 (2509, 1.2B)")).toEqual({ name: "MinerU 2.5", note: "2509, 1.2B" });
 });
 
-test("sorting by one task orders by that task; ranks still come from the overall score", () => {
-  const a = { ...sys("a", 90), scores: { ...sys("a", 90).scores, ar: { text: 50, tables: 95, order: 95, grounding: 95 } } };
-  const rows = ranked([a, sys("b", 80)], "ar", "text");
-  expect(rows.map((r) => r.system.id)).toEqual(["b", "a"]);
-  expect(rows.find((r) => r.system.id === "a")!.rank).toBe(1);
-});
-
-test("the sample set has DocAI as ours, every other system named as a sample, four metrics", () => {
-  expect(METRICS).toEqual(["text", "tables", "order", "grounding"]);
-  const ours = SYSTEMS.filter((s) => s.kind === "ours");
-  expect(ours.map((s) => s.name)).toEqual(["DocAI"]);
-  expect(SYSTEMS.filter((s) => s.kind !== "ours").every((s) => s.name.startsWith("Sample "))).toBe(true);
+test("every breakdown has its table, and the best mark follows the column's direction", () => {
+  for (const b of BREAKDOWNS) expect(table(b).rows.length).toBeGreaterThan(0);
+  expect(table("By category: Overall").rows).toHaveLength(18);
+  const persian = table("Persian forms");
+  expect(bestByColumn(persian).get(2)).toBe(0.03); // per 1,000 letters: lower is better
+  expect(bestByColumn(table("Detail")).get(2)).toBeUndefined(); // Tables is a count, not a score
+  expect(REPORT.Caveats.bullets).toHaveLength(13);
 });
