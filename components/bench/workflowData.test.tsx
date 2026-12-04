@@ -15,7 +15,7 @@ test("every demo says the same things in English and Arabic", () => {
 });
 
 test("the four demos from the brief, each with its own address and input pages", () => {
-  expect(WORKFLOWS.map((w) => w.slug)).toEqual(["financials", "insurance", "healthcare", "supply-chain"]);
+  expect(WORKFLOWS.map((w) => w.slug)).toEqual(["financials", "insurance", "supply-chain", "healthcare"]);
   for (const w of WORKFLOWS) expect(w.docs.length).toBeGreaterThanOrEqual(4);
   expect(CONNECTORS.flatMap((g) => g.items.map(([n]) => n))).toEqual(expect.arrayContaining(["Salesforce", "NetSuite", "Microsoft Dynamics 365"]));
 });

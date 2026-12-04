@@ -1,7 +1,6 @@
 import type { CSSProperties } from "react";
 import { benchData, docThumb } from "@/lib/bench";
 import type { UiLang } from "@/lib/i18n";
-import { board } from "@/lib/leaderboard";
 import { localePath } from "@/lib/locale";
 import type { Manifest } from "@/lib/types";
 import BenchMotion from "./BenchMotion";
@@ -24,7 +23,6 @@ export default function BenchHome({ manifest, lang = "en" }: { manifest: Manifes
   const thumb = (name: string) => docThumb(name, keys);
   const pages = data.pages.length;
   const cats = data.categories.length;
-  const systems = board("all").rows.length;
 
   return (
     <div className={`pb ${geist.variable} ${geistMono.variable}`} lang={lang} dir={c.dir}>
@@ -55,10 +53,10 @@ export default function BenchHome({ manifest, lang = "en" }: { manifest: Manifes
           <div className="container hero__grid">
             <div>
               <p className="label" style={{ marginBottom: "18px" }}><span>{c.hero.label}</span></p>
-              <h1 className="display" aria-label={c.hero.aria}>
+              <h1 className="display hero__h" aria-label={c.hero.aria}>
                 <span aria-hidden="true">{c.hero.before}<br />
-                  <span className="type" data-type={JSON.stringify(c.hero.words)}><span data-type-text>{c.hero.words[0]}</span><span className="type__caret"></span></span><br />
-                  {c.hero.after}</span>
+                  {c.hero.reads}{c.hero.ownLine ? <br /> : " "}<span className="type" data-type={JSON.stringify(c.hero.words)}><span data-type-text>{c.hero.words[0]}</span><span className="type__caret"></span></span>
+                  {c.hero.after && <><br />{c.hero.after}</>}</span>
               </h1>
             </div>
             <div className="hero__side">
@@ -86,14 +84,9 @@ export default function BenchHome({ manifest, lang = "en" }: { manifest: Manifes
         {/* ===== Benchmark snapshot ===== */}
         <section className="container" aria-label={c.snapshot.aria}>
           <div className="snapshot">
-            <div className="snapshot__cell rv"><div className="snapshot__num" data-count={cats}>{cats}</div><div className="snapshot__label">{c.snapshot.labels[0]}</div></div>
-            <div className="snapshot__cell rv" style={{ "--d": "1" } as CSSProperties}><div className="snapshot__num" data-count={pages} data-format="comma">{fmt(pages)}</div><div className="snapshot__label">{c.snapshot.labels[1]}</div></div>
-            <div className="snapshot__cell rv" style={{ "--d": "2" } as CSSProperties}><div className="snapshot__num">AR·EN</div><div className="snapshot__label">{c.snapshot.labels[2]}</div></div>
-            {/* systems = the leaderboard's rows; 6 dimensions = the "What we measure" cards;
-                 5 pipeline stages comes from the current parsebench.providus.ai hero */}
-            <div className="snapshot__cell rv" style={{ "--d": "3" } as CSSProperties}><div className="snapshot__num" data-count={systems}>{systems}</div><div className="snapshot__label">{c.snapshot.labels[3]}</div></div>
-            <div className="snapshot__cell rv" style={{ "--d": "4" } as CSSProperties}><div className="snapshot__num" data-count="6">6</div><div className="snapshot__label">{c.snapshot.labels[4]}</div></div>
-            <div className="snapshot__cell rv" style={{ "--d": "5" } as CSSProperties}><div className="snapshot__num" data-count="5">5</div><div className="snapshot__label">{c.snapshot.labels[5]}</div></div>
+            {c.snapshot.stats.map(([v, l], i) => (
+              <div key={l} className="snapshot__cell rv" style={{ "--d": String(i) } as CSSProperties}><div className="snapshot__num" dir="ltr">{v}</div><div className="snapshot__label">{l}</div></div>
+            ))}
           </div>
           <div className="ticker" aria-hidden="true">
             <span className="ticker__edge">··· &gt;</span>
@@ -260,7 +253,8 @@ export default function BenchHome({ manifest, lang = "en" }: { manifest: Manifes
             <div className="label" data-inview><span className="label__n">[N.<b>04</b>/08]</span><span className="label__rule"></span><span>&gt; {c.cats.label}</span><span className="label__line"></span></div>
             <div className="cat" data-cat-explorer>
               <div className="cat__left">
-                <div className="tabs" role="tablist" aria-label={c.cats.label} data-tabs></div>
+                <h3 className="cat__need">{c.cats.need}</h3>
+                <div className="tabs" role="tablist" aria-label={c.cats.need} data-tabs></div>
                 <div className="cat__head">
                   <h2 className="h2" id="c-h" data-scramble><span className="ln">{c.cats.h2[0]}</span><span className="ln">{c.cats.h2[1]}</span></h2>
                   <p className="sub rv" style={{ color: "#c4c4c4" }}>{c.cats.sub}</p>
@@ -281,7 +275,7 @@ export default function BenchHome({ manifest, lang = "en" }: { manifest: Manifes
             <div className="feat">
               <div>
                 <h3>{c.cats.feat[0][0]}</h3>
-                <p>{fill(c.cats.feat[0][1], { n: cats })}</p>
+                <p>{c.cats.feat[0][1]}</p>
                 <div className="marq" aria-hidden="true" data-marq></div>
               </div>
               <div>
@@ -290,8 +284,8 @@ export default function BenchHome({ manifest, lang = "en" }: { manifest: Manifes
                 <span className="feat__icon" aria-hidden="true">ع/A</span>
               </div>
               <div>
-                <h3>{fill(c.cats.feat[2][0], { n: cats })}</h3>
-                <p>{c.cats.feat[2][1]}</p>
+                <h3>{c.cats.feat[2][0]}</h3>
+                <p>{fill(c.cats.feat[2][1], { n: cats })}</p>
                 <span className="feat__icon" aria-hidden="true">▤▦</span>
               </div>
             </div>

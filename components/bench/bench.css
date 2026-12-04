@@ -246,6 +246,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .display {
   margin: 0; font-size: var(--font-size-display); line-height: 1.1; letter-spacing: -0.06em; font-weight: 400; color: var(--color-text-tertiary);
 }
+/* the homepage headline keeps "Reads [Arabic & English]" on one line, so the typed word never jumps lines */
+.hero__h { font-size: clamp(30px, 4vw, 58px); }
 .type { font-family: var(--font-pixel); color: var(--color-accent); letter-spacing: -0.02em; white-space: nowrap; }
 .type__caret { display: inline-block; width: 0.48em; height: 0.92em; background: var(--color-accent); vertical-align: -0.08em; margin-inline-start: 2px; animation: blink 1s steps(1) infinite; }
 .type.is-typing .type__caret { animation: none; }
@@ -265,7 +267,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .snapshot { display: grid; grid-template-columns: repeat(6, 1fr); border: 1px solid var(--color-border); }
 .snapshot__cell { padding: 26px 20px 22px; border-inline-end: 1px solid var(--color-border); min-height: 128px; display: flex; flex-direction: column; justify-content: space-between; }
 .snapshot__cell:last-child { border-inline-end: 0; }
-.snapshot__num { font-size: var(--font-size-3xl); letter-spacing: -0.04em; color: var(--color-text-tertiary); font-variant-numeric: tabular-nums; }
+.snapshot__num { white-space: nowrap; font-size: var(--font-size-3xl); letter-spacing: -0.04em; color: var(--color-text-tertiary); font-variant-numeric: tabular-nums; }
 .snapshot__label { font-size: 13px; color: var(--color-text-secondary); margin-top: 10px; }
 .snapshot__cell--todo .snapshot__num { color: var(--color-text-muted); }
 .todo { font-family: var(--font-mono); font-size: 10px; color: var(--color-accent-strong); border: 1px solid currentColor; padding: 1px 4px; margin-inline-start: 6px; vertical-align: middle; }
@@ -416,6 +418,7 @@ tr:first-child .score__fill { background: var(--color-accent); }
 .cat { display: grid; grid-template-columns: 1fr 1.05fr; border: 1px solid var(--color-border-dark); }
 .cat__left { padding: 40px 0 0; display: flex; flex-direction: column; justify-content: space-between; border-inline-end: 1px solid var(--color-border-dark); }
 .tabs { list-style: none; margin: 0; padding: 0 40px 0 0; }
+.cat__need { margin: 0 0 18px; padding-inline-end: 40px; font-size: var(--font-size-2xl); font-weight: 400; letter-spacing: -0.03em; line-height: 1.2; color: #fff; }
 .tab { display: block; width: 100%; text-align: start; padding: 10px 0; color: #8f8f8f; transition: color var(--dur-fast) ease; }
 .tab__chips { display: flex; gap: 4px; height: 0; overflow: hidden; opacity: 0; transition: opacity var(--dur-base) ease; }
 .tab__chips span { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; background: var(--color-accent-strong); color: #fff; padding: 2px 4px; }
@@ -636,8 +639,10 @@ pre.code { margin: 0; font-family: var(--font-mono); font-size: 12.5px; line-hei
 @media (max-width: 900px) {
   .nav__tabs a.hide-sm { display: none; }
   .hero__grid, .tc, .cat { grid-template-columns: 1fr; }
+  .hero__h { font-size: clamp(30px, 7.6vw, 58px); }
   .cat__left { border-inline-end: 0; border-bottom: 1px solid var(--color-border-dark); }
   .tabs { padding: 0 24px; }
+  .cat__need { padding-inline: 24px; }
   .cat__head { padding: 32px 24px; }
   .cat__right { padding: 24px; min-height: 480px; }
   .feat { grid-template-columns: 1fr; }
@@ -664,6 +669,7 @@ pre.code { margin: 0; font-family: var(--font-mono); font-size: 12.5px; line-hei
   .snapshot__cell { border-bottom: 1px solid var(--color-border); }
   .snapshot__cell:nth-child(2n) { border-inline-end: 0; }
   .snapshot__cell:nth-child(3) { border-inline-end: 1px solid var(--color-border); }
+  .snapshot__num { font-size: var(--font-size-2xl); }
   .cards, .steps, .docs { grid-template-columns: 1fr; }
   .docs__intro { grid-column: auto; }
   .ticker { height: 84px; padding: 0 14px; }
