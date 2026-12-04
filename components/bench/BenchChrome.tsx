@@ -124,7 +124,7 @@ export function BenchNav({ c, at, other, current }: Props & { other?: string; cu
             <IntegrationsMenu c={c} />
           </div>
           <div className="nav__menu nav__menu--end hide-sm">
-            <a href={localePath(c.lang, "/pricing")} aria-current={current && ["pricing", "case-studies", "blogs"].includes(current) ? "true" : undefined}>{br(c.footer.providus)}<Caret /></a>
+            <a href={localePath(c.lang, "/pricing")} aria-current={current && ["pricing", "case-studies", "blogs"].includes(current) ? "true" : undefined}><span dir="ltr">{br("ProvidusAI")}</span><Caret /></a>
             <ProvidusMenu c={c} />
           </div>
           <a href="https://docs.providus.ai/introduction" className="hide-sm" target="_blank" rel="noopener">{n.docs}</a>
