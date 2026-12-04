@@ -34,7 +34,7 @@ function searchEntries(lang: UiLang): SearchEntry[] {
     const base = localePath(lang, `/industries/${f.slug}`);
     const cases = CASES[f.slug] ?? [];
     return [
-      { label: x.name, kind: s.industry, hint: x.tags.join(" · "), href: base, keys: [...x.tags, ...cases.map((c) => c[lang].name)].join(" ") },
+      { label: x.name, kind: s.industry, hint: x.tags.join(" · "), href: base, keys: [...x.tags, ...x.uses, ...cases.map((c) => c[lang].name)].join(" ") },
       ...cases.flatMap((c, i) => {
         const w = c[lang];
         const href = `${base}#uc-${i + 1}`;
@@ -91,7 +91,7 @@ export function WorkflowsHub({ lang, manifest }: { lang: UiLang; manifest: Manif
                 <div className="doc__tags">{x.tags.map((tg) => <span key={tg}>{tg}</span>)}</div>
                 <h3>{x.name}</h3>
                 <p>{x.card}</p>
-                <ul className="wf-card__cases">{(CASES[f.slug] ?? []).map((c) => <li key={c.page}>{c[lang].name}</li>)}</ul>
+                <ul className="wf-card__cases">{x.uses.map((u) => <li key={u}>{u}</li>)}</ul>
                 <div className="doc__foot"><span><i>//</i> {num(i)}</span><span className="doc__view">{w.open} {arrow}</span></div>
               </a>
             );
@@ -106,9 +106,9 @@ export function WorkflowsHub({ lang, manifest }: { lang: UiLang; manifest: Manif
  * output document. `stats` are each use-case page's numbers from its DocAI result. */
 export function WorkflowPage({ lang, manifest, flow, stats }: { lang: UiLang; manifest: Manifest; flow: Workflow; stats: Record<string, CaseStats> }) {
   const x = flow[lang];
-  const p = WF_COPY[lang].page;
+  const p = { ...WF_COPY[lang].page, ...x.page };
   const hub = WF_COPY[lang].hub;
-  const k = CASE_COPY[lang];
+  const k = { ...CASE_COPY[lang], label: x.page?.casesLabel ?? CASE_COPY[lang].label, h: x.page?.casesH ?? CASE_COPY[lang].h, sub: x.page?.casesSub ?? CASE_COPY[lang].sub };
   const cases = CASES[flow.slug] ?? [];
   const pages = new Map<string, { page: PageSummary; cat: string }>();
   for (const c of manifest.categories) for (const pg of c.pages) pages.set(pg.id, { page: pg, cat: categoryLabel(lang, c.key, c.label) });
@@ -139,7 +139,7 @@ export function WorkflowPage({ lang, manifest, flow, stats }: { lang: UiLang; ma
             <p className="hero__lede">{x.lede}</p>
             <ol className="wf-pipe wf-pipe--links">
               {hub.steps.map((s, i) => (
-                <li key={s}><a href={`#${["input", "rules", "output"][i]}`}><span className="wf-pipe__n">// {num(i, 2)}</span><b>{s}</b><span>{hub.stepsSub[i]}</span></a></li>
+                <li key={s}><a href={`#${["input", "rules", "output"][i]}`}><span className="wf-pipe__n">// {num(i, 2)}</span><b>{s}</b><span>{i === 2 && x.final ? x.final : hub.stepsSub[i]}</span></a></li>
               ))}
             </ol>
           </div>

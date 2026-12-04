@@ -246,28 +246,17 @@ export function initBench(D: BenchData, L: BenchCopy["script"]) {
      6. Category explorer (dark section), auto-advancing tabs
   ------------------------------------------------------------------ */
   const DIMS = L.dims;
+  // names, chips, descriptions and challenges come from copy.ts (same order); keys pick the pages counted, docs the three shown
   const CATS = [
-    { name: "Financial reports", keys: ["financial"], chips: ["Tables", "Figures"], dims: [0, 1, 2, 5],
-      desc: "Dense tables, financial figures, footnotes and reporting structures, plus invoices and receipts with line items, totals and vendor details.",
-      docs: ["financial_financial-reports-01", "financial_receipts-04", "financial_invoices-01"], challenges: ["Dense tables", "Footnotes", "Line items", "Totals"] },
-    { name: "Government", keys: ["government"], chips: ["Forms", "Hierarchy"], dims: [0, 2, 4, 5],
-      desc: "Official notices, regulations, tender documents and application forms with formal hierarchy and structured fields.",
-      docs: ["government_regulations-01", "government_forms-and-applications-01", "government_official-notices-01"], challenges: ["Section hierarchy", "Form fields", "Mixed script"] },
-    { name: "Technical documents", keys: ["manufacturing", "chemical"], chips: ["Diagrams", "Annotations"], dims: [0, 2, 3, 4],
-      desc: "Diagrams, annotations, complex layouts and technical information.",
-      docs: ["chemical_lab-forms-and-reports-01", "manufacturing_production-and-purchase-forms-03", "manufacturing_technical-data-sheets-02"], challenges: ["Diagrams", "Annotations", "Complex layouts"] },
-    { name: "Research & reports", keys: ["research", "statistical"], chips: ["Long-form", "Figures"], dims: [0, 1, 2, 3],
-      desc: "Long-form content, figures, references and structured sections.",
-      docs: ["statistical_statistical-reports-01", "educational_forms-and-applications-01", "research_research-papers-01"], challenges: ["Figures", "References", "Sections"] },
-    { name: "Legal documents", keys: ["legal"], chips: ["Clauses", "Hierarchy"], dims: [0, 2, 4],
-      desc: "Clauses, hierarchy, formatting and contextual content.",
-      docs: ["government_tender-documents-01", "government_regulations-01", "legal_laws-01"], challenges: ["Clauses", "Numbering", "Formatting"] },
-    { name: "Complex layouts", keys: ["media"], chips: ["Multi-column", "Reading order"], dims: [0, 2, 3, 4],
-      desc: "Multi-column pages, mixed content and reading-order challenges.",
-      docs: ["media_media-kits-and-ads-01", "media_newspapers-and-magazines-02", "media_newspapers-and-magazines-01"], challenges: ["Multi-column", "Mixed content", "Reading order"] },
+    { keys: ["financial"], dims: [0, 1, 2, 5], docs: ["financial_financial-reports-01", "financial_receipts-04", "financial_invoices-01"] },
+    { keys: ["government"], dims: [0, 2, 4, 5], docs: ["government_regulations-01", "government_forms-and-applications-01", "government_official-notices-01"] },
+    { keys: ["research", "statistical"], dims: [0, 1, 2, 3], docs: ["statistical_statistical-reports-01", "research_research-papers-02", "research_research-papers-01"] },
+    { keys: ["legal"], dims: [0, 2, 4], docs: ["legal_court-judgments-01", "legal_contracts-and-templates-01", "legal_laws-01"] },
+    { keys: ["business"], dims: [0, 1, 4, 5], docs: ["business_company-formation-01", "business_quotations-and-purchase-orders-01", "business_proposals-01"] },
+    { keys: ["travel_transport"], dims: [0, 1, 2, 5], docs: ["travel_transport_fees-fares-and-timetables-01", "travel_transport_visa-and-entry-forms-01", "travel_transport_tickets-and-boarding-passes-01"] },
+    { keys: ["media"], dims: [0, 2, 3, 4], docs: ["media_media-kits-and-ads-01", "media_newspapers-and-magazines-02", "media_newspapers-and-magazines-01"] },
   ];
 
-  // site: names, chips, descriptions and challenges in the page's language (copy.ts, same order)
   CATS.forEach((c, i) => Object.assign(c, L.cats[i]));
 
   function initCategories() {

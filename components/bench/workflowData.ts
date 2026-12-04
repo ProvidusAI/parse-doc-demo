@@ -10,6 +10,15 @@ interface Words {
   name: string;
   /** one line for the hub card */
   card: string;
+  /** what the industry uses ProvidusAI for, listed on the hub card */
+  uses: string[];
+  /** this industry's line under the third workflow step, if not the hub's */
+  final?: string;
+  /** this industry's own section label/headings/lines, where they differ from the shared ones */
+  page?: {
+    casesLabel?: string; casesH?: string[]; casesSub?: string;
+    s1h?: string[]; s1sub?: string; s2h?: string[]; s2sub?: string; s3h?: string[]; s3sub?: string;
+  };
   /** what the demo does, for its tags */
   tags: string[];
   title: string;
@@ -48,11 +57,23 @@ export const WORKFLOWS: Workflow[] = [
       "financial/utility-statements-06",
     ],
     en: {
-      name: "Financials",
-      card: "Invoices, receipts and utility bills turned into a reconciled payables report.",
+      name: "Finance & Accounts Payable",
+      card: "ProvidusAI reconciles invoices, receipts and statements against your books before payment.",
+      uses: ["Petty cash & card spend", "Supplier invoice reconciliation", "VAT invoice checks"],
+      final: "Finance receives one payables report.",
+      page: {
+        casesH: ["How ProvidusAI Fares in Parsing", "Different Finance Documents"],
+        casesSub: "Here are some of the most common finance document use cases where ProvidusAI excels.",
+        s1h: ["Parse any invoice,", "receipt, and statement"],
+        s1sub: "Each page opens to ProvidusAI's parsed chunks, its page splits and the fields it extracted, with every value tied to its place on the page.",
+        s2h: ["ProvidusAI Checks Every Figure", "Against Your Documents"],
+        s2sub: "ProvidusAI runs the rules below on the extracted fields and compares the documents with each other. Code calculates every total and VAT amount, and any mismatch goes to your finance team for review.",
+        s3h: ["Approve Payment From", "Reconciled Reports"],
+        s3sub: "ProvidusAI delivers the result in two forms: as a readable summary for your finance team and as structured JSON for your ERP.",
+      },
       tags: ["Invoices", "Receipts", "Utility bills"],
-      title: "From invoices and receipts to a reconciled payables report.",
-      lede: "DocAI reads Arabic and English invoices, receipts and utility statements, extracts every line item, tax and total, checks them against each other and hands finance a reconciliation it can sign off.",
+      title: "ProvidusAI Reconciles Every Invoice and Receipt Before You Pay",
+      lede: "ProvidusAI reads Arabic and English invoices, receipts, and utility statements, extracts every value, VAT amount, and total, and checks each document against the rest.",
       rules: [
         "Invoice total equals its line items plus VAT",
         "VAT is 15% of the taxable amount",
@@ -74,11 +95,23 @@ export const WORKFLOWS: Workflow[] = [
       },
     },
     ar: {
-      name: "المالية",
-      card: "فواتير وإيصالات وفواتير خدمات تتحول إلى تقرير مطابقة للمدفوعات.",
+      name: "المالية والحسابات الدائنة",
+      card: "يطابق ProvidusAI الفواتير والإيصالات والكشوف مع دفاترك قبل الدفع.",
+      uses: ["المصروفات النثرية وإنفاق البطاقات", "مطابقة فواتير المورّدين", "فحص فواتير ضريبة القيمة المضافة"],
+      final: "يتسلّم فريق المالية تقرير مدفوعات واحدًا.",
+      page: {
+        casesH: ["كيف يؤدي ProvidusAI في تحليل", "مختلف المستندات المالية"],
+        casesSub: "إليك بعضًا من أكثر حالات استخدام المستندات المالية شيوعًا التي يتفوق فيها ProvidusAI.",
+        s1h: ["حلّل أي فاتورة", "أو إيصال أو كشف"],
+        s1sub: "تفتح كل صفحة على المقاطع التي حلّلها ProvidusAI، وتقسيمات الصفحة، والحقول التي استخرجها، مع ربط كل قيمة بموضعها في الصفحة.",
+        s2h: ["يتحقق ProvidusAI من كل رقم", "مقابل مستنداتك"],
+        s2sub: "يطبّق ProvidusAI القواعد التالية على الحقول المستخرجة ويقارن المستندات ببعضها. تُحسب كل المجاميع ومبالغ الضريبة برمجيًا، وأي اختلاف يُحال إلى فريق المالية لمراجعته.",
+        s3h: ["اعتمد الدفع من", "تقارير مطابَقة"],
+        s3sub: "يسلّم ProvidusAI النتيجة بصيغتين: ملخص مقروء لفريق المالية، وبيانات JSON منظّمة لنظام تخطيط الموارد.",
+      },
       tags: ["فواتير", "إيصالات", "فواتير خدمات"],
-      title: "من الفواتير والإيصالات إلى تقرير مطابقة للمدفوعات.",
-      lede: "يقرأ DocAI الفواتير والإيصالات وكشوف الخدمات بالعربية والإنجليزية، ويستخرج كل بند وضريبة ومجموع، ثم يطابقها ببعضها ويسلّم فريق المالية تقرير مطابقة جاهزًا للاعتماد.",
+      title: "يطابق ProvidusAI كل فاتورة وإيصال قبل أن تدفع",
+      lede: "يقرأ ProvidusAI الفواتير والإيصالات وكشوف الخدمات بالعربية والإنجليزية، ويستخرج كل قيمة ومبلغ ضريبة ومجموع، ويطابق كل مستند مع بقية المستندات.",
       rules: [
         "مجموع الفاتورة يساوي بنودها مضافًا إليها ضريبة القيمة المضافة",
         "الضريبة تساوي 15% من المبلغ الخاضع للضريبة",
@@ -113,10 +146,17 @@ export const WORKFLOWS: Workflow[] = [
     ],
     en: {
       name: "Insurance",
-      card: "Reimbursement claim forms checked against medical reports before a decision.",
+      card: "ProvidusAI checks every claim against the policy and agreed rates before your claims officer decides.",
+      uses: ["Health claim review", "Death claim verification", "Employer premium reconciliation"],
+      final: "Your claims team receives one claim review.",
+      page: {
+        casesLabel: "Insurance AI Use Cases",
+        casesH: ["How ProvidusAI Manages", "Insurance Document Workflows"],
+        casesSub: "Explore how ProvidusAI fares across different types of insurance document workflows.",
+      },
       tags: ["Claim forms", "Medical reports", "Clinic reports"],
-      title: "From reimbursement claims to a reviewed claim, ready to decide.",
-      lede: "DocAI reads claim forms from Gulf insurers alongside the medical and clinic reports behind them, extracts member, treatment and amount details, and shows the claims team what matches and what is missing.",
+      title: "Verify Every Claim Before Your Claims Officer Makes a Decision",
+      lede: "ProvidusAI reads claim forms from insurers with the medical and clinic reports behind them. It extracts member, treatment, and amount details, then shows your claims team what agrees and what is missing.",
       rules: [
         "Member and policy number are present and well formed",
         "Patient name on the claim matches the medical report",
@@ -139,10 +179,17 @@ export const WORKFLOWS: Workflow[] = [
     },
     ar: {
       name: "التأمين",
-      card: "نماذج مطالبات الاسترداد تُطابَق مع التقارير الطبية قبل اتخاذ القرار.",
+      card: "يطابق ProvidusAI كل مطالبة مع الوثيقة والأسعار المتفق عليها قبل أن يقرر موظف المطالبات.",
+      uses: ["مراجعة المطالبات الصحية", "التحقق من مطالبات الوفاة", "مطابقة أقساط أصحاب العمل"],
+      final: "يتسلّم فريق المطالبات مراجعة واحدة للمطالبة.",
+      page: {
+        casesLabel: "حالات استخدام الذكاء الاصطناعي في التأمين",
+        casesH: ["كيف يدير ProvidusAI", "سير عمل مستندات التأمين"],
+        casesSub: "استكشف أداء ProvidusAI عبر أنواع مختلفة من سير عمل مستندات التأمين.",
+      },
       tags: ["نماذج المطالبات", "التقارير الطبية", "تقارير العيادات"],
-      title: "من مطالبات الاسترداد إلى مطالبة مُراجَعة جاهزة للقرار.",
-      lede: "يقرأ DocAI نماذج المطالبات من شركات التأمين الخليجية مع التقارير الطبية وتقارير العيادات المرفقة بها، ويستخرج بيانات العضو والعلاج والمبالغ، ويوضح لفريق المطالبات ما يتطابق وما ينقص.",
+      title: "تحقّق من كل مطالبة قبل أن يتخذ موظف المطالبات قراره",
+      lede: "يقرأ ProvidusAI نماذج المطالبات من شركات التأمين مع التقارير الطبية وتقارير العيادات المرفقة بها، ويستخرج بيانات العضو والعلاج والمبالغ، ثم يوضح لفريق المطالبات ما يتطابق وما ينقص.",
       rules: [
         "رقم العضوية ورقم الوثيقة موجودان وبالصيغة الصحيحة",
         "اسم المريض في المطالبة يطابق التقرير الطبي",
@@ -165,68 +212,6 @@ export const WORKFLOWS: Workflow[] = [
     },
   },
   {
-    slug: "healthcare",
-    key: "patient_intake",
-    docs: [
-      "health/medical-forms-04",
-      "health/medical-forms-05",
-      "health/medical-forms-11",
-      "health/vaccination-02",
-    ],
-    en: {
-      name: "Healthcare",
-      card: "Examination, emergency and consent forms merged into one patient record.",
-      tags: ["Examination forms", "Consent forms", "Vaccination schedules"],
-      title: "From intake forms to one complete patient record.",
-      lede: "DocAI reads medical examination, emergency visit and consent forms in Arabic and English, extracts patient details, vitals and signatures, and checks they agree before the record reaches the clinical system.",
-      rules: [
-        "Patient name, ID and date of birth agree across every form",
-        "The consent form is signed and dated",
-        "Vital signs are recorded and within plausible ranges",
-        "Each vaccination is recorded against the schedule",
-        "Every required field is filled in",
-      ],
-      report: [
-        ["Patient identity", "Examination, emergency forms", "match", ""],
-        ["Consent signed", "Consent form", "match", ""],
-        ["Vital signs", "Examination form", "match", ""],
-        ["Vaccinations", "Vaccination schedule", "flag", "Date missing for 1 dose"],
-        ["Required fields", "All forms", "match", ""],
-      ],
-      output: {
-        title: "Patient intake record",
-        fields: [["Forms merged", "4"], ["Consent", "Signed"], ["Checks passed", "4 of 5"], ["Follow-up", "1 vaccination date"]],
-        status: "Record created; 1 item for the nurse to confirm",
-      },
-    },
-    ar: {
-      name: "الرعاية الصحية",
-      card: "نماذج الفحص والطوارئ والموافقة تُدمج في سجل مريض واحد.",
-      tags: ["نماذج الفحص", "نماذج الموافقة", "جداول التطعيم"],
-      title: "من نماذج الاستقبال إلى سجل مريض واحد مكتمل.",
-      lede: "يقرأ DocAI نماذج الفحص الطبي وزيارات الطوارئ والموافقة بالعربية والإنجليزية، ويستخرج بيانات المريض والعلامات الحيوية والتواقيع، ويتحقق من اتساقها قبل وصول السجل إلى النظام السريري.",
-      rules: [
-        "اسم المريض ورقم هويته وتاريخ ميلاده متطابقة في كل النماذج",
-        "نموذج الموافقة موقّع ومؤرّخ",
-        "العلامات الحيوية مسجّلة وضمن نطاقات معقولة",
-        "كل تطعيم مسجّل مقابل الجدول",
-        "كل الحقول المطلوبة مكتملة",
-      ],
-      report: [
-        ["هوية المريض", "نموذجا الفحص والطوارئ", "match", ""],
-        ["توقيع الموافقة", "نموذج الموافقة", "match", ""],
-        ["العلامات الحيوية", "نموذج الفحص", "match", ""],
-        ["التطعيمات", "جدول التطعيم", "flag", "تاريخ جرعة واحدة غير مسجّل"],
-        ["الحقول المطلوبة", "كل النماذج", "match", ""],
-      ],
-      output: {
-        title: "سجل استقبال المريض",
-        fields: [["النماذج المدمجة", "4"], ["الموافقة", "موقّعة"], ["الفحوص الناجحة", "4 من 5"], ["للمتابعة", "تاريخ تطعيم واحد"]],
-        status: "أُنشئ السجل؛ بند واحد بانتظار تأكيد التمريض",
-      },
-    },
-  },
-  {
     slug: "supply-chain",
     key: "three_way_match",
     docs: [
@@ -238,8 +223,9 @@ export const WORKFLOWS: Workflow[] = [
       "postal/postal-and-customs-forms-03",
     ],
     en: {
-      name: "Supply chain & logistics",
-      card: "Purchase orders, invoices, receiving and shipping papers in a three-way match.",
+      name: "Supply Chain & Logistics",
+      card: "ProvidusAI reconciles supplier invoices, site tickets, and shipment files with your orders and freight contracts.",
+      uses: ["Supplier invoice reconciliation", "Freight invoice audit", "Import & customs document checks"],
       tags: ["Purchase orders", "Invoices", "Customs & shipping"],
       title: "From purchase order to delivery, matched three ways.",
       lede: "DocAI reads purchase orders, proforma invoices, receiving checklists, cargo manifests and customs declarations, extracts quantities, prices and parties, and matches what was ordered, billed and received.",
@@ -265,7 +251,8 @@ export const WORKFLOWS: Workflow[] = [
     },
     ar: {
       name: "سلاسل الإمداد والخدمات اللوجستية",
-      card: "أوامر الشراء والفواتير ووثائق الاستلام والشحن في مطابقة ثلاثية.",
+      card: "يطابق ProvidusAI فواتير المورّدين وتذاكر المواقع وملفات الشحن مع طلباتك وعقود الشحن.",
+      uses: ["مطابقة فواتير المورّدين", "تدقيق فواتير الشحن", "فحص مستندات الاستيراد والجمارك"],
       tags: ["أوامر الشراء", "الفواتير", "الجمارك والشحن"],
       title: "من أمر الشراء إلى التسليم، بمطابقة ثلاثية.",
       lede: "يقرأ DocAI أوامر الشراء والفواتير المبدئية وقوائم فحص الاستلام وبيانات الحمولة والإقرارات الجمركية، ويستخرج الكميات والأسعار والأطراف، ويطابق ما طُلب وما فُوتر وما استُلم.",
@@ -290,6 +277,70 @@ export const WORKFLOWS: Workflow[] = [
       },
     },
   },
+  {
+    slug: "healthcare",
+    key: "patient_intake",
+    docs: [
+      "health/medical-forms-04",
+      "health/medical-forms-05",
+      "health/medical-forms-11",
+      "health/vaccination-02",
+    ],
+    en: {
+      name: "Healthcare",
+      card: "ProvidusAI assesses and verifies intake and consent forms against each other, building a unified patient record.",
+      uses: ["Patient intake & admissions", "Consent & health-record registration", "Clinical schedules & guidelines"],
+      tags: ["Examination forms", "Consent forms", "Vaccination schedules"],
+      title: "From intake forms to one complete patient record.",
+      lede: "DocAI reads medical examination, emergency visit and consent forms in Arabic and English, extracts patient details, vitals and signatures, and checks they agree before the record reaches the clinical system.",
+      rules: [
+        "Patient name, ID and date of birth agree across every form",
+        "The consent form is signed and dated",
+        "Vital signs are recorded and within plausible ranges",
+        "Each vaccination is recorded against the schedule",
+        "Every required field is filled in",
+      ],
+      report: [
+        ["Patient identity", "Examination, emergency forms", "match", ""],
+        ["Consent signed", "Consent form", "match", ""],
+        ["Vital signs", "Examination form", "match", ""],
+        ["Vaccinations", "Vaccination schedule", "flag", "Date missing for 1 dose"],
+        ["Required fields", "All forms", "match", ""],
+      ],
+      output: {
+        title: "Patient intake record",
+        fields: [["Forms merged", "4"], ["Consent", "Signed"], ["Checks passed", "4 of 5"], ["Follow-up", "1 vaccination date"]],
+        status: "Record created; 1 item for the nurse to confirm",
+      },
+    },
+    ar: {
+      name: "الرعاية الصحية",
+      card: "يقيّم ProvidusAI نماذج الاستقبال والموافقة ويتحقق منها مقابل بعضها، ليبني سجلًا موحّدًا للمريض.",
+      uses: ["استقبال المرضى والتنويم", "الموافقات وتسجيل السجلات الصحية", "الجداول والإرشادات السريرية"],
+      tags: ["نماذج الفحص", "نماذج الموافقة", "جداول التطعيم"],
+      title: "من نماذج الاستقبال إلى سجل مريض واحد مكتمل.",
+      lede: "يقرأ DocAI نماذج الفحص الطبي وزيارات الطوارئ والموافقة بالعربية والإنجليزية، ويستخرج بيانات المريض والعلامات الحيوية والتواقيع، ويتحقق من اتساقها قبل وصول السجل إلى النظام السريري.",
+      rules: [
+        "اسم المريض ورقم هويته وتاريخ ميلاده متطابقة في كل النماذج",
+        "نموذج الموافقة موقّع ومؤرّخ",
+        "العلامات الحيوية مسجّلة وضمن نطاقات معقولة",
+        "كل تطعيم مسجّل مقابل الجدول",
+        "كل الحقول المطلوبة مكتملة",
+      ],
+      report: [
+        ["هوية المريض", "نموذجا الفحص والطوارئ", "match", ""],
+        ["توقيع الموافقة", "نموذج الموافقة", "match", ""],
+        ["العلامات الحيوية", "نموذج الفحص", "match", ""],
+        ["التطعيمات", "جدول التطعيم", "flag", "تاريخ جرعة واحدة غير مسجّل"],
+        ["الحقول المطلوبة", "كل النماذج", "match", ""],
+      ],
+      output: {
+        title: "سجل استقبال المريض",
+        fields: [["النماذج المدمجة", "4"], ["الموافقة", "موقّعة"], ["الفحوص الناجحة", "4 من 5"], ["للمتابعة", "تاريخ تطعيم واحد"]],
+        status: "أُنشئ السجل؛ بند واحد بانتظار تأكيد التمريض",
+      },
+    },
+  },
 ];
 
 export const workflow = (slug: string) => WORKFLOWS.find((w) => w.slug === slug);
@@ -299,19 +350,19 @@ export const WF_COPY = {
   en: {
     hub: {
       label: "Industries",
-      title: ["The documents your industry", "runs on, end to end."],
-      lede: "Each industry shows its main use cases on real pages, then follows its documents through the whole workflow: DocAI parses and extracts the input pages, applies the business rules, reconciles the documents against each other and produces the final output.",
-      steps: ["Input documents", "Rules & reconciliation", "Output document"],
-      stepsSub: ["Parsing and extraction on real pages", "Checks across documents, with a report", "The final document your team acts on"],
+      title: ["Document Workflows For Every Industry,", "Powered by ProvidusAI"],
+      lede: "ProvidusAI automates document workflows across various use cases for different industries. Parse and extract structured data from your documents, apply your business rules, and perform reconciliation to verify values against different documents.",
+      steps: ["Intake", "Rules & Reconciliation", "Final Output"],
+      stepsSub: ["ProvidusAI parses and extracts every page.", "Your rules test each document against the others.", "Your team gets a final report to approve."],
       open: "View industry",
     },
     page: {
       label: "Workflow",
-      back: "All industries",
-      s1: "Input documents",
+      back: "All Industries",
+      s1: "Intake",
       s1h: ["Real pages,", "parsed and extracted."],
       s1sub: "These are real pages from the corpus. Open one to see DocAI's parsed chunks, how it splits the page and the fields it extracts.",
-      s2: "Rules & reconciliation",
+      s2: "Rules & Reconciliation",
       s2h: ["Every field checked", "against the others."],
       s2sub: "DocAI applies the rules below to the extracted fields and compares the documents with each other. Anything that doesn't agree is flagged for a person to review.",
       rulesH: "Rules",
@@ -319,7 +370,7 @@ export const WF_COPY = {
       cols: ["Check", "Documents", "Result"],
       match: "Match",
       flag: "Flagged",
-      s3: "Output document",
+      s3: "Final Output",
       s3h: ["One document", "your team can act on."],
       s3sub: "The reconciled result as a document for people and as structured data for your systems.",
       sample: "◆ Sample output — illustrates the step; not yet run on these pages",
@@ -332,16 +383,16 @@ export const WF_COPY = {
   ar: {
     hub: {
       label: "القطاعات",
-      title: ["المستندات التي يقوم عليها", "قطاعك، من البداية إلى النهاية."],
-      lede: "يعرض كل قطاع أهم حالات استخدامه على صفحات حقيقية، ثم يتتبع مستنداته عبر سير العمل كاملًا: يحلّل DocAI صفحات الإدخال ويستخرج بياناتها، ويطبّق قواعد العمل، ويطابق المستندات ببعضها، ثم يُصدر المستند النهائي.",
-      steps: ["مستندات الإدخال", "القواعد والمطابقة", "المستند النهائي"],
-      stepsSub: ["التحليل والاستخراج على صفحات حقيقية", "فحوص بين المستندات مع تقرير", "المستند النهائي الذي يعمل عليه فريقك"],
+      title: ["سير عمل المستندات لكل قطاع،", "بقوة ProvidusAI"],
+      lede: "يؤتمت ProvidusAI سير عمل المستندات عبر حالات استخدام متنوعة في مختلف القطاعات. حلّل مستنداتك واستخرج منها بيانات منظّمة، وطبّق قواعد عملك، وأجرِ المطابقة للتحقق من القيم بين المستندات المختلفة.",
+      steps: ["الاستلام", "القواعد والمطابقة", "المخرجات النهائية"],
+      stepsSub: ["يحلّل ProvidusAI كل صفحة ويستخرج بياناتها.", "تختبر قواعدك كل مستند مقابل المستندات الأخرى.", "يحصل فريقك على تقرير نهائي لاعتماده."],
       open: "استعرض القطاع",
     },
     page: {
       label: "سير العمل",
       back: "كل القطاعات",
-      s1: "مستندات الإدخال",
+      s1: "الاستلام",
       s1h: ["صفحات حقيقية،", "محلَّلة ومستخرَجة."],
       s1sub: "هذه صفحات حقيقية من المجموعة. افتح أي صفحة لترى المقاطع التي حلّلها DocAI، وكيف قسّم الصفحة، والحقول التي استخرجها.",
       s2: "القواعد والمطابقة",
@@ -352,7 +403,7 @@ export const WF_COPY = {
       cols: ["الفحص", "المستندات", "النتيجة"],
       match: "مطابق",
       flag: "للمراجعة",
-      s3: "المستند النهائي",
+      s3: "المخرجات النهائية",
       s3h: ["مستند واحد", "يعمل عليه فريقك."],
       s3sub: "النتيجة بعد المطابقة، مستندًا يقرؤه الناس وبيانات منظّمة لأنظمتك.",
       sample: "◆ مخرجات نموذجية — توضّح الخطوة، ولم تُشغَّل بعد على هذه الصفحات",
@@ -368,17 +419,17 @@ export const WF_COPY = {
  * theSVG MIT (incl. Odoo), selfh.st CC BY 4.0 for Power Automate, CoreUI Brands CC0 for NetSuite); each brand owns its mark.
  * None is live yet: every one shows "Coming soon" until the team confirms otherwise. */
 export const CONNECTORS: { group: Record<UiLang, string>; note: Record<UiLang, string>; items: [name: string, logo: string][] }[] = [
-  { group: { en: "CRMs", ar: "أنظمة إدارة العملاء" }, note: { en: "Send extracted fields to customer and deal records.", ar: "أرسل الحقول المستخرجة إلى سجلات العملاء والصفقات." }, items: [["Salesforce", "salesforce"], ["Microsoft Dynamics 365", "dynamics-365"], ["HubSpot", "hubspot"], ["Zoho CRM", "zoho"]] },
-  { group: { en: "Software", ar: "البرمجيات" }, note: { en: "Post reconciled documents to ERP and accounting.", ar: "أرسل المستندات المطابَقة إلى أنظمة تخطيط الموارد والمحاسبة." }, items: [["NetSuite", "netsuite"], ["Odoo", "odoo"], ["SAP", "sap"], ["Oracle", "oracle"], ["QuickBooks", "quickbooks"], ["Xero", "xero"]] },
-  { group: { en: "Apps", ar: "التطبيقات" }, note: { en: "Pick up documents where your team already keeps them.", ar: "اجلب المستندات من حيث يحفظها فريقك." }, items: [["SharePoint", "sharepoint"], ["Google Drive", "google-drive"], ["OneDrive", "onedrive"], ["Dropbox", "dropbox"], ["Outlook", "outlook"], ["Gmail", "gmail"]] },
-  { group: { en: "Tools", ar: "الأدوات" }, note: { en: "Start DocAI from the automation you already run.", ar: "شغّل DocAI من أدوات الأتمتة التي تستخدمها." }, items: [["Microsoft Power Automate", "power-automate"], ["Zapier", "zapier"], ["Make", "make"], ["n8n", "n8n"], ["Slack", "slack"], ["Microsoft Teams", "teams"]] },
+  { group: { en: "CRM Integrations", ar: "تكاملات إدارة العملاء" }, note: { en: "Extracted fields from KYC files, contracts, and claim forms update the matching customer record.", ar: "تُحدِّث الحقول المستخرجة من ملفات «اعرف عميلك» والعقود ونماذج المطالبات سجلَّ العميل المطابق." }, items: [["Salesforce", "salesforce"], ["Microsoft Dynamics 365", "dynamics-365"], ["HubSpot", "hubspot"], ["Zoho CRM", "zoho"]] },
+  { group: { en: "ERP & Accounting", ar: "تخطيط الموارد والمحاسبة" }, note: { en: "Reconciled invoices reach your ERP as drafts, and your approver still releases every payment.", ar: "تصل الفواتير المطابَقة إلى نظام تخطيط الموارد كمسودات، ويبقى المعتمِد لديك هو من يُصدر كل دفعة." }, items: [["NetSuite", "netsuite"], ["Odoo", "odoo"], ["SAP", "sap"], ["Oracle", "oracle"], ["QuickBooks", "quickbooks"], ["Xero", "xero"]] },
+  { group: { en: "Storage & Email", ar: "التخزين والبريد الإلكتروني" }, note: { en: "ProvidusAI collects invoices, statements, and claim files straight from shared drives and inboxes.", ar: "يجمع ProvidusAI الفواتير والكشوف وملفات المطالبات مباشرة من المجلدات المشتركة وصناديق البريد." }, items: [["SharePoint", "sharepoint"], ["Google Drive", "google-drive"], ["OneDrive", "onedrive"], ["Dropbox", "dropbox"], ["Outlook", "outlook"], ["Gmail", "gmail"]] },
+  { group: { en: "Automation & Messaging", ar: "الأتمتة والمراسلة" }, note: { en: "Run ProvidusAI from your existing automations and send exceptions to the team chat your reviewers use.", ar: "شغّل ProvidusAI من أدوات الأتمتة لديك، وأرسل الاستثناءات إلى محادثة الفريق التي يستخدمها المراجعون." }, items: [["Microsoft Power Automate", "power-automate"], ["Zapier", "zapier"], ["Make", "make"], ["n8n", "n8n"], ["Slack", "slack"], ["Microsoft Teams", "teams"]] },
 ];
 
 export const INT_COPY = {
   en: {
-    label: "Integrations",
-    title: ["Connect DocAI", "to the systems you run."],
-    lede: "Parsed, extracted and reconciled documents flow into your CRM, ERP and everyday tools. These connectors are on the way; today you can connect any system through the DocAI API.",
+    label: "Document AI Integrations",
+    title: ["Connect ProvidusAI to your", "CRM, ERP & Other Tools"],
+    lede: "ProvidusAI sends extracted fields, reconciled totals, and flagged exceptions into your business-critical tools. While native connectors roll out, the API and MCP server link ProvidusAI to your own apps and agents.",
     soon: "Coming soon",
     api: "Use the DocAI API",
     apiNote: "Every connector here is built on the same API you can use today.",
@@ -387,9 +438,9 @@ export const INT_COPY = {
     talk: "Talk to us",
   },
   ar: {
-    label: "التكاملات",
-    title: ["اربط DocAI", "بالأنظمة التي تعمل عليها."],
-    lede: "تنتقل المستندات المحلَّلة والمستخرَجة والمطابَقة إلى نظام إدارة العملاء وتخطيط الموارد وأدواتك اليومية. هذه الموصلات قيد الإعداد، ويمكنك اليوم ربط أي نظام عبر واجهة DocAI البرمجية.",
+    label: "تكاملات الذكاء الاصطناعي للمستندات",
+    title: ["اربط ProvidusAI بأنظمة CRM", "وERP وأدواتك الأخرى"],
+    lede: "يرسل ProvidusAI الحقول المستخرجة والمجاميع المطابَقة والاستثناءات المعلَّمة إلى أدواتك الأساسية في العمل. وإلى أن تكتمل الموصلات الجاهزة، تربط الواجهة البرمجية وخادم MCP بين ProvidusAI وتطبيقاتك ووكلائك.",
     soon: "قريبًا",
     api: "استخدم واجهة DocAI البرمجية",
     apiNote: "كل موصل هنا مبني على الواجهة البرمجية نفسها المتاحة لك اليوم.",
