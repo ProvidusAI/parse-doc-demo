@@ -1089,3 +1089,5 @@ pre.code { margin: 0; font-family: var(--font-mono); font-size: 12.5px; line-hei
   .lp-cost dl { grid-template-columns: 1fr; }
 }
 .pb[dir="rtl"] :is(.lp-back, .lp-article__foot) [aria-hidden="true"] { display: inline-block; scale: -1 1; }
+.pb .nav__drop-grid--3 { grid-template-columns: repeat(3, 1fr); }
+.pb .nav__drop-price { display: grid; place-items: center; width: 100%; height: 86px; background: var(--color-surface-muted); box-shadow: 0 0 0 1px var(--color-border); font-size: 40px; color: var(--color-accent-strong); }

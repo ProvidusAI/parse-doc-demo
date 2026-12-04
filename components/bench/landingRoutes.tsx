@@ -17,7 +17,8 @@ const meta = (title: string, description: string): Metadata => ({ title: `${titl
 const NOINDEX = { robots: { index: false, follow: true } };
 
 async function Page({ lang, path, children }: { lang: UiLang; path: string; children: React.ReactNode }) {
-  return <BenchPage lang={lang} manifest={await loadManifest()} other={other(lang, path)}>{children}</BenchPage>;
+  const current = path.split("/")[1] as "pricing" | "case-studies" | "blogs";
+  return <BenchPage lang={lang} manifest={await loadManifest()} other={other(lang, path)} current={current}>{children}</BenchPage>;
 }
 
 export const caseStudiesMetadata = (lang: UiLang) => meta(LANDING[lang].hub.caseStudies.label, LANDING[lang].hub.caseStudies.lede);
