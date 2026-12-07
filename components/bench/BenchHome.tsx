@@ -4,7 +4,8 @@ import type { UiLang } from "@/lib/i18n";
 import { localePath } from "@/lib/locale";
 import type { Manifest } from "@/lib/types";
 import BenchMotion from "./BenchMotion";
-import { BenchFooter, BenchNav, geist, geistMono, lbHref } from "./BenchChrome";
+import { PaiNavBar } from "../providusai/PaiNav";
+import { BenchFooter, geist, geistMono, lbHref } from "./BenchChrome";
 import Board from "./Board";
 import { COPY, fill } from "./copy";
 import { LB_COPY } from "./leaderboardCopy";
@@ -25,10 +26,11 @@ export default function BenchHome({ manifest, lang = "en" }: { manifest: Manifes
   const cats = data.categories.length;
 
   return (
+    <>
+    {/* the ProvidusAI nav, outside .pb so the two pages' .nav rules don't meet */}
+    <PaiNavBar lang={lang} at={localePath(lang, "/providus-ai")} other={lang === "en" ? "/ar" : "/"} current="benchmarks" overlay />
     <div className={`pb ${geist.variable} ${geistMono.variable}`} lang={lang} dir={c.dir}>
       <a className="skip-link" href="#main">{c.nav.skip}</a>
-
-      <BenchNav c={c} at="" />
 
       <main id="main">
         {/* ===== Hero band: dark grid, documents reveal on hover ===== */}
@@ -37,9 +39,6 @@ export default function BenchHome({ manifest, lang = "en" }: { manifest: Manifes
           <div className="band__ui">
             <div className="container">
               <div className="band__brand">
-                <a className="logo" href="#top" aria-label={c.band.homeAria} dir="ltr">
-                  <img className="logo__mark" src="/brand/logo-mono.png" alt="" width="26" height="30" />ProvidusBench<sup>®</sup>
-                </a>
                 <span className="tag-chip">AR·EN</span>
               </div>
               <a className="band__scroll" href="#hero-copy"><span>{c.band.scroll}</span><span aria-hidden="true">↓</span></a>
@@ -443,5 +442,6 @@ export default function BenchHome({ manifest, lang = "en" }: { manifest: Manifes
       <BenchFooter c={c} at="" />
       <BenchMotion data={data} words={c.script} />
     </div>
+    </>
   );
 }

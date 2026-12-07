@@ -16,7 +16,7 @@ export async function OverviewPage({ lang }: { lang: UiLang }) {
   const manifest = await loadManifest();
   const hero = await loadResult(`/showcase/${HERO_PAGE}/result.json`);
   return (
-    <Shell lang={lang}>
+    <Shell lang={lang} path="/">
       <Overview lang={lang} manifest={manifest} hero={hero} />
     </Shell>
   );
@@ -57,7 +57,7 @@ export async function DatasetPagePage({ lang, id }: { lang: UiLang; id: string[]
 export async function DatasetIndexPage({ lang }: { lang: UiLang }) {
   const manifest = await loadManifest();
   return (
-    <Shell lang={lang}>
+    <Shell lang={lang} path="/dataset">
       {/* the filters come from the address, which a static page only knows in the browser */}
       <Suspense>
         <Dataset lang={lang} manifest={manifest} />
@@ -69,7 +69,7 @@ export async function DatasetIndexPage({ lang }: { lang: UiLang }) {
 export async function MethodologyPage({ lang }: { lang: UiLang }) {
   const manifest = await loadManifest();
   return (
-    <Shell lang={lang}>
+    <Shell lang={lang} path="/methodology">
       <Methodology lang={lang} manifest={manifest} />
     </Shell>
   );

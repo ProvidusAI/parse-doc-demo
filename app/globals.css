@@ -31,7 +31,7 @@
   --arabic: var(--font-plex-ar), var(--font-plex), system-ui, sans-serif;
   --mono: var(--font-jetbrains), ui-monospace, "Cascadia Mono", Consolas, monospace;
 
-  --nav-h: 64px;
+  --nav-h: 76px; /* the floating ProvidusAI nav: 12px from the top + its 64px bar */
   --page-w: 1280px;
   --gutter: max(16px, 4vw);
 

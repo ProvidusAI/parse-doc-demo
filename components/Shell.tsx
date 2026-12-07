@@ -1,13 +1,13 @@
 import { t, type UiLang } from "@/lib/i18n";
 import { localePath } from "@/lib/locale";
-import Nav from "./Nav";
+import { PaiNavBar } from "./providusai/PaiNav";
 import styles from "./Shell.module.css";
 
-/** Every page: the site bar, the page, and a footer that states who built this. */
-export default function Shell({ lang, children }: { lang: UiLang; children: React.ReactNode }) {
+/** The dataset list and methodology: the ProvidusAI nav (`path` is this page, for its language switch), the page, and a footer that states who built this. */
+export default function Shell({ lang, path, children }: { lang: UiLang; path: string; children: React.ReactNode }) {
   return (
     <div className={styles.root} lang={lang} dir={lang === "ar" ? "rtl" : "ltr"}>
-      <Nav lang={lang} />
+      <PaiNavBar lang={lang} at={localePath(lang, "/providus-ai")} other={localePath(lang === "en" ? "ar" : "en", path)} current={path === "/methodology" ? "benchmarks" : undefined} />
       <main className={styles.main}>{children}</main>
       <footer className={styles.foot}>
         <div className={styles.in}>
