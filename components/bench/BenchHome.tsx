@@ -39,6 +39,9 @@ export default function BenchHome({ manifest, lang = "en" }: { manifest: Manifes
           <div className="band__ui">
             <div className="container">
               <div className="band__brand">
+                <a className="logo" href="#top" aria-label={c.band.homeAria} dir="ltr">
+                  <img className="logo__mark" src="/brand/logo-mono.png" alt="" width="26" height="30" />ProvidusBench<sup>®</sup>
+                </a>
                 <span className="tag-chip">AR·EN</span>
               </div>
               <a className="band__scroll" href="#hero-copy"><span>{c.band.scroll}</span><span aria-hidden="true">↓</span></a>
