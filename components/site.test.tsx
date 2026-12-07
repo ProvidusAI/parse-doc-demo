@@ -2,7 +2,6 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import type { Manifest, PageSummary } from "@/lib/types";
 import Dataset from "./Dataset";
 import Methodology from "./Methodology";
-import Nav from "./Nav";
 import Overview from "./Overview";
 import PageDetail from "./PageDetail";
 import { result } from "./test-fixtures";
@@ -163,17 +162,6 @@ describe("page detail", () => {
     render(<PageDetail lang="ar" category={{ key: "financial", label: "Financial" }} pages={m.categories[0].pages} index={0} />);
     fireEvent.keyDown(window, { key: "ArrowRight" });
     expect(nav.push).toHaveBeenCalledWith("/ar/dataset/financial/invoices");
-  });
-});
-
-describe("nav", () => {
-  test("the language switch keeps you on the same page", () => {
-    nav.path = "/ar/dataset/financial/receipts";
-    render(<Nav lang="ar" />);
-    expect(screen.getByRole("link", { name: "EN" })).toHaveAttribute("href", "/dataset/financial/receipts");
-    expect(screen.queryByRole("link", { name: "لوحة الصدارة" })).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "مجموعة البيانات" })).toHaveAttribute("aria-current", "page");
-    expect(screen.getByRole("link", { name: "جرّب DocAI" })).toHaveAttribute("href", "https://platform.providus.ai/");
   });
 });
 

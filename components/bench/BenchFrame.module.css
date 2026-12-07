@@ -18,7 +18,7 @@
   --arabic: var(--font-plex-ar), var(--font-geist), system-ui, sans-serif;
   --mono: var(--font-geist-mono), ui-monospace, monospace;
 
-  --nav-h: 44px; /* the design's tab bar floats over the page instead of taking a row */
+  --nav-h: 88px; /* the ProvidusAI nav floats over the page; the page starts 12px below it */
   --page-w: 1200px;
   --gutter: clamp(16px, 4vw, 40px);
 

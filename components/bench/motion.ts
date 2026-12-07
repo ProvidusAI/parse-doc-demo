@@ -499,11 +499,13 @@ export function initBench(D: BenchData, L: BenchCopy["script"]) {
       const pool = pages.filter((p) => match(p, true));
       const n = D.categories.map((_, i) => pool.filter((p) => p.cat === i).length);
       const chip = (v, label, c) => {
-        // site: a category with sub-categories opens a menu of them; the chip then names the one picked
+        // site: a category with sub-categories opens a menu of them; the chip then names the one picked.
+        // "All categories" opens a menu of every category, as the chip row scrolls and hides some of them.
         const subs = v >= 0 && canMenu ? D.categories[v][2] : [];
+        const hasMenu = v < 0 ? canMenu : subs.length > 1;
         if (state.cat === v && state.grp >= 0) { label = `${label} › ${subs[state.grp]}`; c = pool.filter((p) => p.cat === v && p.grp === state.grp).length; }
-        const menuAttrs = subs.length > 1 ? ` aria-haspopup="menu" aria-expanded="${menuCat === v}"` : "";
-        const caret = subs.length > 1 ? `<svg class="chip__caret" width="8" height="8" viewBox="0 0 8 8" aria-hidden="true"><path d="M1 2.5 4 5.5 7 2.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>` : "";
+        const menuAttrs = hasMenu ? ` aria-haspopup="menu" aria-expanded="${menuCat === v}"` : "";
+        const caret = hasMenu ? `<svg class="chip__caret" width="8" height="8" viewBox="0 0 8 8" aria-hidden="true"><path d="M1 2.5 4 5.5 7 2.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>` : "";
         return `<button class="chip" type="button" data-gcat="${v}" aria-pressed="${state.cat === v}"${menuAttrs} ${c === 0 && state.cat !== v ? "disabled" : ""}>${esc(label)} <b>${fmtN(c)}</b>${caret}</button>`;
       };
       cats.innerHTML = chip(-1, L.allCats, pool.length) + D.categories.map(([, label], i) => chip(i, label, n[i])).join("");
@@ -516,7 +518,7 @@ export function initBench(D: BenchData, L: BenchCopy["script"]) {
     menu.setAttribute("role", "menu");
     root.append(menu);
     const canMenu = typeof menu.showPopover === "function";
-    let menuCat = -1;
+    let menuCat = null;   // the chip whose menu is open (-1: All categories), null when closed
     const chipOf = (i) => $(`[data-gcat="${i}"]`, cats);
     function placeMenu() {
       const r = chipOf(menuCat).getBoundingClientRect(), w = menu.offsetWidth, vw = document.documentElement.clientWidth;
@@ -528,16 +530,23 @@ export function initBench(D: BenchData, L: BenchCopy["script"]) {
       clearTimeout(hoverOff);
       const focusIn = () => ($('[aria-checked="true"]:not(:disabled)', menu) || $("button:not(:disabled)", menu)).focus({ preventScroll: true });
       if (menuCat === i) { if (focus) focusIn(); return; }
-      if (menuCat >= 0) closeMenu();
-      const [, label, subs] = D.categories[i];
-      const pool = pages.filter((p) => match(p, true) && p.cat === i);
-      const item = (g, name, c) => {
-        const on = state.cat === i && state.grp === g;
-        return `<button type="button" role="menuitemradio" aria-checked="${on}" data-ggrp="${g}" ${c === 0 && !on ? "disabled" : ""}><span>${esc(name)}</span><b>${fmtN(c)}</b></button>`;
-      };
-      menu.setAttribute("aria-label", fill(L.subsOf, { cat: label }));
-      menu.innerHTML = item(-1, fill(L.allSubs, { cat: label }), pool.length) +
-        subs.map((name, g) => item(g, name, pool.filter((p) => p.grp === g).length)).join("");
+      if (menuCat !== null) closeMenu();
+      const btn = (attr, on, name, c) =>
+        `<button type="button" role="menuitemradio" aria-checked="${on}" ${attr} ${c === 0 && !on ? "disabled" : ""}><span>${esc(name)}</span><b>${fmtN(c)}</b></button>`;
+      if (i < 0) {
+        const pool = pages.filter((p) => match(p, true));
+        const pick = (v, name, c) => btn(`data-gpick="${v}"`, state.cat === v, name, c);
+        menu.setAttribute("aria-label", L.allCats);
+        menu.innerHTML = pick(-1, L.allCats, pool.length) +
+          D.categories.map(([, label], v) => pick(v, label, pool.filter((p) => p.cat === v).length)).join("");
+      } else {
+        const [, label, subs] = D.categories[i];
+        const pool = pages.filter((p) => match(p, true) && p.cat === i);
+        const item = (g, name, c) => btn(`data-ggrp="${g}"`, state.cat === i && state.grp === g, name, c);
+        menu.setAttribute("aria-label", fill(L.subsOf, { cat: label }));
+        menu.innerHTML = item(-1, fill(L.allSubs, { cat: label }), pool.length) +
+          subs.map((name, g) => item(g, name, pool.filter((p) => p.grp === g).length)).join("");
+      }
       menuCat = i;
       chipOf(i).setAttribute("aria-expanded", "true");
       menu.showPopover();
@@ -545,21 +554,21 @@ export function initBench(D: BenchData, L: BenchCopy["script"]) {
       if (focus) focusIn();
     }
     function closeMenu() {
-      if (menuCat < 0) return;
+      if (menuCat === null) return;
       clearTimeout(hoverOff);
       chipOf(menuCat)?.setAttribute("aria-expanded", "false");
-      menuCat = -1;
+      menuCat = null;
       menu.hidePopover();
     }
     menu.addEventListener("click", (e) => {
-      const b = e.target.closest("[data-ggrp]");
+      const b = e.target.closest("[data-ggrp], [data-gpick]");
       if (!b || b.disabled) return;
       const i = menuCat;
       closeMenu();
-      state.cat = i;
-      state.grp = +b.dataset.ggrp;
+      state.cat = b.dataset.gpick !== undefined ? +b.dataset.gpick : i;
+      state.grp = b.dataset.gpick !== undefined ? -1 : +b.dataset.ggrp;
       refresh();
-      chipOf(i)?.focus();
+      chipOf(state.cat)?.focus();
     });
     menu.addEventListener("keydown", (e) => {
       const items = $$("button:not(:disabled)", menu), k = items.indexOf(document.activeElement);
@@ -568,8 +577,8 @@ export function initBench(D: BenchData, L: BenchCopy["script"]) {
       else if (e.key === "Escape" || e.key === "Tab") { e.preventDefault(); const i = menuCat; closeMenu(); chipOf(i)?.focus(); }
     });
     // the menu is fixed, so it follows its chip when the page or the chip row scrolls (clicking a half-hidden chip scrolls the row)
-    document.addEventListener("scroll", (e) => { if (menuCat >= 0 && !menu.contains(e.target)) placeMenu(); }, { capture: true, passive: true });
-    window.addEventListener("resize", () => { if (menuCat >= 0) closeMenu(); });
+    document.addEventListener("scroll", (e) => { if (menuCat !== null && !menu.contains(e.target)) placeMenu(); }, { capture: true, passive: true });
+    window.addEventListener("resize", () => { if (menuCat !== null) closeMenu(); });
     // with a mouse the menu opens on hover and closes a moment after the pointer leaves both chip and menu
     let hoverOff = 0;
     const mouse = (e) => e.pointerType === "mouse";
@@ -579,15 +588,15 @@ export function initBench(D: BenchData, L: BenchCopy["script"]) {
     });
     menu.addEventListener("pointerover", () => clearTimeout(hoverOff));
     const leave = (e) => {
-      if (!mouse(e) || menuCat < 0 || menu.contains(document.activeElement)) return;
+      if (!mouse(e) || menuCat === null || menu.contains(document.activeElement)) return;
       clearTimeout(hoverOff);
       hoverOff = setTimeout(() => { if (!menu.matches(":hover") && !chipOf(menuCat)?.matches(":hover")) closeMenu(); }, 200);
     };
     cats.addEventListener("pointerout", leave);
     document.addEventListener("pointerdown", (e) => {
-      if (menuCat >= 0 && !menu.contains(e.target) && !chipOf(menuCat)?.contains(e.target)) closeMenu();
+      if (menuCat !== null && !menu.contains(e.target) && !chipOf(menuCat)?.contains(e.target)) closeMenu();
     });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menuCat >= 0) closeMenu(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menuCat !== null) closeMenu(); });
     menu.addEventListener("pointerout", leave);
 
     // Compact card for a 6-per-row grid; the full description lives in the title and accessible name.
