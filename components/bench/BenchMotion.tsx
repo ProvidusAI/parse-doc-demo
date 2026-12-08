@@ -12,7 +12,7 @@ import type { BenchCopy } from "./copy";
 import { initBench } from "./motion";
 
 /** Starts the homepage's script once the server-rendered page is in the browser, and opens a gallery page's DocAI
- * output over the gallery, as the site always has; previous / next step through the cards on show. A card is still a
+ * output over the gallery, as the site always has; previous / next step through the gallery's pages (all that match its filters, not only those on show). A card is still a
  * link to the page's own address, so a new tab or a shared link works too. */
 export default function BenchMotion({ data, words }: { data: BenchData; words: BenchCopy["script"] }) {
   const [open, setOpen] = useState<{ pages: PageSummary[]; index: number } | null>(null);
@@ -41,7 +41,9 @@ export default function BenchMotion({ data, words }: { data: BenchData; words: B
       const card = (e.target as Element | null)?.closest<HTMLAnchorElement>("a[data-id]");
       if (!card) return;
       e.preventDefault();
-      const ids = [...new Set([...document.querySelectorAll<HTMLAnchorElement>("a[data-id]")].map((c) => c.dataset.id!))];
+      // a gallery card steps through every page matching the gallery's filters, in its order, then wraps to the first
+      const gallery = card.closest<HTMLElement & { ids?: string[] }>("[data-ggrid]")?.ids;
+      const ids = gallery ?? [...new Set([...document.querySelectorAll<HTMLAnchorElement>("a[data-id]")].map((c) => c.dataset.id!))];
       setOpen({ pages: ids.map(summary), index: ids.indexOf(card.dataset.id!) });
     };
     document.addEventListener("click", onClick);

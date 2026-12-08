@@ -359,6 +359,7 @@ tr:first-child .score__fill { background: var(--color-accent); }
 .lbf > div + div { padding-inline-start: 14px; border-inline-start: 1px solid var(--color-border); }
 .lbf dt { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; color: var(--color-text-secondary); }
 .lbf dd { margin: 6px 0 0; font-size: var(--font-size-2xl); letter-spacing: -0.03em; color: var(--color-text-tertiary); font-variant-numeric: tabular-nums; text-align: start; white-space: nowrap; }
+.lbf:dir(rtl) dd { text-align: right; }   /* the figures are set ltr; in Arabic they still line up under their labels */
 .lbx__tabs { margin-bottom: 18px; }
 .lbx__tabs .chip[aria-selected="true"] { background: var(--color-text-tertiary); border-color: var(--color-text-tertiary); color: #fff; }
 .lbx__text { max-width: 76ch; margin: 0 0 18px; font-size: 15px; line-height: 1.55; color: var(--color-text-primary); }
@@ -416,7 +417,7 @@ tr:first-child .score__fill { background: var(--color-accent); }
 .dark .label__n b { color: #fff; }
 .dark .label__rule, .dark .label__line { background: var(--color-border-dark); }
 .cat { display: grid; grid-template-columns: 1fr 1.05fr; border: 1px solid var(--color-border-dark); }
-.cat__left { padding: 40px 0 0; display: flex; flex-direction: column; justify-content: space-between; border-inline-end: 1px solid var(--color-border-dark); }
+.cat__left { padding: 40px 0 0; padding-inline-start: 40px; display: flex; flex-direction: column; justify-content: space-between; border-inline-end: 1px solid var(--color-border-dark); }
 .tabs { list-style: none; margin: 0; padding: 0 40px 0 0; }
 .cat__need { margin: 0 0 18px; padding-inline-end: 40px; font-size: var(--font-size-2xl); font-weight: 400; letter-spacing: -0.03em; line-height: 1.2; color: #fff; }
 .tab { display: block; width: 100%; text-align: start; padding: 10px 0; color: #8f8f8f; transition: color var(--dur-fast) ease; }
@@ -609,15 +610,20 @@ pre.code { margin: 0; font-family: var(--font-mono); font-size: 12.5px; line-hei
 .closing p { margin: 0 auto 28px; max-width: 56ch; font-size: var(--font-size-lg); line-height: 1.45; color: var(--color-text-primary); }
 
 /* ---------- Footer ---------- */
-.foot { border: 1px solid var(--color-border); border-top: 0; display: grid; grid-template-columns: 1.6fr 1fr 1fr; }
+footer.container { padding-top: 64px; }   /* room between the page and its footer */
+.foot { border: 1px solid var(--color-border); display: grid; grid-template-columns: 1.6fr 1fr 1fr; }
 .foot > div { padding: 28px; border-inline-end: 1px solid var(--color-border); }
 .foot > div:last-child { border-inline-end: 0; }
 .foot h4 { margin: 0 0 16px; font-family: var(--font-mono); font-weight: 400; font-size: 11px; text-transform: uppercase; color: var(--color-text-secondary); }
 .foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .foot li a { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; font-size: 14px; color: var(--color-text-tertiary); transition: color var(--dur-fast) ease; }
 @media (hover: hover) and (pointer: fine) { .foot li a:hover { color: var(--color-accent-strong); } }
-.wordmark { display: flex; align-items: center; gap: 0.16em; margin-top: 40px; font-size: clamp(36px, 4.6vw, 68px); letter-spacing: -0.07em; color: var(--color-text-tertiary); line-height: 1; }
-.wordmark__mark { height: 0.8em; width: auto; flex: none; }
+/* the ProvidusAI wordmark: three pieces placed as in its Figma frame (same as providusai.css) */
+.wordmark { position: relative; width: min(100%, 434.2px); aspect-ratio: 434.2 / 86.245; margin-top: 40px; }
+.wordmark img { position: absolute; max-width: none; }
+.wordmark__mark { left: 0; top: -1.15%; width: 72.28%; height: auto; }
+.wordmark__div { left: 79.85%; top: 8.13%; height: 81.64%; width: auto; }
+.wordmark__ai { left: 87.09%; top: 26.75%; width: 11.75%; height: auto; }
 .foot__lede { margin: 0; font-size: 15px; line-height: 1.45; color: var(--color-text-primary); max-width: 44ch; }
 .legal { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 40px 0 32px; font-size: 12px; color: var(--color-text-secondary); }
 
@@ -640,7 +646,7 @@ pre.code { margin: 0; font-family: var(--font-mono); font-size: 12.5px; line-hei
   .nav__tabs a.hide-sm { display: none; }
   .hero__grid, .tc, .cat { grid-template-columns: 1fr; }
   .hero__h { font-size: clamp(30px, 7.6vw, 58px); }
-  .cat__left { border-inline-end: 0; border-bottom: 1px solid var(--color-border-dark); }
+  .cat__left { padding-inline-start: 0; border-inline-end: 0; border-bottom: 1px solid var(--color-border-dark); }   /* its rows bring their own 24px here */
   .tabs { padding: 0 24px; }
   .cat__need { padding-inline: 24px; }
   .cat__head { padding: 32px 24px; }

@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { categoryLabel, pageLabel, t, type UiKey, type UiLang } from "@/lib/i18n";
-import { HOME, pageHref } from "@/lib/locale";
+import { BENCH, pageHref } from "@/lib/locale";
 import { nextIndex } from "@/lib/showcase";
 import type { PageSummary } from "@/lib/types";
 import Inspector from "./Inspector";
@@ -24,7 +24,7 @@ export default function PageDetail({ lang, category, pages, index }: Props) {
   const href = (i: number) => pageHref(lang, pages[i].id);
   const catName = categoryLabel(lang, category.key, category.label);
   // a page opens from the homepage's gallery and goes back to it
-  const back = `${HOME[lang]}#dataset`;
+  const back = `${BENCH[lang]}#dataset`;
   const facts = [
     page.lang && t(lang, `lang.${page.lang}`),
     page.format && t(lang, `format.${page.format}`),

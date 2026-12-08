@@ -152,8 +152,8 @@ describe("page detail", () => {
     expect(screen.getByText("1 of 2 in Financial")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Next page" })).toHaveAttribute("href", "/dataset/financial/invoices");
     expect(screen.getByRole("link", { name: "Previous page" })).toHaveAttribute("href", "/dataset/financial/invoices"); // wraps
-    // back to the homepage's gallery
-    expect(screen.getByRole("link", { name: "Dataset" })).toHaveAttribute("href", "/#dataset");
+    // back to the ProvidusBench page's gallery
+    expect(screen.getByRole("link", { name: "Dataset" })).toHaveAttribute("href", "/benchmarks#dataset");
     expect(screen.queryByRole("link", { name: "Financial" })).not.toBeInTheDocument();
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument(); // a page, not a modal
   });

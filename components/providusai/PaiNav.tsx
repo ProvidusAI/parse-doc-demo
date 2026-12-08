@@ -1,6 +1,6 @@
 import { Archivo } from "next/font/google";
 import type { UiLang } from "@/lib/i18n";
-import { localePath } from "@/lib/locale";
+import { BENCH, localePath } from "@/lib/locale";
 import LangSwitch from "../bench/LangSwitch";
 import { WORKFLOWS } from "../bench/workflowData";
 import { geist, geistMono } from "../bench/fonts";
@@ -16,6 +16,8 @@ export const A = "/providus-ai";
 export const DOCS = "https://docs.providus.ai/introduction";
 
 export const Sq = () => <span className="btn__sq" aria-hidden="true"></span>;
+/** The ↗ beside a link that opens another site in a new tab. */
+export const Out = () => <img className="out" src={`${A}/arrow-out.svg`} alt="" width="10" height="10" />;
 const Chev = () => (
   <span className="nav__chev" aria-hidden="true">
     <img src={`${A}/chevron.svg`} alt="" width="9" height="9" />
@@ -25,30 +27,42 @@ const Chev = () => (
 /** The ProvidusAI nav: Benchmarks · Industries · Pricing · Resources (Datasets, Docs), the language toggle and
  * Request demo. Needs a `.pai` ancestor for its styles and PaiMotion for its menus. `at` is the ProvidusAI homepage's
  * address ("" on that page itself); `other` is this page in the other language; `current` marks the tab you're on. */
-export default function PaiNav({ lang, at, other, current }: { lang: UiLang; at: string; other: string; current?: "benchmarks" | "pricing" }) {
+export default function PaiNav({ lang, at, other, current }: { lang: UiLang; at: string; other: string; current?: "benchmarks" | "industries" | "pricing" }) {
   const n = PAI[lang].nav;
   const industries = [
     ...WORKFLOWS.map((f) => ({ name: f[lang].name, href: localePath(lang, `/industries/${f.slug}`) })),
     { name: n.allIndustries, href: localePath(lang, "/industries") },
   ];
   const resources = [
-    { name: n.datasets, href: `${localePath(lang, "/")}#dataset` },
-    { name: n.docs, href: DOCS },
+    { name: n.datasets, href: `${BENCH[lang]}#dataset` },
+    { name: n.docs, href: DOCS, out: true },
   ];
   const links = [
-    { name: n.benchmarks, href: localePath(lang, "/"), on: current === "benchmarks" },
+    { name: n.benchmarks, href: BENCH[lang], on: current === "benchmarks" },
     { name: n.pricing, href: localePath(lang, "/pricing"), on: current === "pricing" },
   ];
   const item = (l: { name: string; href: string; on: boolean }, cls?: string) => (
     <a className={cls} href={l.href} aria-current={l.on ? "page" : undefined}>{l.name}</a>
   );
-  const list = (items: { name: string; href: string }[]) => <ul>{items.map((m) => <li key={m.href}><a href={m.href}>{m.name}</a></li>)}</ul>;
-  const drop = (id: string, label: string, items: { name: string; href: string }[]) => (
+  type Item = { name: string; href: string; out?: boolean };
+  const list = (items: Item[]) => (
+    <ul>{items.map((m) => <li key={m.href}>{m.out
+      ? <a href={m.href} target="_blank" rel="noopener">{m.name} <Out /></a>
+      : <a href={m.href}>{m.name}</a>}</li>)}</ul>
+  );
+  // `on`: you're on one of the menu's pages, so its trigger is highlighted like the current tab. With `href` the
+  // trigger is a link there (pointing or tabbing to it still opens the menu); without, a button that opens the menu.
+  const drop = (id: string, label: string, items: Item[], on?: boolean, href?: string) => {
+    const cls = `nav__trig${on ? " is-current" : ""}`;
+    return (
     <li className="nav__drop">
-      <button className="nav__trig" type="button" aria-expanded="false" aria-controls={id}>{label}<Chev /></button>
+      {href
+        ? <a className={cls} href={href} aria-expanded="false" aria-controls={id}>{label}<Chev /></a>
+        : <button className={cls} type="button" aria-expanded="false" aria-controls={id}>{label}<Chev /></button>}
       <div className="nav__menu" id={id}>{list(items)}</div>
     </li>
-  );
+    );
+  };
   const own = lang === "en" ? <span aria-current="true">EN</span> : <span aria-current="true" lang="ar">عربي</span>;
   const swap = lang === "en" ? <LangSwitch href={other} lang="ar" label="عربي" /> : <LangSwitch href={other} lang="en" label="EN" />;
   const Lang = () => <div className="nav__lang" role="group" aria-label={n.lang}>{lang === "en" ? <>{own}{swap}</> : <>{swap}{own}</>}</div>;
@@ -65,7 +79,7 @@ export default function PaiNav({ lang, at, other, current }: { lang: UiLang; at:
           <nav aria-label={n.primary} className="nav__links-wrap">
             <ul className="nav__links">
               <li>{item(links[0], "nav__link")}</li>
-              {drop("menu-industries", n.industries, industries)}
+              {drop("menu-industries", n.industries, industries, current === "industries", localePath(lang, "/industries"))}
               <li>{item(links[1], "nav__link")}</li>
               {drop("menu-resources", n.resources, resources)}
             </ul>

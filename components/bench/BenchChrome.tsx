@@ -1,5 +1,5 @@
 import type { UiLang } from "@/lib/i18n";
-import { localePath } from "@/lib/locale";
+import { HOME, localePath } from "@/lib/locale";
 import type { BenchCopy } from "./copy";
 import "./bench.css";
 
@@ -22,7 +22,12 @@ export function BenchFooter({ c, at }: Props) {
       <div className="foot">
         <div>
           <p className="foot__lede">{f.lede}</p>
-          <div className="wordmark" dir="ltr"><img className="wordmark__mark" src="/brand/logo-color.png" alt="" width="725" height="849" />ProvidusBench</div>
+          {/* the purple ProvidusAI wordmark, as in the ProvidusAI homepage's footer */}
+          <div className="wordmark" dir="ltr" role="img" aria-label="ProvidusAI">
+            <img className="wordmark__mark" src="/providus-ai/foot-wordmark.png" alt="" width="313.837" height="84.56" />
+            <img className="wordmark__div" src="/providus-ai/foot-divider.svg" alt="" width="2.67885" height="70.412" />
+            <img className="wordmark__ai" src="/providus-ai/foot-ai.svg" alt="" width="51.0334" height="38.4715" />
+          </div>
         </div>
         <div>
           <h4>{f.benchmark}</h4>
@@ -44,7 +49,7 @@ export function BenchFooter({ c, at }: Props) {
             <li><a href={localePath(c.lang, "/blogs")}>{f.blog}</a></li>
             <li><a href="https://docs.providus.ai/introduction" target="_blank" rel="noopener">{f.docs} ↗</a></li>
             <li><a href="https://platform.providus.ai/" target="_blank" rel="noopener">{f.try} ↗</a></li>
-            <li><a href="https://providus.ai/#cta-contact" target="_blank" rel="noopener">{f.talk} ↗</a></li>
+            <li><a href={`${HOME[c.lang]}#contact`}>{f.talk} ↗</a></li>
           </ul>
         </div>
       </div>

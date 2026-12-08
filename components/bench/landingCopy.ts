@@ -6,7 +6,8 @@ import type { UiLang } from "@/lib/i18n";
 
 export const CONTACT_EMAIL = "hello@providus.ai";
 export const SIGNUP_URL = "https://platform.providus.ai";
-export const CONTACT_FORM = "https://providus.ai/#cta-contact";
+/** The contact form on the ProvidusAI homepage, per language. */
+export const CONTACT_FORM = { en: "/#contact", ar: "/ar#contact" };
 export const DOCS_URL = "https://docs.providus.ai";
 
 /** true = included, false = not included, string = shown as text */
@@ -84,7 +85,7 @@ const en = {
           "Document Harness",
           "Licensing for your own infrastructure",
         ],
-        cta: { label: "Contact us", href: CONTACT_FORM },
+        cta: { label: "Contact us", href: CONTACT_FORM.en },
         featured: false,
       },
     ],
@@ -152,7 +153,7 @@ const en = {
     links: {
       title: "Keep reading",
       items: [
-        ["What each module does", "https://providus.ai/modules"],
+        ["What each module does", ""],   // no address yet: the team will pick where it goes
         ["API reference", DOCS_URL],
         ["Case studies", "/case-studies"],
       ] as [string, string][],
@@ -248,7 +249,7 @@ const ar: LandingCopy = {
           "Document Harness",
           "ترخيص لبنيتك التحتية الخاصة",
         ],
-        cta: { label: "تواصل معنا", href: CONTACT_FORM },
+        cta: { label: "تواصل معنا", href: CONTACT_FORM.ar },
         featured: false,
       },
     ],
@@ -316,7 +317,7 @@ const ar: LandingCopy = {
     links: {
       title: "تابع القراءة",
       items: [
-        ["ما تفعله كل وحدة", "https://providus.ai/modules"],
+        ["ما تفعله كل وحدة", ""],   // no address yet: the team will pick where it goes
         ["مرجع API", DOCS_URL],
         ["دراسات الحالة", "/case-studies"],
       ],

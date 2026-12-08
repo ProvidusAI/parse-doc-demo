@@ -147,7 +147,7 @@ export function Pricing({ lang }: { lang: UiLang }) {
             <p className="lp-plan__price"><b>{plan.price}</b> <span>{plan.priceNote}</span></p>
             <p className="lp-plan__sum">{plan.summary}</p>
             <ul className="lp-plan__list">{plan.features.map((f) => <li key={f}>{f}</li>)}</ul>
-            <a className={plan.featured ? "btn" : "btn--ghost"} href={plan.cta.href} target="_blank" rel="noopener">
+            <a className={plan.featured ? "btn" : "btn--ghost"} href={plan.cta.href} {...(plan.cta.href.startsWith("/") ? {} : { target: "_blank", rel: "noopener" })}>
               {plan.featured ? <span className="btn__sq" aria-hidden="true"></span> : arrow}{plan.cta.label}
             </a>
           </div>
@@ -194,7 +194,9 @@ export function Pricing({ lang }: { lang: UiLang }) {
         <nav className="lp-links" aria-label={p.links.title}>
           <span>{p.links.title}</span>
           {p.links.items.map(([l, href]) => (
-            <a key={href} className="chip" href={href.startsWith("/") ? localePath(lang, href) : href} {...(href.startsWith("/") ? {} : { target: "_blank", rel: "noopener" })}>{l}</a>
+            // an item without an address shows as a plain chip, not a link
+            !href ? <a key={l} className="chip">{l}</a>
+              : <a key={l} className="chip" href={href.startsWith("/") ? localePath(lang, href) : href} {...(href.startsWith("/") ? {} : { target: "_blank", rel: "noopener" })}>{l}</a>
           ))}
         </nav>
       </section>

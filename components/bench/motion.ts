@@ -482,7 +482,6 @@ export function initBench(D: BenchData, L: BenchCopy["script"]) {
     // Section copy follows the data, so the numbers can't drift from the gallery.
     $$("[data-gtotal]").forEach((el) => (el.textContent = fmtN(pages.length)));
     $$("[data-gcatn]").forEach((el) => (el.textContent = D.categories.length));
-    $$("[data-gfull]").forEach((el) => (el.href = `${D.base}${L.datasetHref}`));
 
     const opts = (all, items) => `<option value="-1">${all}</option>` + items.map(([v, label, n]) => `<option value="${v}">${esc(label)} (${fmtN(n)})</option>`).join("");
     sel.lang.innerHTML = opts(L.allLangs, LANG.map((l, i) => [i, l, pages.filter((p) => p.lang === i).length]));
@@ -620,6 +619,7 @@ export function initBench(D: BenchData, L: BenchCopy["script"]) {
     let rendered = 0;
     function render(append) {
       const list = pages.filter((p) => match(p));
+      grid.ids = list.map((p) => p.id);   // the pop-up steps through every match, not only the cards on show
       const upto = Math.min(state.shown, list.length);
       if (!append) { grid.innerHTML = ""; rendered = 0; }
       grid.insertAdjacentHTML("beforeend", list.slice(rendered, upto).map((p, k) => card(p, Math.min(k, 20))).join(""));
@@ -654,11 +654,6 @@ export function initBench(D: BenchData, L: BenchCopy["script"]) {
       refresh();
       $('[data-gcat="-1"]', cats).focus();
     }));
-    more.addEventListener("click", () => {
-      state.shown += STEP;
-      const first = render(true);
-      if (more.parentElement.hidden && first) $("a", first).focus();   // keep keyboard users in place
-    });
     grid.addEventListener("error", (e) => { if (e.target.tagName === "IMG") e.target.classList.add("is-broken"); }, true);
 
     refresh();

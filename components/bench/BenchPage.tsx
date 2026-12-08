@@ -1,6 +1,6 @@
 import { benchData } from "@/lib/bench";
 import type { UiLang } from "@/lib/i18n";
-import { HOME, localePath } from "@/lib/locale";
+import { BENCH, HOME } from "@/lib/locale";
 import type { Manifest } from "@/lib/types";
 import { PaiNavBar } from "../providusai/PaiNav";
 import { BenchFooter, geist, geistMono } from "./BenchChrome";
@@ -18,14 +18,14 @@ export default function BenchPage({ lang, manifest, other, current, children }: 
 }) {
   const c = COPY[lang];
   const data = benchData(manifest, lang);
-  const tab = current === "leaderboard" ? "benchmarks" : current === "pricing" ? "pricing" : undefined;
+  const tab = current === "leaderboard" ? "benchmarks" : current === "pricing" || current === "industries" ? current : undefined;
   return (
     <>
-    <PaiNavBar lang={lang} at={localePath(lang, "/providus-ai")} other={other} current={tab} />
+    <PaiNavBar lang={lang} at={HOME[lang]} other={other} current={tab} />
     <div className={`pb ${geist.variable} ${geistMono.variable}`} lang={lang} dir={c.dir}>
       <a className="skip-link" href="#main">{c.nav.skip}</a>
       <main id="main">{children}</main>
-      <BenchFooter c={c} at={HOME[lang]} />
+      <BenchFooter c={c} at={BENCH[lang]} />
       <BenchMotion data={data} words={c.script} />
     </div>
     </>

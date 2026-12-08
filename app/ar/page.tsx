@@ -1,14 +1,8 @@
-import type { Metadata } from "next";
-import BenchHome from "@/components/bench/BenchHome";
-import { loadManifest } from "@/lib/manifest";
+import ProvidusAiHome from "@/components/providusai/ProvidusAiHome";
+import { paiMetadata, paiCounts } from "@/components/providusai/route";
 
-export const metadata: Metadata = {
-  title: "ProvidusBench — المعيار المرجعي لأداء تحليل المستندات",
-  description: "قارن أنظمة تحليل المستندات من حيث الدقة والبنية والسرعة والتكلفة على صفحات عربية وإنجليزية حقيقية.",
-  icons: { icon: "/brand/logo-mono.png" },
-};
+export const metadata = paiMetadata("ar");
 
-/** The Arabic site. GCC visitors land here (see proxy.ts). */
-export default async function ArabicHome() {
-  return <BenchHome lang="ar" manifest={await loadManifest()} />;
+export default async function Page() {
+  return <ProvidusAiHome lang="ar" {...await paiCounts()} />;
 }

@@ -1,5 +1,5 @@
 import type { UiLang } from "@/lib/i18n";
-import { HOME, localePath } from "@/lib/locale";
+import { BENCH, HOME } from "@/lib/locale";
 import { PaiNavBar } from "../providusai/PaiNav";
 import { BenchFooter, geist, geistMono } from "./BenchChrome";
 import { COPY } from "./copy";
@@ -13,10 +13,10 @@ export default function BenchFrame({ lang, other, children }: { lang: UiLang; ot
   return (
     <div className={`bench ${styles.tokens} ${styles.frame} ${geist.variable} ${geistMono.variable}`} lang={lang} dir={c.dir}>
       <div className="pb" dir={c.dir}><a className="skip-link" href="#main">{c.nav.skip}</a></div>
-      <PaiNavBar lang={lang} at={localePath(lang, "/providus-ai")} other={other} overlay />
+      <PaiNavBar lang={lang} at={HOME[lang]} other={other} overlay />
       <main id="main" className={styles.main}>{children}</main>
       <div className="pb" dir={c.dir}>
-        <BenchFooter c={c} at={HOME[lang]} />
+        <BenchFooter c={c} at={BENCH[lang]} />
       </div>
     </div>
   );
