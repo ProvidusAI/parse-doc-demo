@@ -99,7 +99,7 @@ export default function BenchHome({ manifest, lang = "en" }: { manifest: Manifes
 
         {/* ===== N.01 Leaderboard ===== */}
         <section className="section container" id="leaderboard" aria-labelledby="lb-h">
-          <div className="label" data-inview><span className="label__n">[N.<b>01</b>/08]</span><span className="label__rule"></span><span>&gt; {c.lb.label}</span><span className="label__line"></span></div>
+          <div className="label" data-inview><span className="label__n">[N.<b>01</b>/07]</span><span className="label__rule"></span><span>&gt; {c.lb.label}</span><span className="label__line"></span></div>
           <div className="head">
             <div>
               <h2 className="h2" id="lb-h" data-scramble><span className="ln">{c.lb.h2[0]}</span><span className="ln">{c.lb.h2[1]}</span></h2>
@@ -116,7 +116,7 @@ export default function BenchHome({ manifest, lang = "en" }: { manifest: Manifes
 
         {/* ===== N.02 Dataset gallery (data/dataset.js, from bench-staging.providus.ai/dataset) ===== */}
         <section className="section container" id="dataset" aria-labelledby="ds-h">
-          <div className="label" data-inview><span className="label__n">[N.<b>02</b>/08]</span><span className="label__rule"></span><span>&gt; {c.ds.label}</span><span className="label__line"></span></div>
+          <div className="label" data-inview><span className="label__n">[N.<b>02</b>/07]</span><span className="label__rule"></span><span>&gt; {c.ds.label}</span><span className="label__line"></span></div>
           <div className="head">
             <div>
               <h2 className="h2" id="ds-h" data-scramble><span className="ln">{c.ds.h2[0]}</span><span className="ln">{c.ds.h2[1]}</span></h2>
@@ -148,7 +148,7 @@ export default function BenchHome({ manifest, lang = "en" }: { manifest: Manifes
 
         {/* ===== N.03 Evaluation dimensions ===== */}
         <section className="section container" id="metrics" aria-labelledby="m-h">
-          <div className="label" data-inview><span className="label__n">[N.<b>03</b>/08]</span><span className="label__rule"></span><span>&gt; {c.metrics.label}</span><span className="label__line"></span></div>
+          <div className="label" data-inview><span className="label__n">[N.<b>03</b>/07]</span><span className="label__rule"></span><span>&gt; {c.metrics.label}</span><span className="label__line"></span></div>
           <div className="head">
             <div>
               <h2 className="h2" id="m-h" data-scramble><span className="ln">{c.metrics.h2[0]}</span><span className="ln">{c.metrics.h2[1]}</span></h2>
@@ -251,7 +251,7 @@ export default function BenchHome({ manifest, lang = "en" }: { manifest: Manifes
         {/* ===== N.04 Document categories (dark) ===== */}
         <section className="dark" id="categories" aria-labelledby="c-h">
           <div className="container">
-            <div className="label" data-inview><span className="label__n">[N.<b>04</b>/08]</span><span className="label__rule"></span><span>&gt; {c.cats.label}</span><span className="label__line"></span></div>
+            <div className="label" data-inview><span className="label__n">[N.<b>04</b>/07]</span><span className="label__rule"></span><span>&gt; {c.cats.label}</span><span className="label__line"></span></div>
             <div className="cat" data-cat-explorer>
               <div className="cat__left">
                 <h3 className="cat__need">{c.cats.need}</h3>
@@ -293,40 +293,9 @@ export default function BenchHome({ manifest, lang = "en" }: { manifest: Manifes
           </div>
         </section>
 
-        {/* ===== N.05 Cost and performance ===== */}
-        <section className="section container" id="tradeoffs" aria-labelledby="t-h">
-          <div className="label" data-inview><span className="label__n">[N.<b>05</b>/08]</span><span className="label__rule"></span><span>&gt; {c.trade.label}</span><span className="label__line"></span></div>
-          <div className="trade__top">
-            <div>
-              <h2 className="h2" id="t-h" data-scramble><span className="ln">{c.trade.h2[0]}</span><span className="ln">{c.trade.h2[1]}</span></h2>
-              <p className="sub rv">{c.trade.sub}</p>
-              <p className="rv" style={{ marginTop: "22px" }}><span className="illus">{c.trade.illus}</span></p>
-            </div>
-            <div className="stats rv" aria-live="polite">
-              {(["q", "t", "c", "p"] as const).map((k, i) => (
-                <div className="stat" key={k}><div className="stat__v" data-stat={k}>—</div><div className="stat__l">{c.trade.stats[i][0]}</div><div className="stat__k">{c.trade.stats[i][1]}</div></div>
-              ))}
-            </div>
-          </div>
-          <div className="chart" data-chart dir="ltr">
-            <div className="chart__plot" data-plot>
-              <div className="chart__grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-              <div className="split" data-split role="slider" tabIndex={0} aria-label={c.trade.slider} aria-valuemin={0} aria-valuemax={20} aria-valuenow={10}>
-                <div className="split__knob">
-                  <span className="split__lab split__lab--on">{c.trade.within}</span>
-                  <span className="split__grip"></span>
-                  <span className="split__lab">{c.trade.over}</span>
-                </div>
-              </div>
-            </div>
-            <div className="chart__axis" aria-hidden="true"><span>$0</span><span>$2.5</span><span>$5</span><span>$7.5</span><span>$10</span><span>$12.5</span><span>$15</span><span>$17.5</span><span>$20</span></div>
-            <div className="chart__x"><span>{c.trade.height}</span><span>{c.trade.axis}</span></div>
-          </div>
-        </section>
-
         {/* ===== N.05 Test case explorer ===== */}
         <section className="section container" id="cases" aria-labelledby="x-h">
-          <div className="label" data-inview><span className="label__n">[N.<b>06</b>/08]</span><span className="label__rule"></span><span>&gt; {c.cases.label}</span><span className="label__line"></span></div>
+          <div className="label" data-inview><span className="label__n">[N.<b>05</b>/07]</span><span className="label__rule"></span><span>&gt; {c.cases.label}</span><span className="label__line"></span></div>
           <div className="tc">
             <div className="tc__panel rv">
               <div className="win">
@@ -364,7 +333,7 @@ export default function BenchHome({ manifest, lang = "en" }: { manifest: Manifes
 
         {/* ===== N.06 Methodology ===== */}
         <section className="section container" id="methodology" aria-labelledby="h-h">
-          <div className="label" data-inview><span className="label__n">[N.<b>07</b>/08]</span><span className="label__rule"></span><span>&gt; {c.method.label}</span><span className="label__line"></span></div>
+          <div className="label" data-inview><span className="label__n">[N.<b>06</b>/07]</span><span className="label__rule"></span><span>&gt; {c.method.label}</span><span className="label__line"></span></div>
           <div className="head">
             <div>
               <h2 className="h2" id="h-h" data-scramble><span className="ln">{c.method.h2[0]}</span><span className="ln">{c.method.h2[1]}</span></h2>
@@ -382,7 +351,7 @@ export default function BenchHome({ manifest, lang = "en" }: { manifest: Manifes
 
         {/* ===== N.07 Benchmark transparency ===== */}
         <section className="section container" id="details" aria-labelledby="d-h">
-          <div className="label" data-inview><span className="label__n">[N.<b>08</b>/08]</span><span className="label__rule"></span><span>&gt; {c.details.label}</span><span className="label__line"></span></div>
+          <div className="label" data-inview><span className="label__n">[N.<b>07</b>/07]</span><span className="label__rule"></span><span>&gt; {c.details.label}</span><span className="label__line"></span></div>
           <div className="head">
             <div>
               <h2 className="h2" id="d-h" data-scramble><span className="ln">{c.details.h2[0]}</span><span className="ln">{c.details.h2[1]}</span></h2>
