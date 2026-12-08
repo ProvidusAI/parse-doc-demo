@@ -1,9 +1,7 @@
-import type { Metadata } from "next";
-import DatasetHome from "@/components/bench/DatasetHome";
-import { loadManifest } from "@/lib/manifest";
+import { DatasetRoute, datasetMetadata } from "@/components/bench/routes";
 
-export const metadata: Metadata = { title: "Dataset · ProvidusBench", icons: { icon: "/brand/logo-mono.png" } };
+export const metadata = datasetMetadata("en");
 
-export default async function Dataset() {
-  return <DatasetHome manifest={await loadManifest()} />;
+export default function Page() {
+  return <DatasetRoute lang="en" />;
 }

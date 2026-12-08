@@ -9,6 +9,8 @@ import { loadManifest, loadResult } from "@/lib/manifest";
 import type { ShowcaseResult } from "@/lib/types";
 import BenchHome from "./BenchHome";
 import BenchPage from "./BenchPage";
+import { COPY } from "./copy";
+import DatasetHome from "./DatasetHome";
 import { LB_COPY } from "./leaderboardCopy";
 import LeaderboardPage from "./LeaderboardPage";
 import { CASES, type CaseStats } from "./useCases";
@@ -101,8 +103,17 @@ export const benchHomeMetadata = (lang: UiLang): Metadata => ({
   icons: { icon: "/brand/logo-mono.png" },
 });
 
-/** The ProvidusBench page, with schema.org Dataset markup for the corpus (Google Dataset Search reads it). */
 export async function BenchHomeRoute({ lang }: { lang: UiLang }) {
+  return <BenchHome lang={lang} manifest={await loadManifest()} />;
+}
+
+export const datasetMetadata = (lang: UiLang): Metadata => ({
+  ...pageSeo(lang, "/dataset", `${COPY[lang].dsPage.title} · ProvidusBench`, COPY[lang].dsPage.lede),
+  icons: { icon: "/brand/logo-mono.png" },
+});
+
+/** The dataset page, with schema.org Dataset markup for the corpus (Google Dataset Search reads it). */
+export async function DatasetRoute({ lang }: { lang: UiLang }) {
   const manifest = await loadManifest();
   const data = benchData(manifest, lang);
   const dataset = {
@@ -110,7 +121,7 @@ export async function BenchHomeRoute({ lang }: { lang: UiLang }) {
     "@type": "Dataset",
     name: "ProvidusBench",
     description: `${data.pages.length} real Arabic and English document pages in ${data.categories.length} categories, each with its document parser output (layout, text, tables and fields), used to compare document parsing systems on accuracy, structure, speed and cost.`,
-    url: `${SITE_URL}${localePath(lang, "/benchmarks")}`,
+    url: `${SITE_URL}${localePath(lang, "/dataset")}`,
     inLanguage: ["ar", "en"],
     isAccessibleForFree: true,
     creator: { "@type": "Organization", name: "ProvidusAI", url: SITE_URL },
@@ -118,7 +129,7 @@ export async function BenchHomeRoute({ lang }: { lang: UiLang }) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dataset).replace(/</g, "\\u003c") }} />
-      <BenchHome lang={lang} manifest={manifest} />
+      <DatasetHome lang={lang} manifest={manifest} />
     </>
   );
 }

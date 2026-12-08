@@ -9,12 +9,13 @@ describe("seo", () => {
     expect(m.openGraph).toMatchObject({ url: "/ar/pricing", locale: "ar_AE" });
   });
 
-  it("lists every indexed page in both languages, and no blog or dataset page", () => {
+  it("lists every indexed page in both languages, and no blog or single dataset page", () => {
     const urls = sitemap().map((e) => e.url);
     expect(urls).toContain("https://providus.ai");
     expect(urls).toContain("https://providus.ai/ar");
     expect(urls).toContain("https://providus.ai/ar/industries/healthcare");
-    expect(urls.filter((u) => /\/(blogs|dataset|methodology)/.test(u))).toEqual([]);
+    expect(urls).toContain("https://providus.ai/dataset");
+    expect(urls.filter((u) => /\/(blogs|dataset\/|methodology)/.test(u))).toEqual([]);
     expect(urls.length % 2).toBe(0);
   });
 });

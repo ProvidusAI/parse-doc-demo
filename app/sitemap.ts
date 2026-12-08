@@ -4,11 +4,12 @@ import { WORKFLOWS } from "@/components/bench/workflowData";
 import { localePath } from "@/lib/locale";
 import { SITE_URL } from "@/lib/seo";
 
-// The indexed pages, each in English and Arabic. Left out: the blog and the dataset pages (noindex) and /dataset and
-// /methodology (redirects).
+// The indexed pages, each in English and Arabic. Left out: the blog and the single dataset pages (noindex) and
+// /methodology (a redirect).
 const PATHS = [
   "/",
   "/benchmarks",
+  "/dataset",
   "/leaderboard",
   "/industries",
   ...WORKFLOWS.map((w) => `/industries/${w.slug}`),
