@@ -41,7 +41,12 @@ async function findPage(id: string[]) {
 export async function pageMetadata(lang: UiLang, id: string[]): Promise<Metadata> {
   const { c, index } = await findPage(id);
   const p = c.pages[index];
-  return { title: `${pageLabel(lang, p.subCategoryLabel)} · ${categoryLabel(lang, c.key, c.label)} · ProvidusBench` };
+  // ~1,000 near-identical pages whose parse output loads in the browser: thin to a crawler, so kept out of the index;
+  // /dataset is the dataset's indexed page. follow keeps their links counting.
+  return {
+    title: `${pageLabel(lang, p.subCategoryLabel)} · ${categoryLabel(lang, c.key, c.label)} · ProvidusBench`,
+    robots: { index: false, follow: true },
+  };
 }
 
 export async function DatasetPagePage({ lang, id }: { lang: UiLang; id: string[] }) {
