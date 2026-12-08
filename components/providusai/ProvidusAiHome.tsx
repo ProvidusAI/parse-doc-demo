@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import type { UiLang } from "@/lib/i18n";
 import { BENCH, HOME, localePath } from "@/lib/locale";
 import PaiMotion from "./PaiMotion";
-import PaiNav, { A, DOCS, Out, Sq, paiFonts } from "./PaiNav";
+import PaiNav, { A, DOCS, Out, PaiFooter, Sq, paiFonts } from "./PaiNav";
 import { PAI, type Mark } from "./copy";
 import "./providusai.css";
 
@@ -349,39 +349,7 @@ export default function ProvidusAiHome({ lang, pages, cats }: { lang: UiLang; pa
         </section>
       </main>
 
-      <footer className="container">
-        <div className="foot">
-          <div>
-            <p className="foot__lede">{c.foot.lede}</p>
-            <div className="wordmark" dir="ltr" role="img" aria-label="ProvidusAI">
-              <img className="wordmark__mark" src={`${A}/foot-wordmark.png`} alt="" width="313.837" height="84.56" />
-              <img className="wordmark__div" src={`${A}/foot-divider.svg`} alt="" width="2.67885" height="70.412" />
-              <img className="wordmark__ai" src={`${A}/foot-ai.svg`} alt="" width="51.0334" height="38.4715" />
-            </div>
-          </div>
-          <div>
-            <h4>{c.foot.platform}</h4>
-            <ul>
-              {modules.map((m) => <li key={m.name}><a href={m.href}>{m.name}</a></li>)}
-              <li><a href={localePath(lang, "/industries")}>{n.industries}</a></li>
-              <li><a href="#compare">{c.foot.compare}</a></li>
-              <li><a href={home}>{n.benchmark}</a></li>
-            </ul>
-          </div>
-          <div>
-            <h4>{c.foot.providus}</h4>
-            <ul>
-              <li><a href={localePath(lang, "/pricing")}>{n.pricing}</a></li>
-              <li><a href={localePath(lang, "/case-studies")}>{n.caseStudies}</a></li>
-              <li><a href={localePath(lang, "/blogs")}>{c.foot.blog}</a></li>
-              <li><a href={DOCS} target="_blank" rel="noopener">{n.docs} <Out /></a></li>
-              <li><a href="https://platform.providus.ai/" target="_blank" rel="noopener">{c.foot.tryDocai} <Out /></a></li>
-              <li><a href="#contact">{c.foot.talk} <Out /></a></li>
-            </ul>
-          </div>
-        </div>
-        <div className="legal"><span dir="ltr">{c.foot.copyright}</span><span>{c.foot.note}</span></div>
-      </footer>
+      <PaiFooter lang={lang} at="" />
 
       <PaiMotion words={c.form} />
     </div>

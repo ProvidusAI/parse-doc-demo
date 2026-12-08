@@ -23,9 +23,7 @@ const config: NextConfig = {
     return [
       { source: "/providus-ai", destination: "/", permanent: true },
       { source: "/ar/providus-ai", destination: "/ar", permanent: true },
-      // the old-look dataset and methodology pages: their content lives on the ProvidusBench page now
-      { source: "/dataset", destination: "/benchmarks#dataset", permanent: true },
-      { source: "/ar/dataset", destination: "/ar/benchmarks#dataset", permanent: true },
+      // the old-look methodology page: its content lives on the ProvidusBench page now
       { source: "/methodology", destination: "/benchmarks#methodology", permanent: true },
       { source: "/ar/methodology", destination: "/ar/benchmarks#methodology", permanent: true },
     ];

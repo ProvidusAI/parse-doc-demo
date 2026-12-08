@@ -1,7 +1,7 @@
 import type { UiLang } from "@/lib/i18n";
-import { BENCH, HOME } from "@/lib/locale";
-import { PaiNavBar } from "../providusai/PaiNav";
-import { BenchFooter, geist, geistMono } from "./BenchChrome";
+import { HOME } from "@/lib/locale";
+import { PaiFooterBar, PaiNavBar } from "../providusai/PaiNav";
+import { geist, geistMono } from "./BenchChrome";
 import { COPY } from "./copy";
 import styles from "./BenchFrame.module.css";
 
@@ -15,9 +15,7 @@ export default function BenchFrame({ lang, other, children }: { lang: UiLang; ot
       <div className="pb" dir={c.dir}><a className="skip-link" href="#main">{c.nav.skip}</a></div>
       <PaiNavBar lang={lang} at={HOME[lang]} other={other} overlay />
       <main id="main" className={styles.main}>{children}</main>
-      <div className="pb" dir={c.dir}>
-        <BenchFooter c={c} at={BENCH[lang]} />
-      </div>
+      <PaiFooterBar lang={lang} />
     </div>
   );
 }
