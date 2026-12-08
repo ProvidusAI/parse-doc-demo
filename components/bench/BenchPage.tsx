@@ -1,9 +1,9 @@
 import { benchData } from "@/lib/bench";
 import type { UiLang } from "@/lib/i18n";
-import { BENCH, HOME } from "@/lib/locale";
+import { HOME } from "@/lib/locale";
 import type { Manifest } from "@/lib/types";
-import { PaiNavBar } from "../providusai/PaiNav";
-import { BenchFooter, geist, geistMono } from "./BenchChrome";
+import { PaiFooterBar, PaiNavBar } from "../providusai/PaiNav";
+import { geist, geistMono } from "./BenchChrome";
 import BenchMotion from "./BenchMotion";
 import { COPY } from "./copy";
 
@@ -25,9 +25,9 @@ export default function BenchPage({ lang, manifest, other, current, children }: 
     <div className={`pb ${geist.variable} ${geistMono.variable}`} lang={lang} dir={c.dir}>
       <a className="skip-link" href="#main">{c.nav.skip}</a>
       <main id="main">{children}</main>
-      <BenchFooter c={c} at={BENCH[lang]} />
       <BenchMotion data={data} words={c.script} />
     </div>
+    <PaiFooterBar lang={lang} />
     </>
   );
 }

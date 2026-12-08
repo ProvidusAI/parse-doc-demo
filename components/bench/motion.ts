@@ -467,7 +467,7 @@ export function initBench(D: BenchData, L: BenchCopy["script"]) {
     const LANG = L.langs;
     const FMT = L.fmts;
     const HAS = [1, 2, 4, 8, 16].map((b, i) => [b, L.has[i]]);
-    const STEP = 24;   // four rows of six
+    const STEP = +root.dataset.gstep || 24;   // four rows of six (the dataset page shows more at a time)
     // site: a new page order on every visit or reload (Fisher-Yates); //0001… numbers the cards in the order shown
     const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
     const pages = shuffle(D.pages.map((r) => ({ id: r[0], sub: r[1], cat: r[2], lang: r[3], fmt: r[4], has: r[5], grp: r[6] })))
@@ -654,6 +654,12 @@ export function initBench(D: BenchData, L: BenchCopy["script"]) {
       refresh();
       $('[data-gcat="-1"]', cats).focus();
     }));
+    // on the ProvidusBench page "Show more pages" is a link to the dataset page; there, a button that loads the next rows
+    if (more.tagName === "BUTTON") more.addEventListener("click", () => {
+      state.shown += STEP;
+      const first = render(true);
+      if (more.parentElement.hidden && first) $("a", first).focus();   // keep keyboard users in place
+    });
     grid.addEventListener("error", (e) => { if (e.target.tagName === "IMG") e.target.classList.add("is-broken"); }, true);
 
     refresh();

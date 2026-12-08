@@ -30,18 +30,6 @@ const en = {
     langAria: "Language",
     langs: ["EN", "عربي"],
   },
-  footer: {
-    lede: "ProvidusBench compares document parsing systems across quality, structure, speed and cost on real Arabic and English pages.",
-    benchmark: "Benchmark",
-    providus: "Providus",
-    caseStudies: "Case studies",
-    pricing: "Pricing",
-    blog: "Blog",
-    docs: "Docs",
-    try: "Try DocAI",
-    talk: "Talk to us",
-    note: "Leaderboard figures are measured: ProvidusBench v1, 2026-11-27. Trade-off and test-case figures are illustrative.",
-  },
   band: {
     aria: "Sample pages from the benchmark corpus",
     homeAria: "ProvidusBench home",
@@ -94,6 +82,12 @@ const en = {
     none: "No pages match these filters.",
     resetAll: "Reset filters",
     more: "Show more pages",
+  },
+  /** the dataset page (/dataset); its heading is ds.h2 */
+  dsPage: {
+    title: "Dataset",
+    lede: "Every page ProvidusAI was tested on. Filter by category, language, source or what a page contains, then open any page to see what ProvidusAI read from it.",
+    stats: ["Pages", "Categories", "Arabic & English pages", "English pages", "PDF pages", "Scanned pages"],
   },
   metrics: {
     label: "Document Parsing Scoring Factors",
@@ -248,18 +242,6 @@ const ar: BenchCopy = {
     langAria: "اللغة",
     langs: ["EN", "عربي"],
   },
-  footer: {
-    lede: "يقارن ProvidusBench أنظمة تحليل المستندات من حيث الجودة والبنية والسرعة والتكلفة على صفحات عربية وإنجليزية حقيقية.",
-    benchmark: "المعيار",
-    providus: "Providus",
-    caseStudies: "دراسات الحالة",
-    pricing: "الأسعار",
-    blog: "المدونة",
-    docs: "التوثيق",
-    try: "جرّب DocAI",
-    talk: "تواصل معنا",
-    note: "أرقام لوحة الصدارة مقيسة: ProvidusBench v1، الإصدار 2026-11-27. أما أرقام الموازنة وحالة الاختبار فتوضيحية.",
-  },
   band: {
     aria: "صفحات نموذجية من مجموعة المعيار",
     homeAria: "الصفحة الرئيسية لـ ProvidusBench",
@@ -311,6 +293,11 @@ const ar: BenchCopy = {
     none: "لا توجد صفحات تطابق هذه الشروط.",
     resetAll: "إعادة ضبط التصفية",
     more: "عرض المزيد من الصفحات",
+  },
+  dsPage: {
+    title: "مجموعة البيانات",
+    lede: "كل صفحة اختُبر عليها ProvidusAI. صفِّ الصفحات حسب الفئة أو اللغة أو المصدر أو ما تحتويه، ثم افتح أي صفحة لترى ما قرأه ProvidusAI منها.",
+    stats: ["صفحة", "فئة", "صفحة عربية وإنجليزية", "صفحة إنجليزية", "صفحة PDF", "صفحة ممسوحة ضوئيًا"],
   },
   metrics: {
     label: "عوامل تقييم تحليل المستندات",

@@ -4,10 +4,10 @@ import type { UiLang } from "@/lib/i18n";
 import { BENCH, HOME, localePath } from "@/lib/locale";
 import type { Manifest } from "@/lib/types";
 import BenchMotion from "./BenchMotion";
-import { PaiNavBar } from "../providusai/PaiNav";
-import { BenchFooter, geist, geistMono, lbHref } from "./BenchChrome";
+import { PaiFooterBar, PaiNavBar } from "../providusai/PaiNav";
+import { geist, geistMono, lbHref } from "./BenchChrome";
 import Board from "./Board";
-import { COPY, fill } from "./copy";
+import { COPY, fill, type BenchCopy } from "./copy";
 import { LB_COPY } from "./leaderboardCopy";
 
 const fmt = (v: number) => v.toLocaleString("en-US");
@@ -124,26 +124,7 @@ export default function BenchHome({ manifest, lang = "en" }: { manifest: Manifes
             </div>
           </div>
 
-          <div className="gal" data-gallery>
-            <div className="gal__bar rv">
-              <div className="gal__cats" role="group" aria-label={c.ds.catsAria} data-gcats></div>
-              <div className="gal__filters">
-                <label className="select">{c.ds.language} <select data-gf="lang"></select></label>
-                <label className="select">{c.ds.source} <select data-gf="fmt"></select></label>
-                <label className="select">{c.ds.contains} <select data-gf="has"></select></label>
-                <button className="gal__reset" type="button" data-greset hidden>{c.ds.reset}</button>
-              </div>
-            </div>
-            <p className="gal__count" aria-live="polite" data-gcount></p>
-            <ul className="gal__grid" data-ggrid></ul>
-            <div className="gal__empty" data-gempty hidden>
-              <p>{c.ds.none}</p>
-              <button className="btn btn--sm" type="button" data-greset><span className="btn__sq" aria-hidden="true"></span>{c.ds.resetAll}</button>
-            </div>
-            <div className="gal__more"><a className="btn--ghost" href="#dataset" data-gmore>
-              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h10" fill="none" stroke="currentColor" strokeWidth="1.4"/></svg>
-              {c.ds.more}</a></div>
-          </div>
+          <Gallery c={c} more={localePath(lang, "/dataset")} />
         </section>
 
         {/* ===== N.03 Evaluation dimensions ===== */}
@@ -408,11 +389,38 @@ export default function BenchHome({ manifest, lang = "en" }: { manifest: Manifes
           </div>
         </section>
       </main>
-
-      {/* ===== Footer ===== */}
-      <BenchFooter c={c} at="" />
       <BenchMotion data={data} words={c.script} />
     </div>
+    <PaiFooterBar lang={lang} />
     </>
+  );
+}
+
+const plus = <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h10" fill="none" stroke="currentColor" strokeWidth="1.4"/></svg>;
+
+/** The dataset gallery, filled by BenchMotion from the page list. `more`: where "Show more pages" goes (the dataset
+ * page); without it the button loads the next `step` cards in place, as on the dataset page itself. */
+export function Gallery({ c, more, step }: { c: BenchCopy; more?: string; step?: number }) {
+  return (
+    <div className="gal" data-gallery data-gstep={step}>
+      <div className="gal__bar rv">
+        <div className="gal__cats" role="group" aria-label={c.ds.catsAria} data-gcats></div>
+        <div className="gal__filters">
+          <label className="select">{c.ds.language} <select data-gf="lang"></select></label>
+          <label className="select">{c.ds.source} <select data-gf="fmt"></select></label>
+          <label className="select">{c.ds.contains} <select data-gf="has"></select></label>
+          <button className="gal__reset" type="button" data-greset hidden>{c.ds.reset}</button>
+        </div>
+      </div>
+      <p className="gal__count" aria-live="polite" data-gcount></p>
+      <ul className="gal__grid" data-ggrid></ul>
+      <div className="gal__empty" data-gempty hidden>
+        <p>{c.ds.none}</p>
+        <button className="btn btn--sm" type="button" data-greset><span className="btn__sq" aria-hidden="true"></span>{c.ds.resetAll}</button>
+      </div>
+      <div className="gal__more">{more
+        ? <a className="btn--ghost" href={more} data-gmore>{plus}{c.ds.more}</a>
+        : <button className="btn--ghost" type="button" data-gmore>{plus}{c.ds.more}</button>}</div>
+    </div>
   );
 }

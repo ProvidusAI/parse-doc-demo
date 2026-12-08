@@ -610,22 +610,6 @@ pre.code { margin: 0; font-family: var(--font-mono); font-size: 12.5px; line-hei
 .closing p { margin: 0 auto 28px; max-width: 56ch; font-size: var(--font-size-lg); line-height: 1.45; color: var(--color-text-primary); }
 
 /* ---------- Footer ---------- */
-footer.container { padding-top: 64px; }   /* room between the page and its footer */
-.foot { border: 1px solid var(--color-border); display: grid; grid-template-columns: 1.6fr 1fr 1fr; }
-.foot > div { padding: 28px; border-inline-end: 1px solid var(--color-border); }
-.foot > div:last-child { border-inline-end: 0; }
-.foot h4 { margin: 0 0 16px; font-family: var(--font-mono); font-weight: 400; font-size: 11px; text-transform: uppercase; color: var(--color-text-secondary); }
-.foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-.foot li a { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; font-size: 14px; color: var(--color-text-tertiary); transition: color var(--dur-fast) ease; }
-@media (hover: hover) and (pointer: fine) { .foot li a:hover { color: var(--color-accent-strong); } }
-/* the ProvidusAI wordmark: three pieces placed as in its Figma frame (same as providusai.css) */
-.wordmark { position: relative; width: min(100%, 434.2px); aspect-ratio: 434.2 / 86.245; margin-top: 40px; }
-.wordmark img { position: absolute; max-width: none; }
-.wordmark__mark { left: 0; top: -1.15%; width: 72.28%; height: auto; }
-.wordmark__div { left: 79.85%; top: 8.13%; height: 81.64%; width: auto; }
-.wordmark__ai { left: 87.09%; top: 26.75%; width: 11.75%; height: auto; }
-.foot__lede { margin: 0; font-size: 15px; line-height: 1.45; color: var(--color-text-primary); max-width: 44ch; }
-.legal { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 40px 0 32px; font-size: 12px; color: var(--color-text-secondary); }
 
 /* ---------- Scroll reveal ---------- */
 .rv { opacity: 0; transform: translateY(14px); transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out); transition-delay: calc(var(--d, 0) * 70ms); }
@@ -654,8 +638,6 @@ footer.container { padding-top: 64px; }   /* room between the page and its foote
   .feat { grid-template-columns: 1fr; }
   .feat > div { border-inline-end: 0; border-bottom: 1px solid var(--color-border-dark); min-height: 180px; }
   .head { flex-direction: column; }
-  .foot { grid-template-columns: 1fr 1fr; }
-  .foot > div:first-child { grid-column: span 2; border-inline-end: 0; border-bottom: 1px solid var(--color-border); }
   .chart__plot { height: 240px; }
 }
 /* narrower screens: logo and Try DocAI keep only their icons so the bar fits on one row */
@@ -689,9 +671,6 @@ footer.container { padding-top: 64px; }   /* room between the page and its foote
   .band__scroll { display: none; }
   .diag__src, .diag__out { width: 44%; }
   .diag__core { top: 220px; }
-  .foot { grid-template-columns: 1fr; }
-  .foot > div:first-child { grid-column: auto; }
-  .foot > div { border-inline-end: 0; border-bottom: 1px solid var(--color-border); }
 }
 
 /* ---------- Reduced motion: keep opacity/colour, drop movement ---------- */

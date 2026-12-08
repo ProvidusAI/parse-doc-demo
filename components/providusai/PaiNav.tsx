@@ -1,6 +1,6 @@
 import { Archivo } from "next/font/google";
 import type { UiLang } from "@/lib/i18n";
-import { BENCH, localePath } from "@/lib/locale";
+import { BENCH, HOME, localePath } from "@/lib/locale";
 import LangSwitch from "../bench/LangSwitch";
 import { WORKFLOWS } from "../bench/workflowData";
 import { geist, geistMono } from "../bench/fonts";
@@ -34,7 +34,7 @@ export default function PaiNav({ lang, at, other, current }: { lang: UiLang; at:
     { name: n.allIndustries, href: localePath(lang, "/industries") },
   ];
   const resources = [
-    { name: n.datasets, href: `${BENCH[lang]}#dataset` },
+    { name: n.datasets, href: localePath(lang, "/dataset") },
     { name: n.docs, href: DOCS, out: true },
   ];
   const links = [
@@ -113,6 +113,56 @@ export function PaiNavBar({ overlay, ...props }: React.ComponentProps<typeof Pai
     <div className={`pai pai-bar${overlay ? "" : " pai-bar--space"} ${paiFonts}`} lang={props.lang} dir={PAI[props.lang].dir}>
       <PaiNav {...props} />
       <PaiMotion />
+    </div>
+  );
+}
+
+/** The ProvidusAI footer, on every page of the site. `at` is the ProvidusAI homepage's address ("" on that page). */
+export function PaiFooter({ lang, at }: { lang: UiLang; at: string }) {
+  const c = PAI[lang];
+  const n = c.nav;
+  return (
+    <footer className="container">
+      <div className="foot">
+        <div>
+          <p className="foot__lede">{c.foot.lede}</p>
+          <div className="wordmark" dir="ltr" role="img" aria-label="ProvidusAI">
+            <img className="wordmark__mark" src={`${A}/foot-wordmark.png`} alt="" width="313.837" height="84.56" />
+            <img className="wordmark__div" src={`${A}/foot-divider.svg`} alt="" width="2.67885" height="70.412" />
+            <img className="wordmark__ai" src={`${A}/foot-ai.svg`} alt="" width="51.0334" height="38.4715" />
+          </div>
+        </div>
+        <div>
+          <h4>{c.foot.platform}</h4>
+          <ul>
+            {c.modules.map(([name]) => <li key={name}><a href={`${at}#how`}>{name}</a></li>)}
+            <li><a href={localePath(lang, "/industries")}>{n.industries}</a></li>
+            <li><a href={`${at}#compare`}>{c.foot.compare}</a></li>
+            <li><a href={BENCH[lang]}>{n.benchmark}</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>{c.foot.providus}</h4>
+          <ul>
+            <li><a href={localePath(lang, "/pricing")}>{n.pricing}</a></li>
+            <li><a href={localePath(lang, "/case-studies")}>{n.caseStudies}</a></li>
+            <li><a href={localePath(lang, "/blogs")}>{c.foot.blog}</a></li>
+            <li><a href={DOCS} target="_blank" rel="noopener">{n.docs} <Out /></a></li>
+            <li><a href="https://platform.providus.ai/" target="_blank" rel="noopener">{c.foot.tryDocai} <Out /></a></li>
+            <li><a href={`${at}#contact`}>{c.foot.talk} <Out /></a></li>
+          </ul>
+        </div>
+      </div>
+      <div className="legal"><span dir="ltr">{c.foot.copyright}</span><span>{c.foot.note}</span></div>
+    </footer>
+  );
+}
+
+/** The footer on its own, for the site's other pages, in its .pai scope and fonts. */
+export function PaiFooterBar({ lang }: { lang: UiLang }) {
+  return (
+    <div className={`pai ${paiFonts}`} lang={lang} dir={PAI[lang].dir}>
+      <PaiFooter lang={lang} at={HOME[lang]} />
     </div>
   );
 }
