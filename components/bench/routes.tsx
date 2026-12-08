@@ -3,8 +3,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { UiLang } from "@/lib/i18n";
 import { localePath } from "@/lib/locale";
+import { pageSeo, SITE_URL } from "@/lib/seo";
+import { benchData } from "@/lib/bench";
 import { loadManifest, loadResult } from "@/lib/manifest";
 import type { ShowcaseResult } from "@/lib/types";
+import BenchHome from "./BenchHome";
 import BenchPage from "./BenchPage";
 import { LB_COPY } from "./leaderboardCopy";
 import LeaderboardPage from "./LeaderboardPage";
@@ -13,9 +16,13 @@ import { Integrations, WorkflowPage, WorkflowsHub } from "./Workflows";
 import { INT_COPY, WF_COPY, WORKFLOWS, workflow } from "./workflowData";
 
 const other = (lang: UiLang, path: string) => localePath(lang === "en" ? "ar" : "en", path);
-const meta = (title: string, description: string): Metadata => ({ title: `${title} · ProvidusBench`, description, icons: { icon: "/brand/logo-mono.png" } });
+/** A bench page's metadata: its title and lede, with canonical, hreflang and social card for `path`. */
+export const meta = (lang: UiLang, path: string, title: string, description: string): Metadata => ({
+  ...pageSeo(lang, path, `${title} · ProvidusBench`, description),
+  icons: { icon: "/brand/logo-mono.png" },
+});
 
-export const hubMetadata = (lang: UiLang) => meta(WF_COPY[lang].hub.label, WF_COPY[lang].hub.lede);
+export const hubMetadata = (lang: UiLang) => meta(lang, "/industries", WF_COPY[lang].hub.label, WF_COPY[lang].hub.lede);
 
 export async function HubRoute({ lang }: { lang: UiLang }) {
   const manifest = await loadManifest();
@@ -30,7 +37,7 @@ export const workflowParams = () => WORKFLOWS.map((w) => ({ slug: w.slug }));
 
 export function workflowMetadata(lang: UiLang, slug: string): Metadata {
   const w = workflow(slug);
-  return w ? meta(w[lang].name, w[lang].lede) : {};
+  return w ? meta(lang, `/industries/${slug}`, w[lang].name, w[lang].lede) : {};
 }
 
 export async function WorkflowRoute({ lang, slug }: { lang: UiLang; slug: string }) {
@@ -58,7 +65,7 @@ export const caseStats = (r: ShowcaseResult): CaseStats => ({
   fields: (r.schema?.fields ?? []).map((f) => f.name),
 });
 
-export const integrationsMetadata = (lang: UiLang) => meta(INT_COPY[lang].label, INT_COPY[lang].lede);
+export const integrationsMetadata = (lang: UiLang) => meta(lang, "/integrations", INT_COPY[lang].label, INT_COPY[lang].lede);
 
 export async function IntegrationsRoute({ lang }: { lang: UiLang }) {
   return (
@@ -68,12 +75,50 @@ export async function IntegrationsRoute({ lang }: { lang: UiLang }) {
   );
 }
 
-export const leaderboardMetadata = (lang: UiLang) => meta(LB_COPY[lang].page.label, LB_COPY[lang].page.lede);
+export const leaderboardMetadata = (lang: UiLang) => meta(lang, "/leaderboard", LB_COPY[lang].page.label, LB_COPY[lang].page.lede);
 
 export async function LeaderboardRoute({ lang }: { lang: UiLang }) {
   return (
     <BenchPage lang={lang} manifest={await loadManifest()} other={other(lang, "/leaderboard")} current="leaderboard">
       <LeaderboardPage lang={lang} />
     </BenchPage>
+  );
+}
+
+const BENCH_HOME = {
+  en: {
+    title: "ProvidusBench — The benchmark for document parsing performance",
+    description: "Compare document parsing systems across accuracy, structure, speed and cost on real Arabic and English pages.",
+  },
+  ar: {
+    title: "ProvidusBench — المعيار المرجعي لأداء تحليل المستندات",
+    description: "قارن أنظمة تحليل المستندات من حيث الدقة والبنية والسرعة والتكلفة على صفحات عربية وإنجليزية حقيقية.",
+  },
+};
+
+export const benchHomeMetadata = (lang: UiLang): Metadata => ({
+  ...pageSeo(lang, "/benchmarks", BENCH_HOME[lang].title, BENCH_HOME[lang].description),
+  icons: { icon: "/brand/logo-mono.png" },
+});
+
+/** The ProvidusBench page, with schema.org Dataset markup for the corpus (Google Dataset Search reads it). */
+export async function BenchHomeRoute({ lang }: { lang: UiLang }) {
+  const manifest = await loadManifest();
+  const data = benchData(manifest, lang);
+  const dataset = {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    name: "ProvidusBench",
+    description: `${data.pages.length} real Arabic and English document pages in ${data.categories.length} categories, each with its document parser output (layout, text, tables and fields), used to compare document parsing systems on accuracy, structure, speed and cost.`,
+    url: `${SITE_URL}${localePath(lang, "/benchmarks")}`,
+    inLanguage: ["ar", "en"],
+    isAccessibleForFree: true,
+    creator: { "@type": "Organization", name: "ProvidusAI", url: SITE_URL },
+  };
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dataset).replace(/</g, "\\u003c") }} />
+      <BenchHome lang={lang} manifest={manifest} />
+    </>
   );
 }

@@ -4,6 +4,8 @@ import type { NextConfig } from "next";
 const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // two root layouts (app/(en) and app/ar), so the 404 for unmatched addresses is app/global-not-found.tsx
+  experimental: { globalNotFound: true },
   // dev only: let phones and laptops on the office Wi-Fi open `next dev` by this PC's address. Without it Next blocks
   // its dev connection for any host but localhost and the page never turns interactive (nothing clicks). The ngrok
   // domain is the shared preview link for reviewers.
@@ -35,6 +37,9 @@ const config: NextConfig = {
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          // Only Vercel's production build may be indexed. Staging, PR previews (custom domains get no automatic
+          // noindex from Vercel) and the office Docker build would otherwise be indexed as copies of the site.
+          ...(process.env.VERCEL_ENV === "production" ? [] : [{ key: "X-Robots-Tag", value: "noindex" }]),
         ],
       },
       // page files from disk: Next's default is max-age=0, which re-checks ~1000 thumbnails on every visit. Not
