@@ -482,7 +482,6 @@ export function initBench(D: BenchData, L: BenchCopy["script"]) {
     // Section copy follows the data, so the numbers can't drift from the gallery.
     $$("[data-gtotal]").forEach((el) => (el.textContent = fmtN(pages.length)));
     $$("[data-gcatn]").forEach((el) => (el.textContent = D.categories.length));
-    $$("[data-gfull]").forEach((el) => (el.href = `${D.base}${L.datasetHref}`));
 
     const opts = (all, items) => `<option value="-1">${all}</option>` + items.map(([v, label, n]) => `<option value="${v}">${esc(label)} (${fmtN(n)})</option>`).join("");
     sel.lang.innerHTML = opts(L.allLangs, LANG.map((l, i) => [i, l, pages.filter((p) => p.lang === i).length]));

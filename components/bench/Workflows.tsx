@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { categoryLabel, pageLabel, t, type UiLang } from "@/lib/i18n";
-import { localePath } from "@/lib/locale";
+import { HOME, localePath } from "@/lib/locale";
 import type { Manifest, PageSummary } from "@/lib/types";
 import IndustrySearch, { type SearchEntry } from "./IndustrySearch";
 import { CASE_COPY, CASE_KEYS, CASES, SEARCH_COPY, type CaseStats } from "./useCases";
@@ -288,7 +288,7 @@ export function Integrations({ lang }: { lang: UiLang }) {
             <p className="hero__lede">{c.lede}</p>
             <div className="hero__ctas">
               <a className="btn" href="https://docs.providus.ai/introduction" target="_blank" rel="noopener"><span className="btn__sq" aria-hidden="true"></span>{c.docs}</a>
-              <a className="btn--ghost" href="https://providus.ai/#cta-contact" target="_blank" rel="noopener">{arrow}{c.talk}</a>
+              <a className="btn--ghost" href={`${HOME[lang]}#contact`}>{arrow}{c.talk}</a>
             </div>
           </div>
         </div>
@@ -313,7 +313,7 @@ export function Integrations({ lang }: { lang: UiLang }) {
           <div><h3>{c.api}</h3><p>{c.apiNote}</p></div>
           <div className="hero__ctas">
             <a className="btn" href="https://docs.providus.ai/introduction" target="_blank" rel="noopener"><span className="btn__sq" aria-hidden="true"></span>{c.docs}</a>
-            <span className="wf-api__ask">{c.ask} <a href="https://providus.ai/#cta-contact" target="_blank" rel="noopener">{c.talk} ↗</a></span>
+            <span className="wf-api__ask">{c.ask} <a href={`${HOME[lang]}#contact`}>{c.talk} ↗</a></span>
           </div>
         </div>
       </section>

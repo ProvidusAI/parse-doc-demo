@@ -50,13 +50,19 @@ export default function PaiNav({ lang, at, other, current }: { lang: UiLang; at:
       ? <a href={m.href} target="_blank" rel="noopener">{m.name} <Out /></a>
       : <a href={m.href}>{m.name}</a>}</li>)}</ul>
   );
-  // `on`: you're on one of the menu's pages, so its trigger is highlighted like the current tab
-  const drop = (id: string, label: string, items: Item[], on?: boolean) => (
+  // `on`: you're on one of the menu's pages, so its trigger is highlighted like the current tab. With `href` the
+  // trigger is a link there (pointing or tabbing to it still opens the menu); without, a button that opens the menu.
+  const drop = (id: string, label: string, items: Item[], on?: boolean, href?: string) => {
+    const cls = `nav__trig${on ? " is-current" : ""}`;
+    return (
     <li className="nav__drop">
-      <button className={`nav__trig${on ? " is-current" : ""}`} type="button" aria-expanded="false" aria-controls={id}>{label}<Chev /></button>
+      {href
+        ? <a className={cls} href={href} aria-expanded="false" aria-controls={id}>{label}<Chev /></a>
+        : <button className={cls} type="button" aria-expanded="false" aria-controls={id}>{label}<Chev /></button>}
       <div className="nav__menu" id={id}>{list(items)}</div>
     </li>
-  );
+    );
+  };
   const own = lang === "en" ? <span aria-current="true">EN</span> : <span aria-current="true" lang="ar">عربي</span>;
   const swap = lang === "en" ? <LangSwitch href={other} lang="ar" label="عربي" /> : <LangSwitch href={other} lang="en" label="EN" />;
   const Lang = () => <div className="nav__lang" role="group" aria-label={n.lang}>{lang === "en" ? <>{own}{swap}</> : <>{swap}{own}</>}</div>;
@@ -73,7 +79,7 @@ export default function PaiNav({ lang, at, other, current }: { lang: UiLang; at:
           <nav aria-label={n.primary} className="nav__links-wrap">
             <ul className="nav__links">
               <li>{item(links[0], "nav__link")}</li>
-              {drop("menu-industries", n.industries, industries, current === "industries")}
+              {drop("menu-industries", n.industries, industries, current === "industries", localePath(lang, "/industries"))}
               <li>{item(links[1], "nav__link")}</li>
               {drop("menu-resources", n.resources, resources)}
             </ul>

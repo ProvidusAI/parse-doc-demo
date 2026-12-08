@@ -122,7 +122,6 @@ export default function BenchHome({ manifest, lang = "en" }: { manifest: Manifes
               <h2 className="h2" id="ds-h" data-scramble><span className="ln">{c.ds.h2[0]}</span><span className="ln">{c.ds.h2[1]}</span></h2>
               <p className="sub rv">{c.ds.sub[0]}<span data-gtotal>{fmt(pages)}</span>{c.ds.sub[1]}<span data-gcatn>{cats}</span>{c.ds.sub[2]}</p>
             </div>
-            <a className="btn btn--sm rv" href={c.script.datasetHref} data-gfull><span className="btn__sq" aria-hidden="true"></span>{c.ds.full}</a>
           </div>
 
           <div className="gal" data-gallery>
@@ -431,7 +430,7 @@ export default function BenchHome({ manifest, lang = "en" }: { manifest: Manifes
                 <p>{c.closing.p}</p>
                 <div className="closing__ctas">
                   <a className="btn" href="https://platform.providus.ai/" target="_blank" rel="noopener"><span className="btn__sq" aria-hidden="true"></span>{c.closing.try}</a>
-                  <a className="btn--ghost" href="https://providus.ai/#cta-contact" target="_blank" rel="noopener">
+                  <a className="btn--ghost" href={`${HOME[lang]}#contact`}>
                     <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" strokeWidth="1.4"/></svg>
                     {c.closing.talk}</a>
                 </div>

@@ -1,5 +1,5 @@
 import type { UiLang } from "@/lib/i18n";
-import { localePath } from "@/lib/locale";
+import { HOME, localePath } from "@/lib/locale";
 import type { BenchCopy } from "./copy";
 import "./bench.css";
 
@@ -49,7 +49,7 @@ export function BenchFooter({ c, at }: Props) {
             <li><a href={localePath(c.lang, "/blogs")}>{f.blog}</a></li>
             <li><a href="https://docs.providus.ai/introduction" target="_blank" rel="noopener">{f.docs} ↗</a></li>
             <li><a href="https://platform.providus.ai/" target="_blank" rel="noopener">{f.try} ↗</a></li>
-            <li><a href="https://providus.ai/#cta-contact" target="_blank" rel="noopener">{f.talk} ↗</a></li>
+            <li><a href={`${HOME[c.lang]}#contact`}>{f.talk} ↗</a></li>
           </ul>
         </div>
       </div>

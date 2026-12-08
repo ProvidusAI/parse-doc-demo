@@ -147,7 +147,7 @@ export function Pricing({ lang }: { lang: UiLang }) {
             <p className="lp-plan__price"><b>{plan.price}</b> <span>{plan.priceNote}</span></p>
             <p className="lp-plan__sum">{plan.summary}</p>
             <ul className="lp-plan__list">{plan.features.map((f) => <li key={f}>{f}</li>)}</ul>
-            <a className={plan.featured ? "btn" : "btn--ghost"} href={plan.cta.href} target="_blank" rel="noopener">
+            <a className={plan.featured ? "btn" : "btn--ghost"} href={plan.cta.href} {...(plan.cta.href.startsWith("/") ? {} : { target: "_blank", rel: "noopener" })}>
               {plan.featured ? <span className="btn__sq" aria-hidden="true"></span> : arrow}{plan.cta.label}
             </a>
           </div>

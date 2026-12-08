@@ -293,7 +293,12 @@ export function initNav(root: HTMLElement): () => void {
   const shut = (keep?: Element) => drops.forEach((d) => { if (d !== keep) trig(d).setAttribute("aria-expanded", "false"); });
   drops.forEach((d) => {
     const b = trig(d);
-    on(b, "click", () => { const open = b.getAttribute("aria-expanded") !== "true"; shut(d); b.setAttribute("aria-expanded", String(open)); });
+    if (b.tagName === "A") {
+      // a link trigger goes to its page on click; tabbing onto it opens the menu, so the menu's links come next
+      on(b, "focus", () => { shut(d); b.setAttribute("aria-expanded", "true"); });
+    } else {
+      on(b, "click", () => { const open = b.getAttribute("aria-expanded") !== "true"; shut(d); b.setAttribute("aria-expanded", String(open)); });
+    }
     if (canHover) {
       on(d, "mouseenter", () => { shut(d); b.setAttribute("aria-expanded", "true"); });
       on(d, "mouseleave", () => b.setAttribute("aria-expanded", "false"));
@@ -308,7 +313,7 @@ export function initNav(root: HTMLElement): () => void {
     on(document, "click", (e: MouseEvent) => { if (!(e.target as Element).closest(".nav__drop")) shut(); });
     on(document, "keydown", (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
-      const open = $<HTMLButtonElement>('.nav__trig[aria-expanded="true"]');
+      const open = $<HTMLElement>('.nav__trig[aria-expanded="true"]');
       if (open) { shut(); open.focus(); } else if (!panel.hidden) { setPanel(false); burger.focus(); }
     });
     const wide = matchMedia("(min-width: 1081px)");
