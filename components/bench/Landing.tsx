@@ -194,7 +194,9 @@ export function Pricing({ lang }: { lang: UiLang }) {
         <nav className="lp-links" aria-label={p.links.title}>
           <span>{p.links.title}</span>
           {p.links.items.map(([l, href]) => (
-            <a key={href} className="chip" href={href.startsWith("/") ? localePath(lang, href) : href} {...(href.startsWith("/") ? {} : { target: "_blank", rel: "noopener" })}>{l}</a>
+            // an item without an address shows as a plain chip, not a link
+            !href ? <a key={l} className="chip">{l}</a>
+              : <a key={l} className="chip" href={href.startsWith("/") ? localePath(lang, href) : href} {...(href.startsWith("/") ? {} : { target: "_blank", rel: "noopener" })}>{l}</a>
           ))}
         </nav>
       </section>

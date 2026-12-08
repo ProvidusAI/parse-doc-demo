@@ -1,8 +1,8 @@
 import type { CSSProperties } from "react";
 import type { UiLang } from "@/lib/i18n";
-import { localePath } from "@/lib/locale";
+import { BENCH, HOME, localePath } from "@/lib/locale";
 import PaiMotion from "./PaiMotion";
-import PaiNav, { A, DOCS, Sq, paiFonts } from "./PaiNav";
+import PaiNav, { A, DOCS, Out, Sq, paiFonts } from "./PaiNav";
 import { PAI, type Mark } from "./copy";
 import "./providusai.css";
 
@@ -27,7 +27,6 @@ const CLIENTS: [string, string][] = [
 
 const d = (n: number) => ({ "--d": n }) as CSSProperties;
 const i = (n: number) => ({ "--i": n }) as CSSProperties;
-const Out = () => <img className="foot__out" src={`${A}/arrow-out.svg`} alt="" width="10" height="10" />;
 const Corners = () => <path className="cn" d="M6 18V6h12M282 6h12v12M6 152v12h12M282 164h12v-12" />;
 const Brk = () => (
   <>
@@ -52,13 +51,13 @@ function Verdict({ mark: [kind, text] }: { mark: Mark }) {
   );
 }
 
-/** The ProvidusAI homepage (Figma "Homepage - Providus AI"; behaviour from its HTML prototype), at /providus-ai and
- * /ar/providus-ai. Everything is scoped under .pai (providusai.css); PaiMotion starts the globe, typing line,
+/** The ProvidusAI homepage (Figma "Homepage - Providus AI"; behaviour from its HTML prototype), at / and
+ * /ar. Everything is scoped under .pai (providusai.css); PaiMotion starts the globe, typing line,
  * reveals, menus, tabs and form once the page is in the browser. `pages` / `cats` are the dataset's live counts. */
 export default function ProvidusAiHome({ lang, pages, cats }: { lang: UiLang; pages: number; cats: number }) {
   const c = PAI[lang];
   const n = c.nav;
-  const home = localePath(lang, "/");
+  const home = BENCH[lang];
   const fill = (s: string) => s.replace("{pages}", pages.toLocaleString("en-US")).replace("{cats}", String(cats));
   const modules = c.modules.map(([name, desc]) => ({ name, desc, href: "#how" }));
   const posts = [
@@ -73,7 +72,7 @@ export default function ProvidusAiHome({ lang, pages, cats }: { lang: UiLang; pa
       <noscript><style>{".pai.js .rv { opacity: 1; transform: none; }"}</style></noscript>
       <a className="skip-link" href="#main">{c.skip}</a>
 
-      <PaiNav lang={lang} at="" other={lang === "en" ? `/ar${A}` : A} />
+      <PaiNav lang={lang} at="" other={HOME[lang === "en" ? "ar" : "en"]} />
 
       <main id="main">
         {/* HERO */}
@@ -375,8 +374,8 @@ export default function ProvidusAiHome({ lang, pages, cats }: { lang: UiLang; pa
               <li><a href={localePath(lang, "/pricing")}>{n.pricing}</a></li>
               <li><a href={localePath(lang, "/case-studies")}>{n.caseStudies}</a></li>
               <li><a href={localePath(lang, "/blogs")}>{c.foot.blog}</a></li>
-              <li><a href={DOCS}>{n.docs} <Out /></a></li>
-              <li><a href="https://platform.providus.ai/">{c.foot.tryDocai} <Out /></a></li>
+              <li><a href={DOCS} target="_blank" rel="noopener">{n.docs} <Out /></a></li>
+              <li><a href="https://platform.providus.ai/" target="_blank" rel="noopener">{c.foot.tryDocai} <Out /></a></li>
               <li><a href="#contact">{c.foot.talk} <Out /></a></li>
             </ul>
           </div>

@@ -1,5 +1,5 @@
 import { t, type UiLang } from "@/lib/i18n";
-import { localePath } from "@/lib/locale";
+import { HOME, localePath } from "@/lib/locale";
 import { PaiNavBar } from "./providusai/PaiNav";
 import styles from "./Shell.module.css";
 
@@ -7,7 +7,7 @@ import styles from "./Shell.module.css";
 export default function Shell({ lang, path, children }: { lang: UiLang; path: string; children: React.ReactNode }) {
   return (
     <div className={styles.root} lang={lang} dir={lang === "ar" ? "rtl" : "ltr"}>
-      <PaiNavBar lang={lang} at={localePath(lang, "/providus-ai")} other={localePath(lang === "en" ? "ar" : "en", path)} current={path === "/methodology" ? "benchmarks" : undefined} />
+      <PaiNavBar lang={lang} at={HOME[lang]} other={localePath(lang === "en" ? "ar" : "en", path)} current={path === "/methodology" ? "benchmarks" : undefined} />
       <main className={styles.main}>{children}</main>
       <footer className={styles.foot}>
         <div className={styles.in}>

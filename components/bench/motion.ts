@@ -620,6 +620,7 @@ export function initBench(D: BenchData, L: BenchCopy["script"]) {
     let rendered = 0;
     function render(append) {
       const list = pages.filter((p) => match(p));
+      grid.ids = list.map((p) => p.id);   // the pop-up steps through every match, not only the cards on show
       const upto = Math.min(state.shown, list.length);
       if (!append) { grid.innerHTML = ""; rendered = 0; }
       grid.insertAdjacentHTML("beforeend", list.slice(rendered, upto).map((p, k) => card(p, Math.min(k, 20))).join(""));
@@ -654,11 +655,6 @@ export function initBench(D: BenchData, L: BenchCopy["script"]) {
       refresh();
       $('[data-gcat="-1"]', cats).focus();
     }));
-    more.addEventListener("click", () => {
-      state.shown += STEP;
-      const first = render(true);
-      if (more.parentElement.hidden && first) $("a", first).focus();   // keep keyboard users in place
-    });
     grid.addEventListener("error", (e) => { if (e.target.tagName === "IMG") e.target.classList.add("is-broken"); }, true);
 
     refresh();

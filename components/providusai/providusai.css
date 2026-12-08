@@ -132,7 +132,7 @@ html:has(.pai) { scroll-padding-top: 96px; }
 .nav__link, .nav__trig { display: inline-flex; align-items: center; gap: var(--space-6); min-height: var(--control-h-sm); padding: 0 var(--space-9); background: transparent; border: 0; border-radius: var(--radius-control); font: inherit; font-size: var(--font-size-2xl); color: var(--color-text-on-dark); cursor: pointer; transition: background-color var(--motion-duration-instant) ease, color var(--motion-duration-instant) ease; }
 .nav__chev { display: grid; place-items: center; width: 16px; height: 16px; background: var(--color-accent); color: var(--color-text-inverse); flex: none; transition: transform var(--motion-duration-fast) var(--ease-out); }
 .nav__chev img { width: 9px; height: 9px; }
-.nav__link[aria-current="page"], .nav__trig[aria-expanded="true"] { color: var(--color-text-inverse); background: var(--color-surface-chip-dark); }
+.nav__link[aria-current="page"], .nav__trig.is-current, .nav__trig[aria-expanded="true"] { color: var(--color-text-inverse); background: var(--color-surface-chip-dark); }
 .nav__trig[aria-expanded="true"] .nav__chev { transform: rotate(180deg); }
 .nav__link:active, .nav__trig:active { background: var(--color-surface-chip-dark); }
 .nav__link:focus-visible, .nav__trig:focus-visible, .nav__logo:focus-visible, .nav__lang a:focus-visible, .nav__burger:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
@@ -146,6 +146,8 @@ html:has(.pai) { scroll-padding-top: 96px; }
 .nav__menu ul { display: grid; gap: var(--space-1); padding: 0; margin: 0; list-style: none; }
 .nav__menu--cols ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .nav__menu a { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-9) var(--space-10); border-radius: var(--radius-control); color: var(--color-text-secondary); font-size: var(--font-size-2xl); white-space: nowrap; transition: background-color var(--motion-duration-instant) ease; }
+.nav__menu a:has(.out) { flex-direction: row; align-items: center; gap: var(--space-4); }
+.nav__panel .out { filter: invert(1); } /* the arrow is drawn dark; the phone menu is dark */
 .nav__menu a small { font-size: var(--font-size-lg); color: var(--color-text-tertiary); }
 .nav__menu a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -2px; }
 .nav__menu a:active { background: var(--color-border-strong); }
@@ -424,7 +426,8 @@ textarea.input { min-height: 128px; resize: vertical; line-height: var(--line-he
 /* ============================================================
    FOOTER
    ============================================================ */
-.foot { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr); border: 1px solid var(--color-border-strong); border-top: 0; }
+footer.container { padding-top: var(--space-16); }   /* room above the footer box, as on the ProvidusBench page */
+.foot { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr); border: 1px solid var(--color-border-strong); }
 .foot > div { padding: var(--space-14); border-inline-end: 1px solid var(--color-border-strong); }
 .foot > div:last-child { border-inline-end: 0; }
 .foot > div:first-child { display: flex; flex-direction: column; }
@@ -439,8 +442,8 @@ textarea.input { min-height: 128px; resize: vertical; line-height: var(--line-he
 .foot h4 { margin-bottom: var(--space-12); font-family: var(--font-family-mono); font-size: var(--font-size-lg); font-weight: 400; text-transform: uppercase; color: var(--color-text-tertiary); }
 .foot ul { display: grid; gap: var(--space-6); }
 .foot li a { display: inline-flex; align-items: center; gap: var(--space-4); min-height: 32px; font-size: var(--font-size-4xl); color: var(--color-text-secondary); transition: color var(--motion-duration-instant) ease; }
-.foot__out { transition: transform var(--motion-duration-instant) var(--ease-out); }
-@media (hover: hover) and (pointer: fine) { .foot li a:hover { color: var(--color-surface-strong); } .foot li a:hover .foot__out { transform: translate(2px, -2px); } }
+.out { transition: transform var(--motion-duration-instant) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .foot li a:hover { color: var(--color-surface-strong); } .foot li a:hover .out { transform: translate(2px, -2px); } }
 .foot li a:focus-visible { outline-offset: 2px; }
 .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-9); padding: var(--space-17) 0; font-size: var(--font-size-xl); color: var(--color-text-tertiary); }
 @media (max-width: 900px) { .foot { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .foot > div:first-child { grid-column: 1 / -1; border-inline-end: 0; border-bottom: 1px solid var(--color-border-strong); } .foot > div { padding: var(--space-13) var(--space-12); } .legal { padding: var(--space-15) 0; } }

@@ -152,7 +152,7 @@ const en = {
     links: {
       title: "Keep reading",
       items: [
-        ["What each module does", "https://providus.ai/modules"],
+        ["What each module does", ""],   // no address yet: the team will pick where it goes
         ["API reference", DOCS_URL],
         ["Case studies", "/case-studies"],
       ] as [string, string][],
@@ -316,7 +316,7 @@ const ar: LandingCopy = {
     links: {
       title: "تابع القراءة",
       items: [
-        ["ما تفعله كل وحدة", "https://providus.ai/modules"],
+        ["ما تفعله كل وحدة", ""],   // no address yet: the team will pick where it goes
         ["مرجع API", DOCS_URL],
         ["دراسات الحالة", "/case-studies"],
       ],

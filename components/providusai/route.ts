@@ -7,7 +7,7 @@ import { PAI } from "./copy";
 export const paiMetadata = (lang: UiLang): Metadata => ({
   title: PAI[lang].meta.title,
   description: PAI[lang].meta.description,
-  alternates: { languages: { en: "/providus-ai", ar: "/ar/providus-ai" } },
+  alternates: { languages: { en: "/", ar: "/ar" } },
 });
 
 /** The dataset's live page and category counts, for the Learn More card about ProvidusBench. */

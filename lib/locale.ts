@@ -12,8 +12,11 @@ export function landingLang(country: string | null | undefined, saved: string | 
   return country && GCC.has(country.toUpperCase()) ? "ar" : "en";
 }
 
-/** Home page of each language. */
+/** Home page of each language (the ProvidusAI homepage). */
 export const HOME: Record<UiLang, string> = { en: "/", ar: "/ar" };
+
+/** The ProvidusBench page of each language. */
+export const BENCH: Record<UiLang, string> = { en: "/benchmarks", ar: "/ar/benchmarks" };
 
 /** The same site page in `lang`: "/dataset" is "/ar/dataset" in Arabic. */
 export function localePath(lang: UiLang, path: string): string {

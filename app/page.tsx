@@ -1,13 +1,8 @@
-import type { Metadata } from "next";
-import BenchHome from "@/components/bench/BenchHome";
-import { loadManifest } from "@/lib/manifest";
+import ProvidusAiHome from "@/components/providusai/ProvidusAiHome";
+import { paiMetadata, paiCounts } from "@/components/providusai/route";
 
-export const metadata: Metadata = {
-  title: "ProvidusBench — The benchmark for document parsing performance",
-  description: "Compare document parsing systems across accuracy, structure, speed and cost on real Arabic and English pages.",
-  icons: { icon: "/brand/logo-mono.png" },
-};
+export const metadata = paiMetadata("en");
 
-export default async function Home() {
-  return <BenchHome manifest={await loadManifest()} />;
+export default async function Page() {
+  return <ProvidusAiHome lang="en" {...await paiCounts()} />;
 }

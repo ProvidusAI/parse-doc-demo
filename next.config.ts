@@ -16,6 +16,13 @@ const config: NextConfig = {
     const bucket = (process.env.NEXT_PUBLIC_DATA_URL ?? "").replace(/\/+$/, "");
     return bucket ? [{ source: "/showcase/:path*", destination: `${bucket}/:path*` }] : [];
   },
+  // the ProvidusAI homepage moved from /providus-ai to the site root (its images stay in public/providus-ai)
+  async redirects() {
+    return [
+      { source: "/providus-ai", destination: "/", permanent: true },
+      { source: "/ar/providus-ai", destination: "/ar", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { benchData, docThumb } from "@/lib/bench";
 import type { UiLang } from "@/lib/i18n";
-import { localePath } from "@/lib/locale";
+import { BENCH, HOME, localePath } from "@/lib/locale";
 import type { Manifest } from "@/lib/types";
 import BenchMotion from "./BenchMotion";
 import { PaiNavBar } from "../providusai/PaiNav";
@@ -28,7 +28,7 @@ export default function BenchHome({ manifest, lang = "en" }: { manifest: Manifes
   return (
     <>
     {/* the ProvidusAI nav, outside .pb so the two pages' .nav rules don't meet */}
-    <PaiNavBar lang={lang} at={localePath(lang, "/providus-ai")} other={lang === "en" ? "/ar" : "/"} current="benchmarks" overlay />
+    <PaiNavBar lang={lang} at={HOME[lang]} other={BENCH[lang === "en" ? "ar" : "en"]} current="benchmarks" overlay />
     <div className={`pb ${geist.variable} ${geistMono.variable}`} lang={lang} dir={c.dir}>
       <a className="skip-link" href="#main">{c.nav.skip}</a>
 
@@ -141,9 +141,9 @@ export default function BenchHome({ manifest, lang = "en" }: { manifest: Manifes
               <p>{c.ds.none}</p>
               <button className="btn btn--sm" type="button" data-greset><span className="btn__sq" aria-hidden="true"></span>{c.ds.resetAll}</button>
             </div>
-            <div className="gal__more"><button className="btn--ghost" type="button" data-gmore>
+            <div className="gal__more"><a className="btn--ghost" href="#dataset" data-gmore>
               <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h10" fill="none" stroke="currentColor" strokeWidth="1.4"/></svg>
-              {c.ds.more}</button></div>
+              {c.ds.more}</a></div>
           </div>
         </section>
 
