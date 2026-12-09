@@ -4,9 +4,10 @@ import { notFound } from "next/navigation";
 import type { UiLang } from "@/lib/i18n";
 import { localePath } from "@/lib/locale";
 import { loadManifest } from "@/lib/manifest";
-import { blogs, caseStudies } from "./articles";
+import { getPost, getSlugs } from "@/sanity/blog";
+import { caseStudies } from "./articles";
 import BenchPage from "./BenchPage";
-import { Article, Blogs, CaseStudies, Pricing } from "./Landing";
+import { Article, BlogArticle, Blogs, CaseStudies, Pricing } from "./Landing";
 import { LANDING } from "./landingCopy";
 import { meta } from "./routes";
 
@@ -32,21 +33,22 @@ export function caseStudyMetadata(lang: UiLang, slug: string): Metadata {
 }
 export function CaseStudyRoute({ lang, slug }: { lang: UiLang; slug: string }) {
   if (!caseStudies.some((s) => s.slug === slug)) notFound();
-  return <Page lang={lang} path={`/case-studies/${slug}`}><Article lang={lang} kind="case" id={slug} /></Page>;
+  return <Page lang={lang} path={`/case-studies/${slug}`}><Article lang={lang} id={slug} /></Page>;
 }
 
 export const blogsMetadata = (lang: UiLang): Metadata => ({ ...meta(lang, "/blogs", LANDING[lang].hub.blogs.label, LANDING[lang].hub.blogs.lede), ...NOINDEX });
 export const BlogsRoute = ({ lang }: { lang: UiLang }) => <Page lang={lang} path="/blogs"><Blogs lang={lang} /></Page>;
 
-export const blogParams = () => blogs.map((b) => ({ id: b.id }));
-export function blogMetadata(lang: UiLang, id: string): Metadata {
-  const b = blogs.find((x) => x.id === id);
-  const t = LANDING[lang].articles[id];
-  return b ? { ...meta(lang, `/blogs/${id}`, t?.title ?? b.title, t?.excerpt ?? b.excerpt), ...NOINDEX } : NOINDEX;
+// Posts come from Sanity (sanity/blog.ts); a post published after the last deploy is built on its first visit.
+export const blogParams = async () => (await getSlugs()).map((id) => ({ id }));
+export async function blogMetadata(lang: UiLang, id: string): Promise<Metadata> {
+  const p = await getPost(lang, id);
+  return p ? { ...meta(lang, `/blogs/${id}`, p.title, p.excerpt), ...NOINDEX } : NOINDEX;
 }
-export function BlogRoute({ lang, id }: { lang: UiLang; id: string }) {
-  if (!blogs.some((b) => b.id === id)) notFound();
-  return <Page lang={lang} path={`/blogs/${id}`}><Article lang={lang} kind="blog" id={id} /></Page>;
+export async function BlogRoute({ lang, id }: { lang: UiLang; id: string }) {
+  const post = await getPost(lang, id);
+  if (!post) notFound();
+  return <Page lang={lang} path={`/blogs/${id}`}><BlogArticle lang={lang} post={post} /></Page>;
 }
 
 export const pricingMetadata = (lang: UiLang) => meta(lang, "/pricing", LANDING[lang].pricing.meta.title, LANDING[lang].pricing.meta.description);

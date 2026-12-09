@@ -2,7 +2,7 @@ import { BlogRoute, blogMetadata, blogParams } from "@/components/bench/landingR
 
 type Props = { params: Promise<{ id: string }> };
 
-export const dynamicParams = false;
+export const revalidate = 60;   // new and edited posts from Sanity show within a minute
 export const generateStaticParams = blogParams;
 export const generateMetadata = async ({ params }: Props) => blogMetadata("en", (await params).id);
 

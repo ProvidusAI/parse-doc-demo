@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import { blogs, caseStudies } from "./articles";
+import { caseStudies } from "./articles";
 import { Pricing } from "./Landing";
 import { LANDING } from "./landingCopy";
 
@@ -15,8 +15,8 @@ test("Arabic pricing has every plan, row and question the English has, with the 
   expect(ar.pricing.examples.rows.map((r) => r[1])).toEqual(en.pricing.examples.rows.map((r) => r[1]));
 });
 
-test("every listed case study and post has an Arabic title and excerpt", () => {
-  for (const key of [...caseStudies.map((c) => c.slug), ...blogs.map((b) => b.id)]) {
+test("every listed case study has an Arabic title and excerpt", () => {
+  for (const key of caseStudies.map((c) => c.slug)) {
     expect(ar.articles[key]?.title, key).toBeTruthy();
     expect(ar.articles[key]?.excerpt, key).toBeTruthy();
   }

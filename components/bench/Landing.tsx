@@ -4,7 +4,9 @@ import { marked } from "marked";
 import type { CSSProperties } from "react";
 import type { UiLang } from "@/lib/i18n";
 import { localePath } from "@/lib/locale";
-import { blogs, caseStudies, type Blog, type CaseStudy } from "./articles";
+import { PortableText, type PortableTextComponents } from "@portabletext/react";
+import { getPosts, imageUrl, type Post } from "@/sanity/blog";
+import { caseStudies } from "./articles";
 import { CONTACT_EMAIL, DOCS_URL, LANDING, type Cell } from "./landingCopy";
 import { Head } from "./Workflows";
 
@@ -14,24 +16,27 @@ const num = (i: number) => String(i + 1).padStart(3, "0");
 /** One listed article, case study or post, in either language. */
 interface Entry { key: string; href: string; image: string; title: string; excerpt: string; tags: string[]; meta: string[] }
 
-function entries(lang: UiLang, kind: "case" | "blog"): Entry[] {
+function caseEntries(lang: UiLang): Entry[] {
   const tr = LANDING[lang].articles;
-  const list: (CaseStudy | Blog)[] = kind === "case" ? caseStudies : blogs;
-  return list.map((a) => {
-    const key = "slug" in a ? a.slug : a.id;
-    const t = tr[key];
-    const author = a.author;
+  return caseStudies.map((a) => {
+    const t = tr[a.slug];
     return {
-      key,
-      href: localePath(lang, kind === "case" ? `/case-studies/${key}` : `/blogs/${key}`),
-      image: "heroImage" in a ? a.heroImage : a.image,
+      key: a.slug,
+      href: localePath(lang, `/case-studies/${a.slug}`),
+      image: a.heroImage,
       title: t?.title ?? a.title,
       excerpt: t?.excerpt ?? a.excerpt,
-      tags: t?.tags ?? ("tags" in a ? a.tags : a.categories),
-      meta: [author, t?.date ?? a.date, t?.readTime ?? a.readTime],
+      tags: t?.tags ?? a.tags,
+      meta: [a.author, t?.date ?? a.date, t?.readTime ?? a.readTime],
     };
   });
 }
+
+/** A post from Sanity as a listed entry. */
+const postEntry = (lang: UiLang, p: Post): Entry => ({
+  key: p.slug, href: localePath(lang, `/blogs/${p.slug}`), image: p.image, title: p.title, excerpt: p.excerpt, tags: p.tags,
+  meta: [p.author, p.date, p.readTime],
+});
 
 /** The listing pages' hero: label, two-line title, lede and two actions. */
 function Hero({ label, title, lede, cta, docs }: { label: string; title: string[]; lede: string; cta: string; docs: string }) {
@@ -54,7 +59,7 @@ function Hero({ label, title, lede, cta, docs }: { label: string; title: string[
   );
 }
 
-function Listing({ lang, kind }: { lang: UiLang; kind: "case" | "blog" }) {
+function Listing({ lang, kind, items }: { lang: UiLang; kind: "case" | "blog"; items: Entry[] }) {
   const c = LANDING[lang].hub;
   const h = kind === "case" ? c.caseStudies : c.blogs;
   return (
@@ -63,7 +68,7 @@ function Listing({ lang, kind }: { lang: UiLang; kind: "case" | "blog" }) {
       <section className="section container" id="list">
         <Head n={1} of={1} label={h.list} h={h.listH} sub={h.listSub} />
         <ul className="lp-list">
-          {entries(lang, kind).map((e, i) => (
+          {items.map((e, i) => (
             <li key={e.key}>
               <a className="lp-card rv" href={e.href} style={{ "--d": String(i) } as CSSProperties}>
                 <span className="lp-card__img"><img src={e.image} alt="" loading="lazy" /></span>
@@ -83,16 +88,16 @@ function Listing({ lang, kind }: { lang: UiLang; kind: "case" | "blog" }) {
   );
 }
 
-export const CaseStudies = ({ lang }: { lang: UiLang }) => <Listing lang={lang} kind="case" />;
-export const Blogs = ({ lang }: { lang: UiLang }) => <Listing lang={lang} kind="blog" />;
+export const CaseStudies = ({ lang }: { lang: UiLang }) => <Listing lang={lang} kind="case" items={caseEntries(lang)} />;
+export const Blogs = async ({ lang }: { lang: UiLang }) =>
+  <Listing lang={lang} kind="blog" items={(await getPosts(lang)).map((p) => postEntry(lang, p))} />;
 
-/** A case study or post: header in the page's language, the author's markdown as written (English). */
-export function Article({ lang, kind, id }: { lang: UiLang; kind: "case" | "blog"; id: string }) {
+/** An article page: back link, tags, title, byline and date above the body. */
+function ArticleLayout({ lang, kind, e, by, extra, english, children }: {
+  lang: UiLang; kind: "case" | "blog"; e: Entry; by: React.ReactNode; extra?: React.ReactNode; english: boolean; children: React.ReactNode;
+}) {
   const a = LANDING[lang].article;
-  const e = entries(lang, kind).find((x) => x.key === id)!;
-  const study = kind === "case" ? caseStudies.find((s) => s.slug === id) : undefined;
-  const body = (study ?? blogs.find((b) => b.id === id))!.content ?? "";
-  const [author, date, readTime] = e.meta;
+  const [, date, readTime] = e.meta;
   const back = kind === "case" ? [localePath(lang, "/case-studies"), a.allCases] : [localePath(lang, "/blogs"), a.allBlogs];
   return (
     <article className="container lp-article">
@@ -100,19 +105,71 @@ export function Article({ lang, kind, id }: { lang: UiLang; kind: "case" | "blog
         <a className="lp-back" href={back[0]}><span aria-hidden="true">←</span> {back[1]}</a>
         <span className="doc__tags">{e.tags.map((t) => <span key={t}>{t}</span>)}</span>
         <h1 className="h2">{e.title}</h1>
-        <p className="lp-article__by">
-          {study ? <>{a.guideBy} <a href={study.authorUrl} target="_blank" rel="noopener noreferrer" dir="ltr">{author}</a></> : <>{a.by} <span dir="ltr">{author}</span></>}
-        </p>
-        <p className="lp-card__meta">
-          {date} · {readTime}
-          {study && <> · <a href={study.repoUrl} target="_blank" rel="noopener noreferrer">{a.code} ↗</a></>}
-        </p>
-        {a.englishOnly && <p className="illus lp-article__note">{a.englishOnly}</p>}
+        <p className="lp-article__by">{by}</p>
+        <p className="lp-card__meta">{date} · {readTime}{extra}</p>
+        {english && a.englishOnly && <p className="illus lp-article__note">{a.englishOnly}</p>}
       </header>
-      {/* our own static markdown (articles.ts), never user input */}
-      <div className="lp-prose" lang="en" dir="ltr" dangerouslySetInnerHTML={{ __html: marked.parse(body, { async: false }) }} />
+      {children}
       <footer className="lp-article__foot"><a className="btn--ghost" href={back[0]}><span aria-hidden="true">←</span>{back[1]}</a></footer>
     </article>
+  );
+}
+
+/** A case study: header in the page's language, the author's markdown as written (English). */
+export function Article({ lang, id }: { lang: UiLang; id: string }) {
+  const a = LANDING[lang].article;
+  const e = caseEntries(lang).find((x) => x.key === id)!;
+  const study = caseStudies.find((s) => s.slug === id)!;
+  return (
+    <ArticleLayout lang={lang} kind="case" e={e} english
+      by={<>{a.guideBy} <a href={study.authorUrl} target="_blank" rel="noopener noreferrer" dir="ltr">{study.author}</a></>}
+      extra={<> · <a href={study.repoUrl} target="_blank" rel="noopener noreferrer">{a.code} ↗</a></>}>
+      {/* our own static markdown (articles.ts), never user input */}
+      <div className="lp-prose" lang="en" dir="ltr" dangerouslySetInnerHTML={{ __html: marked.parse(study.content, { async: false }) }} />
+    </ArticleLayout>
+  );
+}
+
+// How a post's rich text from Sanity becomes HTML: images from Sanity's image CDN, tables with their first row as the
+// header, code as written. Text, headings, lists, links and quotes use the library's plain HTML.
+const PT: PortableTextComponents = {
+  types: {
+    image: ({ value }) => (
+      <figure>
+        <img src={imageUrl(value, 1520)} alt={value.alt ?? ""} loading="lazy" />
+        {value.caption && <figcaption>{value.caption}</figcaption>}
+      </figure>
+    ),
+    codeBlock: ({ value }) => <pre><code>{value.code}</code></pre>,
+    table: ({ value }) => {
+      const [head, ...rows] = (value.rows ?? []) as { _key: string; cells: string[] }[];
+      return (
+        <table>
+          {head && <thead><tr>{head.cells.map((c, i) => <th key={i}>{c}</th>)}</tr></thead>}
+          <tbody>{rows.map((r) => <tr key={r._key}>{r.cells.map((c, i) => <td key={i}>{c}</td>)}</tr>)}</tbody>
+        </table>
+      );
+    },
+  },
+  marks: {
+    link: ({ value, children }) => {
+      const out = /^https?:/.test(value?.href ?? "");
+      return <a href={value?.href} {...(out && { target: "_blank", rel: "noopener noreferrer" })}>{children}</a>;
+    },
+  },
+};
+
+/** A blog post from Sanity. On the Arabic site a post without an Arabic article shows the English one, with a note. */
+export function BlogArticle({ lang, post }: { lang: UiLang; post: Post }) {
+  const a = LANDING[lang].article;
+  const ltr = lang === "en" || post.englishBody;
+  return (
+    <ArticleLayout lang={lang} kind="blog" e={postEntry(lang, post)} english={post.englishBody}
+      by={<>{a.by} <span dir="ltr">{post.author}</span></>}>
+      <div className="lp-prose" lang={ltr ? "en" : "ar"} dir={ltr ? "ltr" : "rtl"}>
+        <PortableText value={post.body as never} components={PT} />
+      </div>
+    </ArticleLayout>
   );
 }
 
