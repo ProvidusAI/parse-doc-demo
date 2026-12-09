@@ -30,7 +30,7 @@ export function mergeManifests(base: Manifest, local: Manifest | null): Manifest
   return { ...base, categories };
 }
 
-/** The manifest without the listed pages (removed-pages.json: pages that look like another page in their category;
+/** The manifest without the listed pages (removed-pages.json: pages that look like another page in their category, or whose tables DocAI can't ground yet;
  * blank-pages.json: pages with nothing on them but a page number, footer or cover design; no-text-pages.json: pages
  * DocAI read no text from, so their panel would be empty). */
 const HIDDEN = [...removedPages, ...blankPages, ...noTextPages];
