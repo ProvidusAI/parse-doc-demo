@@ -5,8 +5,11 @@ import { createClient } from "next-sanity";
 import type { UiLang } from "@/lib/i18n";
 import { apiVersion, dataset, projectId } from "./env";
 
-const client = createClient({ projectId, dataset, apiVersion, useCdn: true });
+// No API CDN: pages are cached by Next, and a publish must show at once, not after the CDN catches up.
+const client = createClient({ projectId, dataset, apiVersion, useCdn: false });
 const REVALIDATE = 60;
+// Every blog request carries this tag; app/api/revalidate clears it when Sanity reports a publish.
+export const POST_TAG = "post";
 
 export interface Post {
   slug: string;
@@ -66,17 +69,17 @@ function toPost(r: Raw, lang: UiLang): Post {
 /** Every published post, newest first. */
 export async function getPosts(lang: UiLang): Promise<Post[]> {
   const rows = await client.fetch<Raw[]>(
-    `*[_type == "post" && defined(slug.current)] | order(publishedAt desc) { ${FIELDS} }`, {}, { next: { revalidate: REVALIDATE } });
+    `*[_type == "post" && defined(slug.current)] | order(publishedAt desc) { ${FIELDS} }`, {}, { next: { revalidate: REVALIDATE, tags: [POST_TAG] } });
   return rows.map((r) => toPost(r, lang));
 }
 
 /** One published post with its article, or null. */
 export async function getPost(lang: UiLang, slug: string): Promise<Post | null> {
   const r = await client.fetch<Raw | null>(
-    `*[_type == "post" && ${SLUG} == $slug][0] { ${FIELDS}, body, bodyAr }`, { slug }, { next: { revalidate: REVALIDATE } });
+    `*[_type == "post" && ${SLUG} == $slug][0] { ${FIELDS}, body, bodyAr }`, { slug }, { next: { revalidate: REVALIDATE, tags: [POST_TAG] } });
   return r ? toPost(r, lang) : null;
 }
 
 /** Every post's address, for building the pages ahead of time. */
 export const getSlugs = () =>
-  client.fetch<string[]>(`*[_type == "post" && defined(slug.current)]{ "s": ${SLUG} }.s`, {}, { next: { revalidate: REVALIDATE } });
+  client.fetch<string[]>(`*[_type == "post" && defined(slug.current)]{ "s": ${SLUG} }.s`, {}, { next: { revalidate: REVALIDATE, tags: [POST_TAG] } });
