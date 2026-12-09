@@ -1,5 +1,7 @@
 import { BlogsRoute, blogsMetadata } from "@/components/bench/landingRoutes";
 
+export const revalidate = 60;   // the list follows Sanity within a minute
+
 export const metadata = blogsMetadata("ar");
 
 export default function Page() {

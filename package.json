@@ -9,11 +9,17 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@portabletext/react": "^8.0.2",
+    "@sanity/image-url": "^2.2.0",
+    "@sanity/table": "^4.0.1",
     "exceljs": "^4.4.0",
     "marked": "^18.4.0",
     "next": "^16.4.6",
+    "next-sanity": "^13.5.2",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "sanity": "^7.0.0",
+    "styled-components": "^6.7.0"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^7.0.1",
